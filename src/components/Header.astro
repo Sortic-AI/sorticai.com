@@ -2,19 +2,20 @@
 import { Icon } from 'astro-icon/components';
 
 const links = [
-  { label: 'Home', href: '#' },
-  { label: 'Framework', href: '#framework' },
-  { label: 'Demo', href: '#demo' },
-  { label: 'Our Story', href: '#story' },
-  { label: 'Our Team', href: '#team' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'Framework', href: '/#framework' },
+  { label: 'Reg-Radar', href: '/reg-radar/' },
+  { label: 'Demo', href: '/#demo' },
+  { label: 'Our Story', href: '/#story' },
+  { label: 'Our Team', href: '/#team' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Contact', href: '/#contact' },
 ];
 ---
 
 <header class="header" id="site-header">
   <div class="header__bar container">
-    <a href="#" class="header__logo" aria-label="SorticAI Home">
+    <a href="/" class="header__logo" aria-label="SorticAI Home">
       <img src="/logo.png" alt="SorticAI" width="48" height="48" />
     </a>
 
@@ -22,7 +23,7 @@ const links = [
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
     </nav>
 
-    <a href="#contact" class="btn btn-primary header__desktop-cta">Request a Briefing</a>
+    <a href="/#contact" class="btn btn-primary header__desktop-cta">Request a Briefing</a>
 
     <button class="header__burger" id="menu-toggle" aria-label="Toggle menu">
       <Icon name="lucide:menu" size={24} />
@@ -43,7 +44,7 @@ const links = [
     <div class="mobile-overlay__links">
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
     </div>
-    <a href="#contact" class="btn btn-primary mobile-overlay__cta">Request a Briefing</a>
+    <a href="/#contact" class="btn btn-primary mobile-overlay__cta">Request a Briefing</a>
   </nav>
 </div>
 
@@ -77,7 +78,7 @@ const links = [
 
   .header__desktop-nav {
     display: none;
-    gap: var(--s-5);
+    gap: clamp(14px, 1.8vw, var(--s-5));
   }
 
   .header__desktop-nav a {

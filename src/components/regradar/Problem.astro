@@ -1,0 +1,131 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const problems = [
+  {
+    icon: 'lucide:activity',
+    title: 'AI regulation is accelerating',
+    text: 'Legal teams need to track AI Act, GDPR, sector rules, standards and enforcement signals.',
+  },
+  {
+    icon: 'lucide:bot',
+    title: 'Business teams are already using AI',
+    text: 'AI adoption often begins before governance, data protection and vendor controls are fully mature.',
+  },
+  {
+    icon: 'lucide:users',
+    title: 'Legal review capacity is limited',
+    text: 'Teams need structured first-pass analysis, not more raw alerts.',
+  },
+  {
+    icon: 'lucide:bar-chart-3',
+    title: 'Boards need concise assurance',
+    text: 'Management needs practical implications, risks and next steps, not long regulatory summaries.',
+  },
+];
+---
+
+<section class="rr-problem section-padding" id="problem">
+  <div class="container">
+    <div class="rr-problem__header" data-reveal>
+      <h2>Regulatory monitoring is becoming too fragmented for manual tracking alone.</h2>
+      <div class="rr-problem__divider" aria-hidden="true"></div>
+      <p class="rr-problem__subtitle">Regulation evolves monthly. Enforcement evolves quietly. Standards mature incrementally.</p>
+    </div>
+
+    <div class="rr-problem__grid">
+      {problems.map((problem, i) => (
+        <article class="rr-problem__card" data-reveal data-reveal-delay={String(i * 100)}>
+          <div class="rr-problem__icon">
+            <Icon name={problem.icon} size={24} />
+          </div>
+          <h3>{problem.title}</h3>
+          <p>{problem.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .rr-problem {
+    background-color: var(--color-bg-logo);
+  }
+
+  .rr-problem__header {
+    text-align: center;
+    margin-bottom: var(--s-7);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .rr-problem__divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-secondary), rgba(122, 191, 81, 0.3));
+    margin: var(--s-3) auto;
+    border-radius: 2px;
+  }
+
+  .rr-problem__subtitle {
+    color: var(--color-text-muted);
+    font-size: 1.0625rem;
+  }
+
+  .rr-problem__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-4);
+  }
+
+  .rr-problem__card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: var(--s-5);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rr-problem__card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+    }
+  }
+
+  .rr-problem__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(122, 191, 81, 0.1);
+    color: var(--color-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--s-3);
+  }
+
+  .rr-problem__card h3 {
+    margin-bottom: var(--s-2);
+  }
+
+  .rr-problem__card p {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 640px) {
+    .rr-problem__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .rr-problem__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,654 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const organisationTypes = [
+  { value: 'consumer_brand_fmcg', label: 'Consumer brand / FMCG' },
+  { value: 'manufacturing_industrial', label: 'Manufacturing / industrial' },
+  { value: 'pharma_life_sciences', label: 'Pharma / life sciences' },
+  { value: 'technology_data_heavy', label: 'Technology / data-heavy company' },
+  { value: 'financial_services', label: 'Financial services' },
+  { value: 'public_sector', label: 'Public sector' },
+  { value: 'other', label: 'Other' },
+];
+
+const jurisdictions = [
+  { value: 'eu_cz', label: 'EU + Czech Republic', checked: true },
+  { value: 'eu', label: 'EU', checked: false },
+  { value: 'cz', label: 'Czech Republic', checked: false },
+];
+
+const focusAreas = [
+  { value: 'ai_regulation', label: 'AI regulation', checked: true },
+  { value: 'eu_ai_act', label: 'EU AI Act', checked: true },
+  { value: 'gdpr_data_protection', label: 'GDPR / data protection', checked: true },
+  { value: 'ai_governance', label: 'AI governance', checked: true },
+  { value: 'ip_data_rights', label: 'IP and data rights', checked: true },
+  { value: 'model_data_licensing', label: 'Model and data licensing', checked: true },
+  { value: 'standards_assurance', label: 'Standards and assurance', checked: true },
+  { value: 'cybersecurity', label: 'Cybersecurity', checked: false },
+  { value: 'consumer_protection', label: 'Consumer protection', checked: false },
+  { value: 'sector_regulation', label: 'Sector regulation', checked: false },
+];
+
+const outputStyles = [
+  { value: 'executive_brief', label: 'Executive brief', selected: false },
+  { value: 'legal_review_draft', label: 'Legal review draft', selected: true },
+  { value: 'board_ready_summary', label: 'Board-ready summary', selected: false },
+  { value: 'health_check_input', label: 'Health Check input', selected: false },
+];
+---
+
+<section class="subscribe section-padding" id="subscribe">
+  <div class="container">
+    <div class="subscribe__grid">
+      <div class="subscribe__info" data-reveal>
+        <h2>Subscribe to Reg-Radar</h2>
+        <p class="subscribe__body">Define your organisation context once. Reg-Radar delivers a concise, risk-ranked regulatory radar — prepared for expert review — straight to your inbox.</p>
+        <p class="subscribe__body">Confirm your email to activate your subscription. You can adjust your focus areas, output style and delivery frequency at any time from your SorticAI workspace.</p>
+
+        <div class="subscribe__icons">
+          <div class="subscribe__icon-item">
+            <div class="subscribe__icon-circle">
+              <Icon name="lucide:inbox" size={20} />
+            </div>
+            <span>Monthly or weekly delivery</span>
+          </div>
+          <div class="subscribe__icon-item">
+            <div class="subscribe__icon-circle">
+              <Icon name="lucide:sliders-horizontal" size={20} />
+            </div>
+            <span>Tailored to your regulatory focus</span>
+          </div>
+          <div class="subscribe__icon-item">
+            <div class="subscribe__icon-circle">
+              <Icon name="lucide:shield-check" size={20} />
+            </div>
+            <span>Double opt-in — unsubscribe anytime</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="subscribe__panel" data-reveal data-reveal-delay="100">
+        <form class="subscribe__form" id="regradar-form">
+          <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
+            <label for="rr-website">Leave this empty</label>
+            <input type="text" id="rr-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="subscribe__field">
+            <label for="rr-email">Work email</label>
+            <input type="email" id="rr-email" name="email" required autocomplete="email" />
+            <p class="subscribe__field-error" data-error-for="email" hidden></p>
+          </div>
+
+          <div class="subscribe__field">
+            <label for="rr-organisation-type">Organisation type</label>
+            <select id="rr-organisation-type" name="organisationType" required>
+              {organisationTypes.map((type) => (
+                <option value={type.value}>{type.label}</option>
+              ))}
+            </select>
+            <p class="subscribe__field-error" data-error-for="organisationType" hidden></p>
+          </div>
+
+          <fieldset class="subscribe__field subscribe__fieldset">
+            <legend>Jurisdiction focus</legend>
+            <div class="subscribe__pills">
+              {jurisdictions.map((j) => (
+                <label class="subscribe__pill">
+                  <input type="radio" name="jurisdictionFocus" value={j.value} checked={j.checked} />
+                  <span>{j.label}</span>
+                </label>
+              ))}
+            </div>
+            <p class="subscribe__field-error" data-error-for="jurisdictionFocus" hidden></p>
+          </fieldset>
+
+          <fieldset class="subscribe__field subscribe__fieldset">
+            <legend>Regulatory focus <span class="subscribe__hint">(select at least one)</span></legend>
+            <div class="subscribe__checks">
+              {focusAreas.map((area) => (
+                <label class="subscribe__check">
+                  <input type="checkbox" name="regulatoryFocus" value={area.value} checked={area.checked} />
+                  <span>{area.label}</span>
+                </label>
+              ))}
+            </div>
+            <p class="subscribe__field-error" data-error-for="regulatoryFocus" hidden></p>
+          </fieldset>
+
+          <div class="subscribe__field">
+            <label for="rr-client-context">Client context</label>
+            <textarea
+              id="rr-client-context"
+              name="clientContext"
+              rows="4"
+              required
+              maxlength="2000"
+              placeholder="Example: Czech national brewery using AI in marketing, CRM, HR, legal, compliance, procurement and operational workflows."
+            ></textarea>
+            <p class="subscribe__field-error" data-error-for="clientContext" hidden></p>
+          </div>
+
+          <div class="subscribe__field">
+            <label for="rr-output-style">Output style</label>
+            <select id="rr-output-style" name="outputStyle">
+              {outputStyles.map((style) => (
+                <option value={style.value} selected={style.selected}>{style.label}</option>
+              ))}
+            </select>
+            <p class="subscribe__field-error" data-error-for="outputStyle" hidden></p>
+          </div>
+
+          <div class="subscribe__field-row">
+            <fieldset class="subscribe__field subscribe__fieldset">
+              <legend>Number of radar items</legend>
+              <div class="subscribe__pills">
+                <label class="subscribe__pill">
+                  <input type="radio" name="numberOfItems" value="3" checked />
+                  <span>Top 3</span>
+                </label>
+                <label class="subscribe__pill">
+                  <input type="radio" name="numberOfItems" value="5" />
+                  <span>Top 5</span>
+                </label>
+              </div>
+              <p class="subscribe__field-error" data-error-for="numberOfItems" hidden></p>
+            </fieldset>
+
+            <fieldset class="subscribe__field subscribe__fieldset">
+              <legend>Delivery frequency</legend>
+              <div class="subscribe__pills">
+                <label class="subscribe__pill">
+                  <input type="radio" name="frequency" value="monthly" checked />
+                  <span>Monthly</span>
+                </label>
+                <label class="subscribe__pill">
+                  <input type="radio" name="frequency" value="weekly" />
+                  <span>Weekly</span>
+                </label>
+              </div>
+              <p class="subscribe__field-error" data-error-for="frequency" hidden></p>
+            </fieldset>
+          </div>
+
+          <button type="submit" class="btn btn-primary subscribe__submit" id="rr-submit">
+            Subscribe to Reg-Radar
+            <Icon name="lucide:arrow-right" size={18} />
+          </button>
+
+          <p class="subscribe__privacy">Subscribing creates a SorticAI workspace account once you confirm your email — that is where you manage your radar, preferences and delivery. You can unsubscribe at any time from the platform. We handle all personal data in accordance with applicable data protection laws and our internal privacy policies.</p>
+        </form>
+
+        <div class="subscribe__status" aria-live="polite">
+          <div class="subscribe__message subscribe__message--success" id="rr-success" hidden>
+            <div class="subscribe__message-icon">
+              <Icon name="lucide:check-circle" size={20} />
+            </div>
+            <div>
+              <p><strong>Check your inbox — confirm your subscription to activate your Reg-Radar.</strong></p>
+              <p>If the confirmation email does not arrive within a few minutes, please check your spam folder.</p>
+            </div>
+          </div>
+
+          <div class="subscribe__message subscribe__message--error" id="rr-error" hidden>
+            <div class="subscribe__message-icon">
+              <Icon name="lucide:alert-circle" size={20} />
+            </div>
+            <p id="rr-error-text">Something went wrong. Please try again, or reach us through the <a href="/#contact">contact form</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="subscribe__legal" data-reveal>Reg-Radar provides AI-assisted regulatory intelligence drafts for review. Outputs may be incomplete or require validation. Reg-Radar does not provide final legal advice. All outputs should be reviewed by qualified legal, compliance or subject-matter experts before external use or decision-making.</p>
+  </div>
+</section>
+
+<style>
+  .subscribe {
+    background-color: var(--color-white);
+  }
+
+  .subscribe__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-7);
+    align-items: start;
+  }
+
+  .subscribe__info h2 {
+    margin-bottom: var(--s-4);
+  }
+
+  .subscribe__body {
+    font-size: 1.0625rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  .subscribe__icons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    margin-top: var(--s-5);
+  }
+
+  .subscribe__icon-item {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+
+  .subscribe__icon-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(122, 191, 81, 0.1);
+    color: var(--color-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .subscribe__icon-item span {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  /* Panel + form */
+  .subscribe__panel {
+    background: var(--color-bg-light);
+    padding: var(--s-5);
+    border-radius: 12px;
+  }
+
+  .subscribe__form {
+    position: relative;
+  }
+
+  .subscribe__form[hidden] {
+    display: none;
+  }
+
+  .subscribe__field {
+    margin-bottom: var(--s-4);
+  }
+
+  .subscribe__field > label,
+  .subscribe__fieldset legend {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: var(--s-2);
+  }
+
+  .subscribe__fieldset {
+    border: none;
+    padding: 0;
+    margin-left: 0;
+    margin-right: 0;
+    min-width: 0;
+  }
+
+  .subscribe__hint {
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+
+  .subscribe__field input[type='email'],
+  .subscribe__field select,
+  .subscribe__field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-white);
+    color: var(--color-text);
+    font-size: 0.9375rem;
+    transition: var(--transition);
+  }
+
+  .subscribe__field input[type='email']:focus,
+  .subscribe__field select:focus,
+  .subscribe__field textarea:focus {
+    outline: none;
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 3px rgba(122, 191, 81, 0.15);
+  }
+
+  .subscribe__field textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+
+  /* Radio pills */
+  .subscribe__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+
+  .subscribe__pill {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .subscribe__pill input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .subscribe__pill span {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border: 1.5px solid var(--color-border);
+    border-radius: 100px;
+    background: var(--color-white);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text);
+    transition: var(--transition);
+  }
+
+  .subscribe__pill:hover span {
+    border-color: var(--color-secondary);
+  }
+
+  .subscribe__pill input:checked + span {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .subscribe__pill input:focus-visible + span {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+
+  /* Checkbox grid */
+  .subscribe__checks {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-2) var(--s-3);
+  }
+
+  .subscribe__check {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: 0.875rem;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+
+  .subscribe__check input {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: var(--color-secondary);
+    cursor: pointer;
+  }
+
+  .subscribe__field-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0 var(--s-4);
+  }
+
+  .subscribe__field-error {
+    font-size: 0.8125rem;
+    color: #991b1b;
+    margin-top: var(--s-1);
+  }
+
+  .subscribe__field-error[hidden] {
+    display: none;
+  }
+
+  .subscribe__submit {
+    width: 100%;
+    margin-top: var(--s-2);
+  }
+
+  .subscribe__submit--loading {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .subscribe__privacy {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin-top: var(--s-3);
+  }
+
+  /* Status messages */
+  .subscribe__message[hidden] {
+    display: none;
+  }
+
+  .subscribe__message {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s-3);
+    padding: var(--s-3) var(--s-4);
+    border-radius: 8px;
+    margin-top: var(--s-3);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .subscribe__status .subscribe__message:first-child {
+    margin-top: 0;
+  }
+
+  .subscribe__message p {
+    margin: 0 0 var(--s-1);
+  }
+
+  .subscribe__message p:last-child {
+    margin-bottom: 0;
+  }
+
+  .subscribe__message-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .subscribe__message--success {
+    background: rgba(122, 191, 81, 0.1);
+    color: #2d6a0e;
+  }
+
+  .subscribe__message--success .subscribe__message-icon {
+    background: rgba(122, 191, 81, 0.2);
+    color: var(--color-secondary);
+  }
+
+  .subscribe__message--error {
+    background: rgba(220, 53, 53, 0.1);
+    color: #991b1b;
+  }
+
+  .subscribe__message--error .subscribe__message-icon {
+    background: rgba(220, 53, 53, 0.2);
+    color: #dc3535;
+  }
+
+  .subscribe__message--error a {
+    text-decoration: underline;
+    font-weight: 600;
+  }
+
+  .subscribe__legal {
+    max-width: 880px;
+    margin: var(--s-7) auto 0;
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--color-border);
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  @media (min-width: 480px) {
+    .subscribe__checks {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 640px) {
+    .subscribe__field-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .subscribe__grid {
+      grid-template-columns: 1fr 1.2fr;
+    }
+  }
+</style>
+
+<script>
+  const SUBSCRIBE_ENDPOINT = 'https://platform.sorticai.com/reg-radar/subscribe';
+
+  const form = document.getElementById('regradar-form') as HTMLFormElement;
+  const submitBtn = document.getElementById('rr-submit') as HTMLButtonElement;
+  const successPanel = document.getElementById('rr-success') as HTMLElement;
+  const errorPanel = document.getElementById('rr-error') as HTMLElement;
+  const errorText = document.getElementById('rr-error-text') as HTMLElement;
+  const genericErrorHTML = errorText.innerHTML;
+
+  function clearErrors() {
+    errorPanel.hidden = true;
+    form.querySelectorAll<HTMLElement>('[data-error-for]').forEach((el) => {
+      el.hidden = true;
+      el.textContent = '';
+    });
+  }
+
+  function showError(message?: string) {
+    if (message) {
+      errorText.textContent = message;
+    } else {
+      errorText.innerHTML = genericErrorHTML;
+    }
+    errorPanel.hidden = false;
+  }
+
+  function showFieldError(field: string, message: string): boolean {
+    const slot = form.querySelector<HTMLElement>(`[data-error-for="${CSS.escape(field)}"]`);
+    if (!slot) return false;
+    slot.textContent = message;
+    slot.hidden = false;
+    return true;
+  }
+
+  function showSuccess() {
+    form.hidden = true;
+    errorPanel.hidden = true;
+    successPanel.hidden = false;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const data = new FormData(form);
+
+    // Honeypot check — silently pretend success without sending anything
+    if (data.get('website')) {
+      showSuccess();
+      return;
+    }
+
+    clearErrors();
+
+    const regulatoryFocus = data.getAll('regulatoryFocus').map(String);
+    if (regulatoryFocus.length === 0) {
+      showFieldError('regulatoryFocus', 'Select at least one regulatory focus area.');
+      return;
+    }
+
+    const payload = {
+      email: String(data.get('email') ?? '').trim(),
+      organisationType: String(data.get('organisationType') ?? ''),
+      jurisdictionFocus: String(data.get('jurisdictionFocus') ?? ''),
+      regulatoryFocus,
+      clientContext: String(data.get('clientContext') ?? '').trim(),
+      outputStyle: String(data.get('outputStyle') ?? ''),
+      numberOfItems: Number(data.get('numberOfItems') ?? 3),
+      frequency: String(data.get('frequency') ?? ''),
+      locale: 'en',
+      website: String(data.get('website') ?? ''),
+    };
+
+    // Loading state
+    const originalHTML = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.classList.add('subscribe__submit--loading');
+    submitBtn.textContent = 'Subscribing…';
+
+    const restore = () => {
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('subscribe__submit--loading');
+      submitBtn.innerHTML = originalHTML;
+    };
+
+    try {
+      const res = await fetch(SUBSCRIBE_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (res.ok) {
+        showSuccess();
+        return;
+      }
+
+      if (res.status === 422) {
+        let shown = false;
+        try {
+          const body = await res.json();
+          const errors = body && typeof body.errors === 'object' && body.errors !== null ? body.errors : {};
+          for (const [field, message] of Object.entries(errors)) {
+            if (typeof message === 'string' && showFieldError(field, message)) {
+              shown = true;
+            }
+          }
+        } catch {
+          // Unparseable body — fall through to the generic message
+        }
+        if (!shown) {
+          showError('Please review your details — some fields could not be validated.');
+        }
+        restore();
+        return;
+      }
+
+      if (res.status === 429) {
+        showError('Too many attempts — please try again later.');
+        restore();
+        return;
+      }
+
+      showError();
+      restore();
+    } catch {
+      showError();
+      restore();
+    }
+  });
+</script>
