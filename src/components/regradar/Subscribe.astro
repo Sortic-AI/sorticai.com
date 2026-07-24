@@ -551,6 +551,14 @@ const outputStyles = [
     });
   }
 
+  // The status panels sit below a long form — after submitting, the page is
+  // scrolled so they can be out of view. Bring the shown alert to the middle
+  // of the viewport (instantly for users who prefer reduced motion).
+  function revealAlert(panel: HTMLElement) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    panel.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+  }
+
   function showError(message?: string) {
     if (message) {
       errorText.textContent = message;
@@ -558,6 +566,7 @@ const outputStyles = [
       errorText.innerHTML = genericErrorHTML;
     }
     errorPanel.hidden = false;
+    revealAlert(errorPanel);
   }
 
   function showFieldError(field: string, message: string): boolean {
@@ -572,6 +581,7 @@ const outputStyles = [
     form.hidden = true;
     errorPanel.hidden = true;
     successPanel.hidden = false;
+    revealAlert(successPanel);
   }
 
   form.addEventListener('submit', async (e) => {
