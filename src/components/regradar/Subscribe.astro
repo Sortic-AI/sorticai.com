@@ -545,7 +545,19 @@ const outputStyles = [
 </style>
 
 <script>
+  // Deliberately hardcoded (W3): the site is static (GitHub Pages, no runtime
+  // env) and there is exactly ONE production endpoint. If a staging target is
+  // ever needed, read a build-time `import.meta.env.PUBLIC_SUBSCRIBE_ENDPOINT`
+  // (Astro PUBLIC_* var, set in .github/workflows/deploy.yml) with this as the
+  // default — never from the DOM.
   const SUBSCRIBE_ENDPOINT = 'https://platform.sorticai.com/reg-radar/subscribe';
+
+  // Platform contract (RegRadarSubscribeController):
+  //   200 {"status":"ok"}                                   — every accepted submit (enumeration-safe)
+  //   422 {"status":"invalid","errors":{field: message}}    — `_payload` = body not readable/consistent
+  //   429 {"status":"rate_limited","retryAfter":<seconds>}  — plus a Retry-After header (not CORS-exposed)
+  const PAYLOAD_ERROR_KEY = '_payload';
+  const MAX_WAIT_SECONDS = 24 * 60 * 60; // longest platform window (per-email, 24h) — clamp anything larger
 
   const form = document.getElementById('regradar-form') as HTMLFormElement;
   const submitBtn = document.getElementById('rr-submit') as HTMLButtonElement;
@@ -582,6 +594,28 @@ const outputStyles = [
     revealAlert(errorPanel);
   }
 
+  // Form-level alert for a 422 `_payload` error: the platform could not read
+  // or reconcile the request as a whole, so no field can carry it. The detail
+  // is platform-authored copy (never echoed user input) — safe to show and
+  // useful for support triage.
+  function showPayloadError(detail: string) {
+    const link = document.createElement('a');
+    link.href = '/#contact';
+    link.textContent = 'contact form';
+    errorText.textContent = '';
+    errorText.append(
+      `We could not process your submission (${detail.replace(/\.$/, '')}). Please reload the page and try again, or reach us through the `,
+      link,
+      '.',
+    );
+    errorPanel.hidden = false;
+    revealAlert(errorPanel);
+  }
+
+  // Returns false when no slot is rendered for the field — in global mode every
+  // preference field is such a case (the controls are not rendered), so a 422
+  // naming one (e.g. platform still on the personalized contract during the W4
+  // deploy window) falls through to the form-level alert instead of vanishing.
   function showFieldError(field: string, message: string): boolean {
     const slot = form.querySelector<HTMLElement>(`[data-error-for="${CSS.escape(field)}"]`);
     if (!slot) return false;
@@ -597,8 +631,39 @@ const outputStyles = [
     revealAlert(successPanel);
   }
 
+  // The body's `retryAfter` is the reliable channel: the Retry-After header is
+  // NOT readable cross-origin (PublicApiCorsSubscriber sets no
+  // Access-Control-Expose-Headers), so it only serves as a fallback. Null = no usable hint.
+  async function retryAfterSeconds(res: Response): Promise<number | null> {
+    let seconds: unknown = null;
+    try {
+      const body = await res.json();
+      seconds = body && typeof body === 'object' ? body.retryAfter : null;
+    } catch {
+      // No/unparseable body — try the header
+    }
+    if (typeof seconds !== 'number') {
+      const header = res.headers.get('Retry-After');
+      seconds = header === null ? null : Number.parseInt(header, 10);
+    }
+    if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds < 1) return null;
+    return Math.min(Math.ceil(seconds), MAX_WAIT_SECONDS);
+  }
+
+  // Rounded UP so the user is never told to retry before the window lifts.
+  function formatWait(seconds: number): string {
+    const minutes = Math.ceil(seconds / 60);
+    if (minutes < 60) return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`;
+    const hours = Math.ceil(minutes / 60);
+    return `${hours} ${hours === 1 ? 'hour' : 'hours'}`;
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+
+    // Disabled while a request is in flight or a rate-limit hold is running
+    // (implicit Enter-submission must not bypass the button state).
+    if (submitBtn.disabled) return;
 
     const data = new FormData(form);
 
@@ -629,6 +694,9 @@ const outputStyles = [
         outputStyle: String(data.get('outputStyle') ?? ''),
         numberOfItems: Number(data.get('numberOfItems') ?? 3),
         frequency: String(data.get('frequency') ?? ''),
+        // Deliberately hardcoded (W3): the site is EN-only (<html lang="en">, no
+        // Astro i18n). With localised pages, pass Astro.currentLocale through a
+        // `data-locale` attribute on the form (like data-personalization-enabled).
         locale: 'en',
         website: String(data.get('website') ?? ''),
       };
@@ -636,6 +704,7 @@ const outputStyles = [
       // D22 global edition (D5a): email only — the preference controls are not rendered.
       payload = {
         email: String(data.get('email') ?? '').trim(),
+        // Deliberately hardcoded (W3) — same note as the personalized branch above.
         locale: 'en',
         website: String(data.get('website') ?? ''),
       };
@@ -653,6 +722,19 @@ const outputStyles = [
       submitBtn.innerHTML = originalHTML;
     };
 
+    // 429 with a hint: keep the button disabled (but out of the loading look)
+    // for the whole window; when it lifts, re-enable and drop the now-stale
+    // "try again in N minutes" alert. No scroll — minutes may have passed.
+    const holdSubmit = (seconds: number) => {
+      submitBtn.classList.remove('subscribe__submit--loading');
+      submitBtn.innerHTML = originalHTML;
+      submitBtn.disabled = true;
+      window.setTimeout(() => {
+        restore();
+        errorPanel.hidden = true;
+      }, seconds * 1000);
+    };
+
     try {
       const res = await fetch(SUBSCRIBE_ENDPOINT, {
         method: 'POST',
@@ -667,18 +749,25 @@ const outputStyles = [
 
       if (res.status === 422) {
         let shown = false;
+        let payloadError: string | null = null;
         try {
           const body = await res.json();
           const errors = body && typeof body.errors === 'object' && body.errors !== null ? body.errors : {};
           for (const [field, message] of Object.entries(errors)) {
-            if (typeof message === 'string' && showFieldError(field, message)) {
+            if (typeof message !== 'string') continue;
+            if (field === PAYLOAD_ERROR_KEY) {
+              payloadError = message;
+            } else if (showFieldError(field, message)) {
               shown = true;
             }
           }
         } catch {
           // Unparseable body — fall through to the generic message
         }
-        if (!shown) {
+        if (payloadError !== null) {
+          showPayloadError(payloadError);
+        } else if (!shown) {
+          // Field errors only, none matching a rendered control — surface, never swallow.
           showError('Please review your details — some fields could not be validated.');
         }
         restore();
@@ -686,8 +775,14 @@ const outputStyles = [
       }
 
       if (res.status === 429) {
-        showError('Too many attempts — please try again later.');
-        restore();
+        const wait = await retryAfterSeconds(res);
+        if (wait === null) {
+          showError('Too many attempts — please try again later.');
+          restore();
+          return;
+        }
+        showError(`Too many attempts — please try again in ${formatWait(wait)}.`);
+        holdSubmit(wait);
         return;
       }
 
