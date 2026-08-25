@@ -1,6 +1,12 @@
 ---
 import { Icon } from 'astro-icon/components';
 
+// D22 — temporary global edition (see ~/www/sortic-ai-platform/docs/plans/reg-radar-global-edition.md).
+// While false, the form is email-only and the payload is {email, locale, website}.
+// Flipping to `true` restores the personalized form + full payload; the option
+// definitions below are kept untouched on purpose — they ARE the revert.
+const PERSONALIZATION_ENABLED = false;
+
 const organisationTypes = [
   { value: 'consumer_brand_fmcg', label: 'Consumer brand / FMCG' },
   { value: 'manufacturing_industrial', label: 'Manufacturing / industrial' },
@@ -69,7 +75,7 @@ const outputStyles = [
       </div>
 
       <div class="subscribe__panel" data-reveal data-reveal-delay="100">
-        <form class="subscribe__form" id="regradar-form">
+        <form class="subscribe__form" id="regradar-form" data-personalization-enabled={String(PERSONALIZATION_ENABLED)}>
           <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
             <label for="rr-website">Leave this empty</label>
             <input type="text" id="rr-website" name="website" tabindex="-1" autocomplete="off" />
@@ -81,6 +87,8 @@ const outputStyles = [
             <p class="subscribe__field-error" data-error-for="email" hidden></p>
           </div>
 
+          {PERSONALIZATION_ENABLED && (
+          <Fragment>
           <div class="subscribe__field">
             <label for="rr-organisation-type">Organisation type</label>
             <select id="rr-organisation-type" name="organisationType" required>
@@ -171,6 +179,8 @@ const outputStyles = [
               <p class="subscribe__field-error" data-error-for="frequency" hidden></p>
             </fieldset>
           </div>
+          </Fragment>
+          )}
 
           <button type="submit" class="btn btn-primary subscribe__submit" id="rr-submit">
             Subscribe to Reg-Radar
@@ -186,7 +196,7 @@ const outputStyles = [
               <Icon name="lucide:check-circle" size={20} />
             </div>
             <div>
-              <p><strong>Check your inbox — confirm your subscription to activate your Reg-Radar.</strong></p>
+              <p><strong>Check your inbox to confirm your SorticAI Reg-Radar subscription.</strong></p>
               <p>If the confirmation email does not arrive within a few minutes, please check your spam folder.</p>
             </div>
           </div>
@@ -542,6 +552,8 @@ const outputStyles = [
   const errorPanel = document.getElementById('rr-error') as HTMLElement;
   const errorText = document.getElementById('rr-error-text') as HTMLElement;
   const genericErrorHTML = errorText.innerHTML;
+  // Mirrors the frontmatter constant (D22 global edition) — see the data attribute on the form.
+  const PERSONALIZATION_ENABLED = form.dataset.personalizationEnabled === 'true';
 
   function clearErrors() {
     errorPanel.hidden = true;
@@ -597,24 +609,36 @@ const outputStyles = [
 
     clearErrors();
 
-    const regulatoryFocus = data.getAll('regulatoryFocus').map(String);
-    if (regulatoryFocus.length === 0) {
-      showFieldError('regulatoryFocus', 'Select at least one regulatory focus area.');
-      return;
-    }
+    let payload: Record<string, unknown>;
 
-    const payload = {
-      email: String(data.get('email') ?? '').trim(),
-      organisationType: String(data.get('organisationType') ?? ''),
-      jurisdictionFocus: String(data.get('jurisdictionFocus') ?? ''),
-      regulatoryFocus,
-      clientContext: String(data.get('clientContext') ?? '').trim(),
-      outputStyle: String(data.get('outputStyle') ?? ''),
-      numberOfItems: Number(data.get('numberOfItems') ?? 3),
-      frequency: String(data.get('frequency') ?? ''),
-      locale: 'en',
-      website: String(data.get('website') ?? ''),
-    };
+    if (PERSONALIZATION_ENABLED) {
+      // Personalized contract — enum wire values are shared with the platform; never rename.
+      const regulatoryFocus = data.getAll('regulatoryFocus').map(String);
+      if (regulatoryFocus.length === 0) {
+        showFieldError('regulatoryFocus', 'Select at least one regulatory focus area.');
+        return;
+      }
+
+      payload = {
+        email: String(data.get('email') ?? '').trim(),
+        organisationType: String(data.get('organisationType') ?? ''),
+        jurisdictionFocus: String(data.get('jurisdictionFocus') ?? ''),
+        regulatoryFocus,
+        clientContext: String(data.get('clientContext') ?? '').trim(),
+        outputStyle: String(data.get('outputStyle') ?? ''),
+        numberOfItems: Number(data.get('numberOfItems') ?? 3),
+        frequency: String(data.get('frequency') ?? ''),
+        locale: 'en',
+        website: String(data.get('website') ?? ''),
+      };
+    } else {
+      // D22 global edition (D5a): email only — the preference controls are not rendered.
+      payload = {
+        email: String(data.get('email') ?? '').trim(),
+        locale: 'en',
+        website: String(data.get('website') ?? ''),
+      };
+    }
 
     // Loading state
     const originalHTML = submitBtn.innerHTML;
