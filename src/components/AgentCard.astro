@@ -1,0 +1,21 @@
+---
+interface Props {
+  agent: {
+    slug: string;
+    name: string;
+    field: string;
+    status: string;
+    expertRole: string;
+  };
+}
+
+const { agent } = Astro.props;
+const href = agent.slug === 'free-ip-sentinel' ? '/skill/' : `/agents/${agent.slug}/`;
+---
+
+<a class="card" href={href}>
+  <h3>{agent.name}</h3>
+  <p>{agent.field}</p>
+  <p class="status">{agent.status}</p>
+  <p>{agent.expertRole}</p>
+</a>

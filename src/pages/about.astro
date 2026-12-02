@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/SiteLayout.astro';
+import PlaceholderSection from '../components/PlaceholderSection.astro';
+
+const people = ['TODO person one', 'TODO person two', 'TODO person three', 'TODO person four'];
+---
+
+<BaseLayout title="TODO copy (about/meta-title)" description="TODO copy (about/meta-description)">
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <h1>TODO copy (about/hero)</h1>
+        <p>TODO copy (about/company)</p>
+      </div>
+    </section>
+    <PlaceholderSection page="about" section="people">
+      <div class="grid">
+        {people.map((person) => (
+          <article class="card">
+            <h3>{person}</h3>
+            <p>TODO copy (about/person)</p>
+          </article>
+        ))}
+      </div>
+    </PlaceholderSection>
+    <PlaceholderSection page="about" section="cta">
+      <a class="button-link" href="/contact/">TODO copy (about/cta)</a>
+    </PlaceholderSection>
+  </main>
+</BaseLayout>

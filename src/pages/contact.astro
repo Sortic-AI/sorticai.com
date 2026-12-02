@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/SiteLayout.astro';
+import PlaceholderSection from '../components/PlaceholderSection.astro';
+---
+
+<BaseLayout title="TODO copy (contact/meta-title)" description="TODO copy (contact/meta-description)">
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <h1>TODO copy (contact/hero)</h1>
+        <p>TODO copy (contact/intro)</p>
+      </div>
+    </section>
+    <PlaceholderSection page="contact" section="form">
+      <form class="form-grid" aria-label="TODO copy (contact/form-label)">
+        <label>
+          TODO copy (contact/form-name)
+          <input type="text" name="name" autocomplete="name" />
+        </label>
+        <label>
+          TODO copy (contact/form-email)
+          <input type="email" name="email" autocomplete="email" />
+        </label>
+        <label>
+          TODO copy (contact/form-topic)
+          <select name="topic">
+            <option>TODO copy (contact/form-topic-option)</option>
+          </select>
+        </label>
+        <label>
+          TODO copy (contact/form-message)
+          <textarea name="message"></textarea>
+        </label>
+        <button type="button">TODO copy (contact/form-button)</button>
+      </form>
+    </PlaceholderSection>
+    <PlaceholderSection page="contact" section="next" />
+    <PlaceholderSection page="contact" section="privacy">
+      <a href="/privacy/">TODO copy (contact/privacy-link)</a>
+    </PlaceholderSection>
+  </main>
+</BaseLayout>
