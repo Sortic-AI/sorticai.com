@@ -1,0 +1,72 @@
+/* SorticAI website tokens for the web-v3 build.
+   Maps 1:1 to brand-spec.yaml v02 (0.2.0-draft, 25 Nov 2026).
+   The build should copy this file to tokens.css (Route B, site-wide).
+   Do not load fonts from fonts.googleapis.com or fonts.gstatic.com.
+   Route A tokens live in investors.css and must stay scoped to /investors.
+*/
+
+:root {
+  /* tokens.color.route_b.palette */
+  --color-navy: #244065;
+  --color-navy-deep: #1B3A5F;
+  --color-green-signal: #7ABF51;
+  --color-green-text: #2F6B22;
+  --color-ink: #1A1A2E;
+  --color-muted: #5A6275;
+  --color-paper: #F7F8FA;
+  --color-white: #FFFFFF;
+  --color-frost: #E8EEF6;
+  --color-line: #C9D4E0;
+  --color-alert: #A33A2A;
+
+  /* tokens.color.route_b.status */
+  --status-agent-on: #2F6B22;
+  --status-agent-off: #5A6275;
+  --status-pending-review: #8A5A00;
+  --status-approved: #2F6B22;
+  --status-blocked: #A33A2A;
+  --status-not-filed: #A33A2A;
+
+  /* tokens.type.route_b */
+  --font-display: "Space Grotesk", "IBM Plex Sans", Arial, sans-serif;
+  --font-body: Inter, "IBM Plex Sans", Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* tokens.type_scale_px */
+  --type-display-xl: 72px;
+  --type-display: 56px;
+  --type-h1: 40px;
+  --type-h2: 28px;
+  --type-h3: 22px;
+  --type-body-lg: 18px;
+  --type-body: 16px;
+  --type-small: 14px;
+  --type-caption: 12px;
+  --line-height-body: 1.5;
+  --line-height-display: 1.1;
+
+  /* tokens.spacing_px.scale and related */
+  --space-base: 4px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-card-padding: 24px;
+
+  /* tokens.radius_px */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --radius-default-card: 10px;
+
+  /* tokens.rules */
+  --rule-accent: 4px;
+  --rule-hairline: 1px;
+}

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/SiteLayout.astro';
+import PlaceholderSection from '../../components/PlaceholderSection.astro';
+import agents from '../../data/agents.json';
+
+export function getStaticPaths() {
+  return agents.map((agent) => ({
+    params: { slug: agent.slug },
+    props: { agent },
+  }));
+}
+
+interface Props {
+  agent: (typeof agents)[number];
+}
+
+const { agent } = Astro.props as Props;
+
+if (agent.slug === 'free-ip-sentinel') {
+  return Astro.redirect('/skill/', 301);
+}
+
+const page = `agents-${agent.slug}`;
+---
+
+<BaseLayout title={`TODO copy (${page}/meta-title)`} description={`TODO copy (${page}/meta-description)`}>
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <h1>{agent.name}</h1>
+        <p>{agent.field}</p>
+        <p class="status">{agent.status}</p>
+      </div>
+    </section>
+    <PlaceholderSection page={page} section="status">
+      <p class="status">{agent.status}</p>
+    </PlaceholderSection>
+    <PlaceholderSection page={page} section="what-it-does" />
+    <PlaceholderSection page={page} section="what-it-does-not" />
+    <PlaceholderSection page={page} section="accountable-expert">
+      <p>{agent.expertRole}</p>
+    </PlaceholderSection>
+    <PlaceholderSection page={page} section="demo-slot">
+      <p>{`TODO copy (${page}/no-public-demo)`}</p>
+    </PlaceholderSection>
+    <PlaceholderSection page={page} section="cta">
+      <a class="button-link" href="/contact/">{`TODO copy (${page}/cta)`}</a>
+    </PlaceholderSection>
+  </main>
+</BaseLayout>

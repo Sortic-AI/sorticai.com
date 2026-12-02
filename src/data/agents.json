@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "us-trademark-filing",
+    "name": "US trademark filing agent",
+    "field": "Intellectual property",
+    "status": "Live",
+    "expertRole": "Licensed attorney"
+  },
+  {
+    "slug": "trademark-intake",
+    "name": "Trademark intake and first assessment",
+    "field": "Intellectual property",
+    "status": "In development",
+    "expertRole": "Licensed attorney"
+  },
+  {
+    "slug": "ai-use-case-health-check",
+    "name": "AI use-case health check",
+    "field": "Intellectual property",
+    "status": "Rolling out to production",
+    "expertRole": "Qualified lawyer"
+  },
+  {
+    "slug": "reg-radar",
+    "name": "Reg-Radar",
+    "field": "Intellectual property",
+    "status": "Rolling out to production",
+    "expertRole": "Lawyer"
+  },
+  {
+    "slug": "free-ip-sentinel",
+    "name": "Free IP Sentinel",
+    "field": "Intellectual property",
+    "status": "Free open source",
+    "expertRole": "Qualified IP attorney"
+  }
+]
