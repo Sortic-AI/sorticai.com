@@ -1,0 +1,88 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+const paths = [
+  '/',
+  '/platform/',
+  '/agents/',
+  '/agents/us-trademark-filing/',
+  '/agents/trademark-intake/',
+  '/agents/reg-radar/',
+  '/agents/ai-use-case-health-check/',
+  '/fields/',
+  '/skill/',
+  '/about/',
+  '/contact/',
+  '/privacy/',
+  '/investors/',
+  '/reg-radar/',
+];
+
+const axeTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+
+for (const route of paths) {
+  test(`${route} loads with noindex, a CTA and the disclaimer`, async ({ page }) => {
+    const response = await page.goto(route);
+    expect(response?.status()).toBeLessThan(400);
+    await expect(page.locator('h1')).toHaveCount(1);
+    const robots = await page.locator('meta[name="robots"]').getAttribute('content');
+    expect(robots).toMatch(/noindex/i);
+    await expect(page.locator('a.cta, button.cta').first()).toBeVisible();
+    await expect(page.locator('.disclaimer').first()).toContainText(
+      'SorticAI does not file, sign or give legal, investment or other professional advice. Experts do.',
+    );
+  });
+
+  test(`${route} meets WCAG 2.2 AA`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(route);
+    const results = await new AxeBuilder({ page }).withTags(axeTags).analyze();
+    expect(results.violations).toEqual([]);
+  });
+}
+
+test('nav opens at 390 and stays on one line at 1440', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const toggle = page.locator('.nav-toggle');
+  await expect(toggle).toBeVisible();
+  await expect(page.locator('#site-nav')).toBeHidden();
+  await toggle.click();
+  await expect(page.locator('#site-nav a')).toHaveCount(6);
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(toggle).toBeHidden();
+  const tops = await page.locator('#site-nav a').evaluateAll((links) => links.map((link) => link.getBoundingClientRect().top));
+  expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(4);
+});
+
+test('only a Live status uses the green pill', async ({ page }) => {
+  let liveCount = 0;
+  for (const route of paths) {
+    await page.goto(route);
+    const pills = page.locator('.status-pill');
+    const count = await pills.count();
+    for (let index = 0; index < count; index += 1) {
+      const pill = pills.nth(index);
+      const text = (await pill.innerText()).trim();
+      const live = /^Live\b/.test(text);
+      const color = await pill.evaluate((element) => getComputedStyle(element).color);
+      const background = await pill.evaluate((element) => getComputedStyle(element).backgroundColor);
+      expect(background).not.toBe('rgb(122, 191, 81)');
+      if (live) {
+        liveCount += 1;
+        expect(color).toBe('rgb(47, 107, 34)');
+        await expect(pill).toHaveClass(/is-live/);
+      } else {
+        await expect(pill).not.toHaveClass(/is-live/);
+        expect(color).not.toBe('rgb(47, 107, 34)');
+      }
+    }
+  }
+  expect(liveCount).toBeGreaterThan(0);
+});
+
+test('the old Free IP Sentinel path points at the skill page', async ({ page }) => {
+  await page.goto('/agents/free-ip-sentinel/');
+  await expect(page).toHaveURL(/\/skill\/?$/);
+});

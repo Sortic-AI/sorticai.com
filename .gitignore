@@ -1,6 +1,12 @@
 node_modules/
 dist/
+dist-live/
 .astro/
 .DS_Store
+.plan/
+test-results/
+playwright-report/
+blob-report/
+.lighthouseci/
 
 .claude/settings.local.json

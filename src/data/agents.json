@@ -3,35 +3,105 @@
     "slug": "us-trademark-filing",
     "name": "US trademark filing agent",
     "field": "Intellectual property",
-    "status": "Live",
-    "expertRole": "Licensed attorney"
+    "status": "Live since December 2026. Access by invitation.",
+    "decidingExpert": "A licensed US attorney.",
+    "path": "/agents/us-trademark-filing/",
+    "oneLine": "Prepares a US trademark filing for attorney review.",
+    "inputs": "The mark, the goods and services, and the applicant intake answers.",
+    "prepares": "USPTO application preparation, TMEP refusal flags and an attorney review pack.",
+    "never": "It never files. It never says a mark is clear. It never represents anyone before the USPTO.",
+    "demo": "No public demo. Access is by invitation.",
+    "legal": [
+      "In the US, trademark filings before the USPTO are made by the applicant or a licensed US attorney, and applicants based outside the US must be represented by a US-licensed attorney. SorticAI prepares the work for that attorney. It never files or represents anyone."
+    ],
+    "cta": { "href": "/contact/", "label": "Request an invitation" },
+    "sources": [
+      { "t": "USPTO trademark application pages", "href": "https://www.uspto.gov/trademarks/apply" },
+      { "t": "TMEP", "href": "https://tmep.uspto.gov/RDMS/TMEP/current" }
+    ]
   },
   {
     "slug": "trademark-intake",
     "name": "Trademark intake and first assessment",
     "field": "Intellectual property",
     "status": "In development",
-    "expertRole": "Licensed attorney"
+    "decidingExpert": "A licensed attorney.",
+    "path": "/agents/trademark-intake/",
+    "oneLine": "Finds the mark and the goods, and proposes classes tied to evidence.",
+    "inputs": "The mark, the goods and the evidence the firm already holds.",
+    "prepares": "A pack for trademark intake and first assessment, with trademark classes and the goods and services lined up for an attorney.",
+    "never": "It never files and it never says a mark is clear.",
+    "demo": "No public demo.",
+    "legal": [],
+    "cta": { "href": "/contact/", "label": "Apply for a pilot" },
+    "sources": [
+      { "t": "Nice Classification", "href": "https://www.wipo.int/en/web/classification-nice" },
+      { "t": "USPTO trademark application pages", "href": "https://www.uspto.gov/trademarks/apply" }
+    ]
   },
   {
     "slug": "ai-use-case-health-check",
     "name": "AI use-case health check",
     "field": "Intellectual property",
-    "status": "Rolling out to production",
-    "expertRole": "Qualified lawyer"
+    "status": "Rolling out to production. TO CONFIRM.",
+    "decidingExpert": "A qualified lawyer approves the report.",
+    "path": "/agents/ai-use-case-health-check/",
+    "oneLine": "Reviews a planned AI use case and returns a lawyer-approved report.",
+    "inputs": "A written description of the planned AI use case.",
+    "prepares": "An AI use case review with questions for a lawyer, and a lawyer-approved report. Not a formal attestation.",
+    "never": "It does not file, sign or give legal advice. It is not an official assessment.",
+    "demo": "No public demo.",
+    "legal": [
+      "See the European Commission page on artificial intelligence. The report is not an official assessment."
+    ],
+    "cta": { "href": "/contact/", "label": "Apply for a pilot" },
+    "sources": [
+      {
+        "t": "European Commission page on artificial intelligence",
+        "href": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/europe-fit-digital-age/excellence-and-trust-artificial-intelligence_en"
+      }
+    ]
   },
   {
     "slug": "reg-radar",
     "name": "Reg-Radar",
     "field": "Intellectual property",
-    "status": "Rolling out to production",
-    "expertRole": "Lawyer"
+    "status": "Rolling out to production. TO CONFIRM.",
+    "decidingExpert": "A lawyer reviews every edition before it is sent.",
+    "path": "/agents/reg-radar/",
+    "oneLine": "Delivers a weekly AI regulation brief from official texts.",
+    "inputs": "Official texts for the EU and the Czech Republic.",
+    "prepares": "An edition with citations and questions flagged for expert review.",
+    "never": "It never sends an edition before a lawyer has reviewed it. It never gives legal advice.",
+    "demo": "No public demo.",
+    "legal": [],
+    "cta": { "href": "/contact/", "label": "Apply for a pilot" },
+    "sources": [
+      {
+        "t": "European Commission page on artificial intelligence",
+        "href": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/europe-fit-digital-age/excellence-and-trust-artificial-intelligence_en"
+      },
+      { "t": "Czech collection of laws", "href": "https://e-sbirka.gov.cz/" }
+    ]
   },
   {
     "slug": "free-ip-sentinel",
     "name": "Free IP Sentinel",
     "field": "Intellectual property",
-    "status": "Free open source",
-    "expertRole": "Qualified IP attorney"
+    "status": "Free, open source",
+    "decidingExpert": "A qualified IP attorney decides if the work goes further. There is no in-product signer.",
+    "path": "/skill/",
+    "oneLine": "Spots IP-sensitive moments before you share, demo or publish.",
+    "inputs": "The work you are about to share, demo or publish.",
+    "prepares": "Show and hold maps, demo hygiene checks, AI contribution logs and staged disclosure steps.",
+    "never": "It is not legal advice and it does not replace an attorney. It does not file or sign.",
+    "demo": "No public demo inside this site. The project is on GitHub.",
+    "legal": [],
+    "cta": {
+      "href": "https://github.com/Reghnam/sortic-ip-sentinel-free",
+      "label": "View the project on GitHub"
+    },
+    "secondCta": { "href": "/platform/", "label": "See the Platform" },
+    "sources": []
   }
 ]

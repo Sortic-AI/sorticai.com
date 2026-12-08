@@ -1,7 +1,7 @@
 /* SorticAI website tokens for the web-v3 build.
    Maps 1:1 to brand-spec.yaml v02 (0.2.0-draft, 25 Nov 2026).
    The build should copy this file to tokens.css (Route B, site-wide).
-   Do not load fonts from fonts.googleapis.com or fonts.gstatic.com.
+   Do not load fonts from a third-party font host.
    Route A tokens live in investors.css and must stay scoped to /investors.
 */
 

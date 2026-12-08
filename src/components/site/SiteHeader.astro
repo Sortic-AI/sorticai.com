@@ -12,14 +12,21 @@ const links = [
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="SorticAI home">
-      <img src="/logo.png" alt="" width="48" height="48" />
+      <img src="/logo.png" alt="" width="80" height="96" />
     </a>
-    <nav aria-label="Primary navigation">
-      <ul class="nav-list">
-        {links.map((link) => (
-          <li><a href={link.href}>{link.label}</a></li>
-        ))}
-      </ul>
-    </nav>
+    <details class="nav-details">
+      <summary class="nav-toggle">Menu</summary>
+      <nav id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          {
+            links.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>

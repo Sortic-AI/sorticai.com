@@ -1,30 +1,6 @@
 ---
-import BaseLayout from '../layouts/SiteLayout.astro';
-import PlaceholderSection from '../components/PlaceholderSection.astro';
 import '../styles/investors.css';
+import StandardPage from '../components/StandardPage.astro';
 ---
 
-<BaseLayout title="TODO copy (investors/meta-title)" description="TODO copy (investors/meta-description)">
-  <main id="main-content" class="route-a" data-route="a">
-    <hr class="gold-rule" />
-    <section class="hero">
-      <div class="container">
-        <h1>TODO copy (investors/hero)</h1>
-        <p>TODO copy (investors/hero)</p>
-      </div>
-    </section>
-    <PlaceholderSection page="investors" section="thesis" />
-    <PlaceholderSection page="investors" section="why-it-matters" />
-    <PlaceholderSection page="investors" section="idea-to-production" />
-    <PlaceholderSection page="investors" section="company-structure" />
-    <PlaceholderSection page="investors" section="risks-and-gates" />
-    <PlaceholderSection page="investors" section="raise" />
-    <PlaceholderSection page="investors" section="ip-proof" />
-    <PlaceholderSection page="investors" section="market-and-model" />
-    <PlaceholderSection page="investors" section="phases" />
-    <PlaceholderSection page="investors" section="claims" />
-    <PlaceholderSection page="investors" section="cta">
-      <a class="btn-gold" href="/contact/">TODO copy (investors/cta)</a>
-    </PlaceholderSection>
-  </main>
-</BaseLayout>
+<StandardPage pageId="investors" />

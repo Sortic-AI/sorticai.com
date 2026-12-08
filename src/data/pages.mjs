@@ -1,0 +1,606 @@
+import agents from './agents.json' with { type: 'json' };
+import seoFile from './seo.json' with { type: 'json' };
+import site from './site.json' with { type: 'json' };
+
+export { agents, site };
+
+const pages = seoFile.pages;
+
+export function allPages() {
+  return pages;
+}
+
+export function byId(id) {
+  const page = pages.find((entry) => entry.id === id);
+  if (!page) throw new Error(`Unknown page ${id}`);
+  return page;
+}
+
+export function indexablePages() {
+  return pages.filter((page) => !page.noindex);
+}
+
+export function routeFor(id) {
+  return id === 'investors' ? 'a' : 'b';
+}
+
+export function crumbsFor(id) {
+  const page = byId(id);
+  if (id === 'home') return [];
+  const home = { name: 'Home', path: '/' };
+  const current = { name: page.crumb, path: page.path };
+  if (id === 'agents') return [home, current];
+  if (page.path.startsWith('/agents/') || id === 'reg-radar-legacy') {
+    return [home, { name: 'Agents', path: '/agents/' }, current];
+  }
+  return [home, current];
+}
+
+const sharedFaqs = [
+  {
+    q: 'What is SorticAI?',
+    a: 'SorticAI builds AI agents for expert work. AI agents prepare expert work. The expert decides and signs. The platform records every step. The product is for firms and teams whose documents are full of rules and whose output is signed by a named professional. Intellectual property is live today. Builders can start with the free Skill. Expert firms buy the Platform.',
+  },
+  {
+    q: 'What does it cost?',
+    a: 'The Skill is free. Platform is by pilot application. SorticAI does not publish prices or plan targets on this page. A firm that wants Platform asks for a pilot, and the team replies with the next step. There is no public fee for the free skill. Nothing on this site is an offer or a quote. Ask through the contact page if you want a conversation about a pilot.',
+  },
+  {
+    q: 'How does it work?',
+    a: 'You start a matter, the agent prepares findings with citations, and the accountable expert decides. Your team uploads documents or answers an intake in the Platform. A field agent drafts findings and points each one to an official source the expert can open. The expert reviews, edits and approves. The Platform then records who approved what, and when. The agent proposes. The accountable expert decides and signs. The platform records.',
+  },
+  {
+    q: 'Who decides?',
+    a: 'The accountable expert in the field decides and signs. In intellectual property that expert is a licensed attorney. The agent prepares the package and stops. It does not file, sign or send the work out. The named professional reviews, edits and approves before anything leaves the review. SorticAI records who approved what, and when. Your own experts remain responsible for the decision they sign.',
+  },
+  {
+    q: 'Which fields are live?',
+    a: 'Intellectual property is the live field. Brokerage and financial markets, cyber risk and Dispute Resolution are in development. Each field keeps the same pattern: the agent prepares an expert-ready package, and a named expert decides. No other field is marked live. Open the fields page to see the status of each one and the expert role that signs the work.',
+  },
+  {
+    q: 'What does SorticAI not do?',
+    a: 'SorticAI does not file, sign or give legal, investment or other professional advice. Experts do. An agent does not file with any office, send work to a client, route an order or submit anything to a court or tribunal. It does not tell you that a mark is clear. It does not replace the named expert. The Platform records the review. The decision stays with the accountable expert.',
+  },
+];
+
+const skillFaqs = [
+  {
+    q: 'Is it really free?',
+    a: 'Yes, the skill is free and open source. You can use Free IP Sentinel without buying the Platform. It is the free entry for individual professionals and builders. SorticAI does not put a price on this skill on the public site. If you later need an expert firm to prepare and sign work, that path is the Platform, and it starts with a pilot application rather than a public price.',
+  },
+  {
+    q: 'Does it give legal advice?',
+    a: 'No, it prepares your thinking and then stops. A qualified IP attorney decides if the work goes further. The skill is not legal advice and it does not replace an attorney. It does not file, sign or send anything. Use it to notice what to show and what to hold, then ask a qualified IP attorney before you treat the result as a decision.',
+  },
+  {
+    q: 'Do I have to use the Platform?',
+    a: 'No, the Platform is for expert firms. The skill stands on its own. You can keep using the free skill and never open a matter. When a moment needs an expert, such as a filing, a disclosure or a contract, you can move that case to the Platform. That step is a choice, not a requirement of the free skill.',
+  },
+];
+
+export const fields = [
+  {
+    id: 'intellectual-property',
+    name: 'Intellectual property',
+    status: 'Live',
+    expert: 'Licensed attorney',
+    text: 'Agents for trademark intake, filing preparation and review. A licensed attorney decides, signs and files.',
+  },
+  {
+    id: 'brokerage',
+    name: 'Brokerage and financial markets',
+    status: 'In development',
+    expert: 'Licensed advisor or responsible officer',
+    text: 'Decision support for staff of licensed investment firms and brokers. The licensed advisor or responsible officer at the firm decides. No investment advice, no order handling, and no output to end investors. No public demo yet.',
+  },
+  {
+    id: 'cyber-risk',
+    name: 'Cyber risk and EU regulatory evidence',
+    status: 'In development',
+    expert: 'Cyber risk lead or responsible officer',
+    text: 'Evidence work for EU cyber rules, including incident report drafts, vulnerability triage and supplier reviews. The cyber risk lead or responsible officer approves. No public demo yet.',
+  },
+  {
+    id: 'dispute-resolution',
+    name: 'Dispute Resolution',
+    status: 'In development',
+    expert: 'Dispute counsel',
+    text: 'Upstream contract review before a dispute escalates: clause maps and early warning triage. Dispute counsel decides. Nothing goes to a court or tribunal from SorticAI. No public demo yet.',
+  },
+];
+
+export const formCopy = {
+  labels: ['Name', 'Work email', 'Company', 'Role', 'Field', 'What would you like to see?'],
+  submit: 'Request a demo',
+  success: 'Thank you. We will reply by email.',
+  held: 'This preview keeps your words in the browser and does not transmit them.',
+  privacy: 'Privacy notice',
+  investor: 'Investors: write to us through the investor contact.',
+  investorLink: 'Investor contact',
+  options: ['Intellectual property', 'Financial markets', 'Cyber risk', 'Disputes', 'Other'],
+  error: 'Enter the missing fields.',
+};
+
+const leads = {
+  'us-trademark-filing': [
+    'It prepares a US filing for a licensed attorney and does not file the application.',
+  ],
+  'trademark-intake': [
+    'It proposes trademark classes and lines up the goods and services for an attorney.',
+  ],
+  'reg-radar': [
+    'Reg-Radar gathers EU AI regulation updates from official texts, and every edition is reviewed by a lawyer before it is sent.',
+  ],
+  'ai-use-case-health-check': [
+    'This page is an AI use case review that returns a lawyer-approved report.',
+  ],
+};
+
+function hero(id, paragraphs, ctas, note) {
+  return { kind: 'hero', h1: byId(id).h1, paragraphs, ctas, note };
+}
+
+function agentBlocks(agent) {
+  const links = [
+    { t: 'Agents', href: '/agents/' },
+    { t: 'Fields', href: '/fields/#intellectual-property' },
+    { t: 'Contact', href: '/contact/' },
+  ];
+  if (agent.slug === 'reg-radar') {
+    links.push({ t: 'Earlier Reg-Radar address', href: '/reg-radar/' });
+  }
+  const blocks = [
+    hero(agent.slug, leads[agent.slug] || [agent.oneLine], [agent.cta]),
+    { kind: 'status', slug: agent.slug },
+    {
+      kind: 'section',
+      h2: 'What the agent prepares',
+      paragraphs: [agent.oneLine, agent.inputs, agent.prepares],
+    },
+    { kind: 'section', h2: 'What it never does', paragraphs: [agent.never] },
+    { kind: 'section', h2: 'Who decides', paragraphs: [agent.decidingExpert] },
+  ];
+  if (agent.legal.length) {
+    blocks.push({ kind: 'section', h2: 'The legal frame', paragraphs: agent.legal });
+  }
+  blocks.push(
+    { kind: 'section', h2: 'Demo', paragraphs: [agent.demo] },
+    { kind: 'sources', h2: 'Official sources', links: agent.sources },
+    { kind: 'section', h2: 'Related pages', links },
+  );
+  return blocks;
+}
+
+const builders = {
+  home() {
+    return [
+      hero(
+        'home',
+        [
+          site.lockedLine,
+          'This is expert-reviewed AI, with agent-prepared work ready for the person who signs. The platform records every step. Live today in intellectual property, with more expert fields in development.',
+        ],
+        [
+          { href: '/contact/', label: 'Book a demo' },
+          { href: '/skill/', label: 'Get the free skill' },
+          { href: '/agents/', label: 'See the agents' },
+        ],
+      ),
+      {
+        kind: 'section',
+        h2: 'The problem',
+        paragraphs: [
+          'Expert firms sell judgment and method. Generic AI puts both at risk.',
+          'Trademark attorneys, regulatory officers, cyber risk leads and dispute counsel do work full of rules and documents, and a named professional signs it. AI can save the most time here. A wrong answer, or a leaked client file, also costs the most here.',
+        ],
+        points: [
+          'Know-how can leak. One careless paste puts client files and the firm method into a tool the firm does not control.',
+          'No record, no named decision. Generic chat does not record which source supported which answer, and it does not stop for the professional who carries the liability.',
+          'No checked field knowledge. Answers come from memory, not from an official source the expert can open and check.',
+        ],
+      },
+      {
+        kind: 'steps',
+        h2: 'How it works',
+        paragraphs: ['The agent proposes. The accountable expert decides and signs. The platform records.'],
+        steps: [
+          { h: 'Start a matter', p: 'Your team uploads documents or answers an intake in the SorticAI platform.' },
+          { h: 'The agent prepares', p: 'A field agent analyzes the material against official sources and drafts findings, each with its citation.' },
+          { h: 'The expert decides', p: 'The accountable expert in that field reviews, edits and approves each finding. In intellectual property, that is a licensed attorney.' },
+          { h: 'The platform records', p: 'The approved output is delivered with a record of who approved what, and when.' },
+        ],
+      },
+      {
+        kind: 'spotlight',
+        h2: 'Agents',
+        slug: 'us-trademark-filing',
+        paragraphs: ['Every agent has its own page: what it prepares, who signs, what it never does, and its status. The US trademark filing agent is listed first.'],
+        links: [{ t: 'See the agents', href: '/agents/' }],
+      },
+      {
+        kind: 'cards',
+        h2: 'Skill and Platform',
+        cards: [
+          {
+            h: 'Skill',
+            p: 'The Skill is the free entry for individual professionals and builders.',
+            href: '/skill/',
+            link: 'Get the free skill',
+          },
+          {
+            h: 'Platform',
+            p: 'IP firms buy Platform. The Platform is the paid step for expert firms.',
+            href: '/platform/',
+            link: 'See the Platform',
+          },
+        ],
+      },
+      {
+        kind: 'fields',
+        h2: 'Fields',
+        paragraphs: ['One platform. Expert fields, one at a time. Intellectual property is live. Brokerage and financial markets, cyber risk and Dispute Resolution are in development.'],
+        links: [{ t: 'See the fields', href: '/fields/' }],
+      },
+      {
+        kind: 'section',
+        h2: 'People',
+        paragraphs: ['David Velvéthy is Founder. Tony, Tom and Lukáš Lorenc are named on the About page. Their roles are still to confirm.'],
+        links: [{ t: 'About', href: '/about/' }],
+      },
+      { kind: 'faq', h2: 'Questions', faqs: sharedFaqs },
+      {
+        kind: 'cta',
+        h2: 'See it on your own expert work',
+        paragraphs: ['Book a demo, or ask about a pilot.'],
+        ctas: [
+          { href: '/contact/', label: 'Book a demo' },
+          { href: '/contact/', label: 'Ask about a pilot' },
+        ],
+      },
+    ];
+  },
+  platform() {
+    return [
+      hero(
+        'platform',
+        [
+          'Expert-reviewed AI workflows give a firm a matter record, with citations to official sources and a note of who approved what, and when. It is an AI platform for IP firms.',
+          'Built for expert firms. Your team starts a matter, a field agent prepares the findings with citations, and the accountable expert approves. Every step is recorded.',
+        ],
+        [
+          { href: '/contact/', label: 'Book a demo' },
+          { href: '/contact/', label: 'Ask about a pilot' },
+        ],
+      ),
+      {
+        kind: 'section',
+        h2: 'What a firm gets',
+        points: [
+          'Matters. One workspace per matter: documents, intake answers, agent findings and decisions in one place.',
+          'Findings with citations. Each finding points to the official source it rests on, so the expert can open it and check.',
+          'Expert review. Nothing leaves the review until the named expert has reviewed, edited and approved it.',
+          'Decision record. The delivered output carries a record of who approved what, and when.',
+          'Stop points. Agents are built with rules, official sources and stop points. Where judgment is needed, they stop and hand the work over.',
+        ],
+      },
+      {
+        kind: 'section',
+        h2: 'What the Platform never does',
+        paragraphs: ['It does not file with any office. It does not sign. It does not send output to clients or end investors. It does not give professional advice.'],
+      },
+      {
+        kind: 'section',
+        h2: 'Who buys it',
+        paragraphs: ['Expert firms in the field buy it. IP firms buy Platform. The Platform is the paid, business to business step. The free Skill is where individual professionals and builders start.'],
+        links: [{ t: 'See the Skill', href: '/skill/' }],
+      },
+      {
+        kind: 'section',
+        h2: 'Where it is going',
+        paragraphs: ['Client-owned AI is on the roadmap: models that a firm owns and trains on its own work. It is not a live feature today.'],
+      },
+      {
+        kind: 'drafts',
+        h2: 'Data and hosting',
+        paragraphs: ['These three points are draft, to confirm. They are not stated as current facts.'],
+        items: [
+          { title: 'Hosting region', status: 'Draft, to confirm' },
+          { title: 'Separate storage', status: 'Draft, to confirm' },
+          { title: 'Database address', status: 'Draft, to confirm' },
+        ],
+        links: [{ t: 'Privacy notice', href: '/privacy/' }],
+      },
+      { kind: 'faq', h2: 'Questions', faqs: sharedFaqs },
+    ];
+  },
+  agents() {
+    return [
+      hero(
+        'agents',
+        [
+          'This AI agent catalogue lists every expert-ready AI agent on the site, including the US trademark filing agent.',
+          'Open any entry to see what it prepares, who signs, what it never does and its status. Status is never shown as further along than the work really is.',
+        ],
+        [
+          { href: '/contact/', label: 'Apply for a pilot' },
+        ],
+      ),
+      { kind: 'catalogue' },
+    ];
+  },
+  fields() {
+    return [
+      hero(
+        'fields',
+        [
+          'Expert fields for AI agents share one platform. Intellectual property AI is the live field. Other fields are in development.',
+          'The pattern is the same in every field. The agent prepares an expert-ready package, and a named expert decides.',
+        ],
+        [
+          { href: '/contact/', label: 'Book a demo' },
+          { href: '/contact/', label: 'Ask about your field' },
+        ],
+      ),
+      {
+        kind: 'fields',
+        h2: 'The fields',
+        links: [{ t: 'See IP agents', href: '/agents/' }],
+      },
+      {
+        kind: 'section',
+        h2: 'Why intellectual property is first',
+        paragraphs: ['Trademark work is full of rules and documents, and a named professional signs it. That is the pattern every later field copies.'],
+      },
+      {
+        kind: 'cta',
+        h2: 'Join a field',
+        paragraphs: ['If you lead expert work in one of these fields and want to shape the first agents, tell us.'],
+        ctas: [{ href: '/contact/', label: 'Contact' }],
+      },
+    ];
+  },
+  skill() {
+    const skill = agents.find((agent) => agent.slug === 'free-ip-sentinel');
+    return [
+      hero(
+        'skill',
+        [
+          'The free IP Sentinel skill is an open source AI coding assistant skill. It runs IP checks before you publish.',
+          'Free IP Sentinel is a free, portable skill for AI coding assistants. Use it while you build. It tells you when a moment needs a second look.',
+        ],
+        [skill.cta, skill.secondCta],
+      ),
+      { kind: 'status', slug: 'free-ip-sentinel' },
+      {
+        kind: 'section',
+        h2: 'What it does',
+        points: [
+          'Flags moments where sharing, demoing or publishing may put your IP at risk.',
+          'Produces show and hold maps, demo hygiene checks, AI contribution logs and staged disclosure steps.',
+          'Works as a portable skill for AI coding assistants.',
+        ],
+      },
+      {
+        kind: 'section',
+        h2: 'Who it is for',
+        paragraphs: ['Individual professionals and builders who work with AI coding assistants and want to know what to show and what to hold before they go public.'],
+      },
+      {
+        kind: 'section',
+        h2: 'The idea of a free skill',
+        paragraphs: ['A skill is an expert workflow with rules, official sources and stop points. Giving one away costs you nothing and shows you how expert-first AI behaves: it prepares your thinking and then stops.'],
+      },
+      {
+        kind: 'section',
+        h2: 'What it is not',
+        paragraphs: [skill.never, skill.decidingExpert, skill.demo],
+      },
+      {
+        kind: 'steps',
+        h2: 'From Skill to Platform',
+        steps: [
+          { h: 'Start free', p: 'Install the skill and use it while you build.' },
+          { h: 'Spot the moment', p: 'The skill tells you when a case needs an expert, such as a filing, a disclosure or a contract.' },
+          { h: 'Route to an expert', p: 'For expert-ready preparation, the case moves to the Platform, where an expert firm works the matter with agents and signs the result.' },
+          { h: 'Keep the record', p: 'The Platform records who approved what, and when.' },
+        ],
+      },
+      { kind: 'faq', h2: 'Questions', faqs: skillFaqs },
+      {
+        kind: 'section',
+        h2: 'Related pages',
+        links: [
+          { t: 'Agents', href: '/agents/' },
+          { t: 'Fields', href: '/fields/#intellectual-property' },
+          { t: 'Contact', href: '/contact/' },
+          { t: 'See the Platform', href: '/platform/' },
+        ],
+      },
+    ];
+  },
+  about() {
+    return [
+      hero(
+        'about',
+        [
+          site.description,
+          site.lockedLine,
+          'The SorticAI team keeps the expert checkpoint in view. We build agents. Experts decide.',
+        ],
+        [{ href: '/contact/', label: 'Contact' }],
+      ),
+      {
+        kind: 'people',
+        h2: 'People',
+        people: [
+          { name: 'David Velvéthy', role: 'Founder', p: 'David Velvéthy is the Founder.' },
+          { name: 'Tony', role: 'Role TO CONFIRM', p: 'Tony is named here. Role TO CONFIRM.' },
+          { name: 'Tom', role: 'Role TO CONFIRM', p: 'Tom is named here. Role TO CONFIRM.' },
+          { name: 'Lukáš Lorenc', role: 'Role TO CONFIRM', p: 'Lukáš Lorenc is named here. Role TO CONFIRM.' },
+        ],
+      },
+      {
+        kind: 'section',
+        h2: 'How we work',
+        points: [
+          'Experts first. Every agent starts from the work of a named expert and ends with that expert decision.',
+          'Sources over memory. Findings cite official sources the expert can open and check.',
+          'Plain status. We label every product with the status that is true, and we do not round up.',
+          'Nothing filed, nothing signed by us. We prepare. Experts file and sign.',
+          'Everything recorded. Decisions are recorded, and so are our own.',
+        ],
+      },
+    ];
+  },
+  contact() {
+    return [
+      hero(
+        'contact',
+        [
+          'Book a SorticAI demo or send a pilot request. Investors can use the same form.',
+          'Tell us the field and what you want to see.',
+        ],
+        [{ href: '#investor', label: 'Investor contact' }],
+      ),
+      { kind: 'form' },
+    ];
+  },
+  privacy() {
+    return [
+      hero(
+        'privacy',
+        [
+          'This privacy page is a draft. It is not a published legal notice.',
+          'Who reviews it is still open. Treat the words below as a draft for the public site and the contact form.',
+        ],
+        [{ href: '/contact/', label: 'Contact' }],
+      ),
+      {
+        kind: 'section',
+        h2: 'What this draft covers',
+        paragraphs: [
+          'If you type a name, work email, company, role, field and a note into the contact form, this preview keeps those words in your browser and does not transmit them.',
+          'We would use a transmitted request only to answer it. This draft does not yet name a postal address.',
+        ],
+      },
+      {
+        kind: 'section',
+        h2: 'Your request',
+        paragraphs: ['You can ask us to access or delete a request once a transmission path exists. This draft does not offer a processing agreement, and it lists no sub-processors.'],
+      },
+      {
+        kind: 'section',
+        h2: 'Fonts and tracking',
+        paragraphs: ['Fonts are files on this site. The site does not call a third-party font host. The site does not run analytics and it does not set analytics cookies.'],
+      },
+      {
+        kind: 'section',
+        h2: 'Platform notes',
+        paragraphs: ['Hosting, storage and the database address are still draft, to confirm. The Platform page carries the same pending note. Nothing on this page states those items as current facts.'],
+        links: [{ t: 'Platform', href: '/platform/' }],
+      },
+    ];
+  },
+  investors() {
+    return [
+      hero(
+        'investors',
+        [
+          'AI prepares. The accountable expert decides and signs. The platform records. We start with intellectual property.',
+          site.lockedLine,
+        ],
+        [{ href: '/contact/#investor', label: 'Investor contact' }],
+        'This page is not an offer to invest and not investment advice.',
+      ),
+      {
+        kind: 'section',
+        h2: 'Thesis',
+        paragraphs: [
+          'AI now creates valuable, risky output faster than experts can review it. In regulated work, a named professional carries the liability, so the expert is the bottleneck. SorticAI sits at that checkpoint. Agents prepare an expert-ready package with citations. The accountable expert decides and signs. The platform records the decision. We do not replace the expert. We make the expert review possible at the speed of the work.',
+        ],
+      },
+      {
+        kind: 'steps',
+        h2: 'Product path',
+        steps: [
+          { h: 'Skill', p: 'A free entry for individual professionals and builders. It spots expert-worthy moments and routes them onward.' },
+          { h: 'Platform', p: 'The business to business product, bought by expert firms. Matters, agent findings with citations, expert approval and a full record.' },
+          { h: 'Client-owned AI', p: 'The roadmap step: models that a firm owns and trains on its own work. Not live today. It depends on legal review of model ownership and on a cost model that has been checked.' },
+        ],
+      },
+      {
+        kind: 'section',
+        h2: 'Why intellectual property is first',
+        paragraphs: ['Trademark and IP work is full of rules and documents, and a named professional signs it. That is the pattern every later field copies. IP gives a clear accountable expert, official sources to cite, and firms that already work this way.'],
+      },
+      {
+        kind: 'section',
+        h2: 'Who is named',
+        paragraphs: [
+          'The people named on this site are David Velvéthy, Tony, Tom and Lukáš Lorenc.',
+          'Lorenc IP is the IP anchor firm.',
+          'The parent owns the stack. Each field runs as its own practice.',
+        ],
+        links: [{ t: 'About', href: '/about/' }],
+      },
+      {
+        kind: 'section',
+        h2: 'Go to market',
+        paragraphs: ['Expert firms buy the Platform. The free Skill feeds it with people who already felt an expert-worthy moment. Other fields are in development. Numeric plan targets are not published on this public page.'],
+      },
+      {
+        kind: 'section',
+        h2: 'What must be true',
+        points: [
+          'Data isolation between firms. A failure here would be critical. Isolation tests must pass before the first external client. This gate cannot be compressed.',
+          'Client-owned AI ownership and liability. Legal review and a signed model-ownership agreement come before scaling.',
+          'Training cost. The cost model must hold on real firm datasets before continuous training starts.',
+          'Skill conversion. Free users may not move to paid reviews at the rate a plan assumes. We measure it early.',
+          'Sales cycles. IP firms adopt at their own pace. Adoption in the US may be slower than a plan assumes.',
+          'Build leverage. If measured leverage from AI-assisted building falls short, timelines extend.',
+          'Timing of revenue. If revenue arrives later than a plan assumes, the plan is re-opened rather than stretched in silence.',
+        ],
+      },
+      {
+        kind: 'section',
+        h2: 'What this page does not claim',
+        paragraphs: [
+          'This page is not an offer to invest and not investment advice.',
+          'No speed claim is published here. The US trademark filing agent page states that agent status. Read it there.',
+        ],
+        links: [{ t: 'US trademark filing agent', href: '/agents/us-trademark-filing/' }],
+      },
+    ];
+  },
+  'reg-radar-legacy'() {
+    return [
+      hero(
+        'reg-radar-legacy',
+        [
+          'This earlier address now opens the Reg-Radar agent page. The weekly brief is reviewed by a lawyer before any edition is sent.',
+        ],
+        [{ href: '/agents/reg-radar/', label: 'Open the Reg-Radar agent' }],
+      ),
+    ];
+  },
+};
+
+export function blocksFor(id) {
+  const agent = agents.find((entry) => entry.slug === id);
+  if (agent && agent.slug !== 'free-ip-sentinel') return agentBlocks(agent);
+  const build = builders[id];
+  if (!build) throw new Error(`No blocks for ${id}`);
+  return build();
+}
+
+export function hreflangLinks(current, catalog) {
+  const same = catalog.filter((page) => page.id === current.id);
+  const cs = same.find((page) => page.locale === 'cs');
+  const en = same.find((page) => page.locale === 'en') || current;
+  if (!cs) return [];
+  return [
+    { hreflang: 'en', href: new URL(en.path, site.origin).href },
+    { hreflang: 'cs', href: new URL(cs.path, site.origin).href },
+    { hreflang: 'x-default', href: new URL(en.path, site.origin).href },
+  ];
+}

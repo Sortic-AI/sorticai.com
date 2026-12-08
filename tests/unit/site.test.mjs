@@ -1,0 +1,172 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  agentsDocument,
+  llmsFull,
+  llmsTxt,
+  pageStrings,
+  robotsAllows,
+  robotsTxt,
+  schemasFor,
+  sitemapXml,
+} from '../../src/lib/machine.mjs';
+import { allPages, blocksFor, hreflangLinks, indexablePages } from '../../src/data/pages.mjs';
+import site from '../../src/data/site.json' with { type: 'json' };
+
+const banned = ['assur' + 'ance', 'guar' + 'antee', 'sa' + 'fe', 'certi' + 'fied', 'se' + 'cure', 'compli' + 'ant'];
+const hiddenNames = [['P', 'w', 'C'].join(''), ['Price', 'waterhouse'].join('')];
+
+function words(value) {
+  return value.trim().split(/\s+/).filter(Boolean);
+}
+
+function residualDigits(value) {
+  return value.replaceAll(site.updated, '').replaceAll('2026', '').match(/\d/g);
+}
+
+test('titles and descriptions are unique and in range', () => {
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const page of allPages()) {
+    assert.equal(titles.has(page.title), false, page.title);
+    assert.equal(descriptions.has(page.description), false, page.description);
+    titles.add(page.title);
+    descriptions.add(page.description);
+    assert.ok(page.title.length >= 50 && page.title.length <= 60, `${page.id} title ${page.title.length}: ${page.title}`);
+    assert.ok(
+      page.description.length >= 120 && page.description.length <= 160,
+      `${page.id} description ${page.description.length}: ${page.description}`,
+    );
+    assert.equal(page.locale, 'en');
+  }
+});
+
+test('primary keyword is in the title, h1 and first 100 words', () => {
+  for (const page of allPages()) {
+    if (!page.primary) continue;
+    const primary = page.primary.toLowerCase();
+    const body = pageStrings(page.id).join(' ');
+    const first = words(body).slice(0, 100).join(' ').toLowerCase();
+    assert.ok(page.title.toLowerCase().includes(primary), page.id);
+    assert.ok(page.h1.toLowerCase().includes(primary), page.id);
+    assert.ok(first.includes(primary), `${page.id} opening`);
+    for (const phrase of page.secondary) {
+      assert.ok(body.toLowerCase().includes(phrase.toLowerCase()), `${page.id} missing ${phrase}`);
+    }
+  }
+});
+
+test('faq answers are 40 to 80 words and copy stays inside the rules', () => {
+  const blob = allPages()
+    .map((page) => pageStrings(page.id).join('\n'))
+    .join('\n');
+  for (const word of banned) {
+    assert.equal(blob.toLowerCase().includes(word), false, word);
+  }
+  for (const name of hiddenNames) {
+    assert.equal(blob.toLowerCase().includes(name.toLowerCase()), false, name);
+  }
+  assert.equal(blob.includes('\u2014'), false);
+  assert.equal(blob.includes('\u2013'), false);
+  assert.equal(residualDigits(blob), null);
+  assert.match(blob, /AI agents prepare expert work\. The expert decides and signs\./);
+  const faqs = allPages().flatMap((page) => blocksFor(page.id).flatMap((block) => block.faqs || []));
+  assert.ok(faqs.length >= 6);
+  for (const faq of faqs) {
+    const count = words(faq.a).length;
+    assert.ok(count >= 40 && count <= 80, `${faq.q} ${count}`);
+    assert.match(faq.a, /\.$/);
+  }
+});
+
+test('Lorenc IP stays on the investors page only', () => {
+  assert.match(pageStrings('investors').join('\n'), /Lorenc IP/);
+  for (const page of indexablePages()) {
+    assert.equal(pageStrings(page.id).join('\n').includes('Lorenc IP'), false, page.id);
+  }
+  assert.equal(llmsFull().includes('Lorenc IP'), false);
+  assert.equal(llmsTxt().includes('Lorenc IP'), false);
+  assert.equal(JSON.stringify(agentsDocument()).includes('Lorenc IP'), false);
+  assert.equal(JSON.stringify(agentsDocument()).includes('/investors'), false);
+});
+
+test('hreflang renders only when a Czech page exists', () => {
+  const home = allPages().find((page) => page.id === 'home');
+  assert.deepEqual(hreflangLinks(home, allPages()), []);
+  const catalog = [
+    home,
+    { ...home, locale: 'cs', path: '/cs/' },
+  ];
+  const links = hreflangLinks(home, catalog);
+  assert.deepEqual(
+    links.map((link) => link.hreflang),
+    ['en', 'cs', 'x-default'],
+  );
+  assert.equal(links.find((link) => link.hreflang === 'x-default').href, links.find((link) => link.hreflang === 'en').href);
+});
+
+test('robots variants allow search crawlers and block training crawlers', () => {
+  const preview = robotsTxt(true);
+  const live = robotsTxt(false);
+  const agents = [
+    'OAI-SearchBot',
+    'ChatGPT-User',
+    'Claude-SearchBot',
+    'Claude-User',
+    'PerplexityBot',
+    'Perplexity-User',
+    'Googlebot',
+    'Bingbot',
+    'GPTBot',
+    'ClaudeBot',
+    'Google-Extended',
+  ];
+  const paths = ['/', '/agents/us-trademark-filing/', '/investors/'];
+  for (const agent of agents) {
+    for (const path of paths) assert.equal(robotsAllows(preview, agent, path), false, `${agent} ${path}`);
+  }
+  for (const agent of ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Googlebot']) {
+    assert.equal(robotsAllows(live, agent, '/'), true, agent);
+    assert.equal(robotsAllows(live, agent, '/agents/us-trademark-filing/'), true, agent);
+    assert.equal(robotsAllows(live, agent, '/investors/'), false, agent);
+    assert.equal(robotsAllows(live, agent, '/api/health'), false, agent);
+  }
+  for (const agent of ['GPTBot', 'ClaudeBot', 'Google-Extended']) {
+    assert.equal(robotsAllows(live, agent, '/'), false, agent);
+    assert.equal(robotsAllows(live, agent, '/platform/'), false, agent);
+  }
+  assert.match(live, /Sitemap: https:\/\/sorticai.com\/sitemap.xml/);
+  assert.equal(preview.includes('Sitemap:'), false);
+});
+
+test('machine files leave investors and the agent card out', () => {
+  const full = llmsFull();
+  const brief = llmsTxt();
+  assert.ok(Buffer.byteLength(brief) < 10_000);
+  assert.match(brief, /^# SorticAI\n\n> /);
+  assert.match(brief, /Base URL: https:\/\/sorticai.com/);
+  assert.equal(brief.includes('/investors'), false);
+  assert.equal(full.includes('/investors'), false);
+  assert.match(full, new RegExp(site.description.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.match(full, /Last updated: 2026-12-08/);
+  const doc = agentsDocument();
+  const filing = doc.agents.find((agent) => agent.slug === 'us-trademark-filing');
+  assert.equal(filing.status, 'Live since December 2026. Access by invitation.');
+  assert.equal(doc.agents.length, 5);
+  const sitemap = sitemapXml(true);
+  assert.equal(sitemap.includes('<loc>'), false);
+  const liveMap = sitemapXml(false);
+  assert.match(liveMap, /https:\/\/sorticai.com\/platform\//);
+  assert.equal(liveMap.includes('https://sorticai.com/investors/'), false);
+  assert.equal(liveMap.includes('https://sorticai.com/reg-radar/'), false);
+  assert.match(liveMap, /https:\/\/sorticai.com\/agents\/reg-radar\//);
+  const schemas = JSON.stringify(schemasFor('home'));
+  assert.match(schemas, /"@type":"Organization"/);
+  assert.match(schemas, /"slogan":"AI agents prepare expert work\. The expert decides and signs\."/);
+  assert.equal(schemas.includes('aggregateRating'), false);
+  assert.equal(schemas.includes('offers'), false);
+  const agentSchema = JSON.stringify(schemasFor('us-trademark-filing'));
+  assert.match(agentSchema, /SoftwareApplication/);
+  assert.match(agentSchema, /"operatingSystem":"Web"/);
+  assert.equal(agentSchema.includes('offers'), false);
+});

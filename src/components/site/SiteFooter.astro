@@ -1,10 +1,24 @@
+---
+import site from '../../data/site.json';
+---
+
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>TODO copy (site/footer)</p>
-    <nav aria-label="Footer navigation">
+    <p data-entity="description">{site.description}</p>
+    <p>{site.lockedLine}</p>
+    <p class="disclaimer">{site.disclaimer}</p>
+    <p>
+      <time datetime={site.updated}>{site.updatedLabel}</time>
+    </p>
+    <p>{site.ownerLabel}</p>
+    <nav aria-label="Footer">
       <ul class="footer-links">
-        <li><a href="/investors/">Investors</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
         <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/investors/">Investors</a></li>
+        <li><a href="/platform/">Platform</a></li>
+        <li><a href="/skill/">Skill</a></li>
       </ul>
     </nav>
   </div>

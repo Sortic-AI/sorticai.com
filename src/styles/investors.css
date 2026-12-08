@@ -11,7 +11,7 @@
   src: url("/fonts/Outfit-VariableFont_wght.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 .route-a,
@@ -71,9 +71,14 @@
   text-transform: uppercase;
 }
 
+.route-a :focus-visible,
+[data-route="a"] :focus-visible {
+  outline-color: var(--color-gold-bright);
+}
+
 .route-a a,
 [data-route="a"] a {
-  color: var(--color-gold);
+  color: var(--color-gold-bright);
 }
 
 .route-a .btn-gold,
@@ -81,7 +86,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: 48px;
   padding: 0 20px;
   background: var(--color-gold);
   color: var(--color-black);
@@ -96,7 +101,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: 48px;
   padding: 0 20px;
   background: transparent;
   color: var(--color-ivory);
@@ -114,7 +119,7 @@
   border: 1px solid var(--color-gold);
   color: var(--color-gold-bright);
   font-family: var(--font-data);
-  font-size: 11px;
+  font-size: 0.875rem;
   letter-spacing: 0.02em;
   border-radius: var(--radius-sm);
 }
@@ -157,7 +162,7 @@
 
 .route-a .disclaimer,
 [data-route="a"] .disclaimer {
-  color: var(--color-mute-dark);
-  font-size: var(--type-small);
+  color: var(--color-ivory);
+  font-size: 1rem;
   line-height: 1.5;
 }

@@ -4,8 +4,12 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/finalize-dist.mjs",
     "gate": "node scripts/content-gate.mjs dist",
+    "check": "node scripts/content-gate.mjs dist && node scripts/check-built-site.mjs",
+    "test:unit": "node --test tests/unit",
+    "test:e2e": "playwright test",
+    "lhci": "lhci autorun",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -16,5 +20,10 @@
     "@iconify-json/lucide": "^1.2.34",
     "astro": "^5.5.0",
     "astro-icon": "^1.1.5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.2"
   }
 }

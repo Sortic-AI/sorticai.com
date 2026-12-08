@@ -1,24 +1,25 @@
 ---
 import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/site.css';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
+import site from '../data/site.json';
+import { byId, crumbsFor, hreflangLinks, allPages, routeFor } from '../data/pages.mjs';
+import { absolute, jsonLd, schemasFor } from '../lib/machine.mjs';
 
 interface Props {
-  title?: string;
-  description?: string;
-  structuredData?: Record<string, unknown>;
+  pageId: string;
 }
 
-const {
-  title = 'TODO copy (site/meta-title)',
-  description = 'TODO copy (site/meta-description)',
-  structuredData,
-} = Astro.props;
-
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
-const previewIsPublic = (import.meta.env.PUBLIC_PREVIEW ?? '1') === '1';
+const page = byId(Astro.props.pageId);
+const preview = (import.meta.env.PUBLIC_PREVIEW ?? '1') !== '0';
+const robots = preview || page.noindex ? 'noindex, nofollow' : 'index, follow';
+const canonical = absolute(page.path);
+const image = absolute('/og.png');
+const route = routeFor(page.id);
+const crumbs = crumbsFor(page.id);
+const schemas = schemasFor(page.id);
+const alternates = hreflangLinks(page, allPages());
 ---
 
 <!doctype html>
@@ -26,18 +27,59 @@ const previewIsPublic = (import.meta.env.PUBLIC_PREVIEW ?? '1') === '1';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    {previewIsPublic && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={canonicalUrl} />
+    <title>{page.title}</title>
+    <meta name="description" content={page.description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={page.title} />
+    <meta name="twitter:description" content={page.description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={site.name} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <title>{title}</title>
-    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+    <link rel="sitemap" href="/sitemap.xml" />
+    {
+      page.markdown && (
+        <link rel="alternate" type="text/markdown" href={absolute(`/md/${page.markdown}.md`)} />
+      )
+    }
+    {
+      alternates.map((link) => (
+        <link rel="alternate" hreflang={link.hreflang} href={link.href} />
+      ))
+    }
+    {schemas.map((schema) => <script type="application/ld+json" set:html={jsonLd(schema)} />)}
   </head>
   <body>
-    <a href="#main-content" class="skip-link">TODO copy (site/skip-link)</a>
+    <a class="skip-link" href="#main-content">{site.skip}</a>
     <SiteHeader />
-    <slot />
+    <main id="main-content" class={route === 'a' ? 'route-a' : undefined} data-route={route === 'a' ? 'a' : undefined}>
+      {
+        crumbs.length > 0 && (
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              {crumbs.map((crumb) => (
+                <li>
+                  <a href={crumb.path} aria-current={crumb.path === page.path ? 'page' : undefined}>
+                    {crumb.name}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+      <slot />
+    </main>
     <SiteFooter />
   </body>
 </html>
