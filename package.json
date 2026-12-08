@@ -7,7 +7,7 @@
     "build": "astro build && node scripts/finalize-dist.mjs",
     "gate": "node scripts/content-gate.mjs dist",
     "check": "node scripts/content-gate.mjs dist && node scripts/check-built-site.mjs",
-    "test:unit": "node --test tests/unit",
+    "test:unit": "node --test tests/unit/site.test.mjs",
     "test:e2e": "playwright test",
     "lhci": "lhci autorun",
     "preview": "astro preview"
