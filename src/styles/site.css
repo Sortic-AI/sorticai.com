@@ -416,3 +416,149 @@ main:not(.route-a) > .hero .button-link.secondary {
     scroll-behavior: auto;
   }
 }
+
+/* Flow diagrams (Skill and Platform) */
+.flow {
+  margin-block: var(--space-16);
+}
+
+.flow svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.flow .flow-tall {
+  display: none;
+  margin-inline: auto;
+  max-width: 22rem;
+}
+
+.flow-box {
+  fill: var(--color-white);
+  stroke: var(--color-navy);
+  stroke-width: 1.5;
+}
+
+.flow-box.is-expert {
+  fill: var(--color-frost);
+  stroke: var(--color-green-text);
+  stroke-width: 2;
+}
+
+.flow-bar {
+  fill: var(--color-green-signal);
+}
+
+.flow-title {
+  fill: var(--color-navy);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.flow-line {
+  fill: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.flow-arrow {
+  fill: none;
+  stroke: var(--color-green-text);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+@media (max-width: 63.99rem) {
+  .flow .flow-wide {
+    display: none;
+  }
+
+  .flow .flow-tall {
+    display: block;
+  }
+}
+
+.diagram-stack {
+  display: grid;
+  gap: var(--space-32);
+}
+
+.diagram-figure {
+  background: var(--color-paper);
+  border: var(--rule-hairline) solid var(--color-line);
+  border-radius: var(--radius-lg);
+  margin: 0;
+  padding: var(--space-24);
+}
+
+.diagram-figure h3 {
+  margin-bottom: var(--space-8);
+}
+
+.diagram-figure figcaption {
+  color: var(--color-muted);
+}
+
+.aspects {
+  margin-top: var(--space-24);
+}
+
+/* Card alignment: equal heights, headers on at most two lines, footers at the bottom */
+.grid {
+  align-items: stretch;
+}
+
+main:not(.route-a) .card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+main:not(.route-a) .card > * {
+  margin-bottom: 0;
+}
+
+main:not(.route-a) .card h3 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-bottom: var(--space-4);
+}
+
+main:not(.route-a) .grid.align-heads .card h3 {
+  min-height: 2.5em;
+}
+
+.grid + p {
+  margin-top: var(--space-16);
+}
+
+main:not(.route-a) .card .status-pill {
+  align-self: flex-start;
+}
+
+main:not(.route-a) .card .card-foot {
+  margin-top: auto;
+  padding-top: var(--space-8);
+}
+
+main:not(.route-a) .card .role {
+  color: var(--color-green-text);
+  font-weight: 700;
+}
+
+main:not(.route-a) .card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.section-lead {
+  margin-bottom: var(--space-24);
+  max-width: 44rem;
+}
+
+.section p > a + a {
+  margin-left: var(--space-16);
+}

@@ -23,7 +23,6 @@ const lorencPages = new Set([
   'contact/index.html',
   'privacy/index.html',
 ]);
-const lorencPattern = /lorenc[\s-]*ip/i;
 const placeholderPatterns = [
   /\[(JAN|DAVID)-/,
   /to confirm/i,
@@ -93,7 +92,7 @@ function scanCopy(label, text, { allowLorenc = false, allowDigits = false } = {}
   for (const pattern of figurePatterns) {
     if (pattern.test(text)) fail(`${label} contains a blocked figure phrase: ${pattern}`);
   }
-  if (!allowLorenc && lorencPattern.test(text)) fail(`${label} names Lorenc IP outside the pages that may name it`);
+  if (!allowLorenc && /lorenc/i.test(text)) fail(`${label} names Lorenc IP outside the pages that may name it`);
   for (const pattern of placeholderPatterns) {
     if (pattern.test(text)) fail(`${label} contains an unresolved placeholder or stale copy: ${pattern}`);
   }
@@ -125,7 +124,7 @@ for (const file of files) {
   const allowLorenc = lorencPages.has(relative);
   const allowDigits = relative === 'privacy/index.html';
   scanCopy(relative, text, { allowLorenc, allowDigits });
-  if (!allowLorenc && lorencPattern.test(raw)) {
+  if (!allowLorenc && /lorenc/i.test(raw)) {
     fail(`${relative} names Lorenc IP in markup`);
   }
   const haystack = text.toLowerCase();

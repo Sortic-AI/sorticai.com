@@ -48,10 +48,12 @@ export function stringsFromBlocks(blocks) {
     for (const paragraph of block.paragraphs || []) out.push(flatten(paragraph));
     for (const point of block.points || []) out.push(point);
     for (const step of block.steps || []) out.push(step.h, step.p);
-    for (const card of block.cards || []) out.push(card.h, card.p, card.link);
+    for (const card of block.cards || []) out.push(card.h, card.p, card.link || '');
     for (const item of block.items || []) out.push(item.title, item.status);
     for (const faq of block.faqs || []) out.push(faq.q, faq.a);
-    for (const person of block.people || []) out.push(person.name, person.role, person.p);
+    for (const person of block.people || []) out.push(person.name, person.role, person.p, ...(person.points || []));
+    for (const diagram of block.diagrams || []) out.push(diagram.title, diagram.caption, diagram.link || '');
+    for (const aspect of block.aspects || []) out.push(aspect.h, aspect.p);
     for (const link of block.links || []) out.push(link.t);
     for (const cta of block.ctas || []) out.push(cta.label);
     if (block.kind === 'status' || block.kind === 'spotlight') pushAgent(out, block.slug);

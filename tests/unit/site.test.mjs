@@ -85,15 +85,21 @@ test('faq answers are 40 to 80 words and copy stays inside the rules', () => {
   }
 });
 
+test('no named individuals on any page', () => {
+  for (const page of indexablePages()) {
+    assert.doesNotMatch(pageStrings(page.id).join('\n'), /Velv[eé]thy|\bTony\b|\bTom\b|Luk[aá][sš]/, page.id);
+  }
+});
+
 test('Lorenc IP stays on the pages that may name it, and out of machine files', () => {
   const lorencPages = new Set(['investors', 'platform', 'about', 'contact', 'privacy']);
   assert.match(pageStrings('investors').join('\n'), /Lorenc IP/);
   assert.match(pageStrings('platform').join('\n'), /Lorenc IP/);
-  assert.match(pageStrings('about').join('\n'), /Lorenc IP/);
+  assert.doesNotMatch(pageStrings('about').join('\n'), /Lorenc/i);
   assert.match(pageStrings('privacy').join('\n'), /LORENC IP/);
   for (const page of indexablePages()) {
     if (lorencPages.has(page.id)) continue;
-    assert.equal(/lorenc[\s-]*ip/i.test(pageStrings(page.id).join('\n')), false, page.id);
+    assert.equal(/lorenc/i.test(pageStrings(page.id).join('\n')), false, page.id);
   }
   for (const body of [llmsFull(), llmsTxt(), JSON.stringify(agentsDocument())]) {
     assert.equal(/lorenc/i.test(body), false);

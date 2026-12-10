@@ -39,6 +39,7 @@ jobs:
           PUBLIC_PREVIEW=0 npm run build
           node scripts/content-gate.mjs dist
           node scripts/check-live-variant.mjs dist
+          test -d dist/md && test -f dist/llms.txt && test -f dist/llms-full.txt && test -f dist/agents.json && test -f dist/sitemap.xml
           if grep -rIil 'lorenc' dist/llms.txt dist/llms-full.txt dist/agents.json dist/sitemap.xml dist/md; then echo 'machine file names Lorenc' >&2; exit 1; fi
 
       - uses: actions/upload-pages-artifact@v3

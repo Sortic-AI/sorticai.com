@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import StatusPill from './site/StatusPill.astro';
+import FlowDiagram from './site/FlowDiagram.astro';
 import agents from '../data/agents.json';
 import site from '../data/site.json';
 import { blocksFor, contactEmail, fields, formCopy, routeFor } from '../data/pages.mjs';
@@ -103,13 +104,13 @@ function agentBySlug(slug: string) {
           <section class="section">
             <div class="container">
               <h2>Catalogue</h2>
-              <div class="grid">
+              <div class="grid align-heads">
                 {agents.map((agent) => (
                   <a class="card" href={agent.path}>
                     <h3>{agent.name}</h3>
                     <p>{agent.field}</p>
                     <StatusPill status={agent.status} slug={agent.slug} />
-                    <p>{agent.decidingExpert}</p>
+                    <p class="card-foot">{agent.decidingExpert}</p>
                   </a>
                 ))}
               </div>
@@ -126,13 +127,13 @@ function agentBySlug(slug: string) {
           <section class="section">
             <div class="container">
               <h2>{block.h2}</h2>
-              {block.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
-              <div class="grid">
+              {block.paragraphs?.map((paragraph) => <p class="section-lead">{paragraph}</p>)}
+              <div class="grid align-heads">
                 {fields.map((field) => (
                   <article class="card" id={field.id}>
                     <h3>{field.name}</h3>
                     <StatusPill status={field.status} />
-                    <p>{field.expert}</p>
+                    <p class="role">{field.expert}</p>
                     <p>{field.text}</p>
                   </article>
                 ))}
@@ -149,20 +150,70 @@ function agentBySlug(slug: string) {
         );
       }
 
+      if (block.kind === 'diagram') {
+        return (
+          <section class="section">
+            <div class="container">
+              <h2>{block.h2}</h2>
+              {block.paragraphs?.map((paragraph) => <p class="section-lead">{paragraph}</p>)}
+              <div class="diagram-stack">
+                {block.diagrams?.map((diagram) => (
+                  <figure class="diagram-figure">
+                    <h3>{diagram.title}</h3>
+                    <FlowDiagram variant={diagram.variant} />
+                    <figcaption>
+                      {diagram.caption}
+                      {diagram.href && (
+                        <>
+                          {' '}
+                          <a href={diagram.href}>{diagram.link}</a>
+                        </>
+                      )}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+              {block.aspects && (
+                <div class="grid aspects">
+                  {block.aspects.map((aspect) => (
+                    <article class="card">
+                      <h3>{aspect.h}</h3>
+                      <p>{aspect.p}</p>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        );
+      }
+
       if (block.kind === 'cards') {
         return (
           <section class="section">
             <div class="container">
               <h2>{block.h2}</h2>
-              <div class="grid">
+              {block.paragraphs?.map((paragraph) => <p class="section-lead">{paragraph}</p>)}
+              <div class:list={['grid', { 'align-heads': block.alignHeads }]}>
                 {block.cards?.map((card) => (
                   <article class="card">
                     <h3>{card.h}</h3>
                     <p>{card.p}</p>
-                    <a href={card.href}>{card.link}</a>
+                    {card.href && (
+                      <p class="card-foot">
+                        <a href={card.href}>{card.link}</a>
+                      </p>
+                    )}
                   </article>
                 ))}
               </div>
+              {block.links && (
+                <p>
+                  {block.links.map((link) => (
+                    <a href={link.href}>{link.t}</a>
+                  ))}
+                </p>
+              )}
             </div>
           </section>
         );
@@ -225,12 +276,20 @@ function agentBySlug(slug: string) {
           <section class="section">
             <div class="container">
               <h2>{block.h2}</h2>
+              {block.paragraphs?.map((paragraph) => <p class="section-lead">{paragraph}</p>)}
               <div class="grid">
                 {block.people?.map((person) => (
                   <article class="card">
                     <h3>{person.name}</h3>
                     <p class="role">{person.role}</p>
                     <p>{person.p}</p>
+                    {person.points && (
+                      <ul class="card-foot">
+                        {person.points.map((point) => (
+                          <li>{point}</li>
+                        ))}
+                      </ul>
+                    )}
                   </article>
                 ))}
               </div>

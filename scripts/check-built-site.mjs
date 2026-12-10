@@ -280,7 +280,7 @@ for (const href of external) {
 if (!byRoute.get('/investors/')?.html.includes('Lorenc IP')) fail('investors page does not name Lorenc IP');
 const lorencRoutes = new Set(['/investors/', '/platform/', '/about/', '/contact/', '/privacy/']);
 for (const page of fullPages) {
-  if (!lorencRoutes.has(page.route) && /lorenc[\s-]*ip/i.test(page.html)) fail(`${page.route} names Lorenc IP`);
+  if (!lorencRoutes.has(page.route) && /lorenc/i.test(page.html)) fail(`${page.route} names Lorenc IP`);
 }
 
 if (failures.length) {
