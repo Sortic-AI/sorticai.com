@@ -1,0 +1,32 @@
+---
+const links = [
+  { label: 'Platform', href: '/platform/' },
+  { label: 'Agents', href: '/agents/' },
+  { label: 'Fields', href: '/fields/' },
+  { label: 'Skill', href: '/skill/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="SorticAI home">
+      <img src="/logo.png" alt="" width="80" height="96" />
+    </a>
+    <details class="nav-details">
+      <summary class="nav-toggle">Menu</summary>
+      <nav id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          {
+            links.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

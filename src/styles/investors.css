@@ -1,0 +1,204 @@
+/* Route A (black and gold). Source: brand-spec.yaml v02 tokens.color.route_a / tokens.type.route_a.
+   SCOPE: /investors only. The web-v3 build should copy this to investors.css and
+   keep it scoped so gold never lands on Route B pages.
+   CI v2 "Headless ready": signal gold #D2AE62. Holding gold #C8A84E is not used
+   on this surface (never mix with signal gold).
+   CTA on gold is black #07080A. Never white text on gold.
+*/
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/Outfit-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: optional;
+}
+
+.route-a,
+[data-route="a"] {
+  /* tokens.color.route_a.palette */
+  --color-black: #07080A;
+  --color-panel: #0F1114;
+  --color-raised: #16191E;
+  --color-ivory: #ECE8DE;
+  --color-ivory-paper: #FAF7F0;
+  --color-gold: #D2AE62;
+  --color-gold-bright: #E6C77E;
+  --color-gold-deep: #A07D3A;
+  --color-gold-text: #7D5F22;
+  --color-mute-dark: #9A978F;
+  --color-mute-light: #6B5E4A;
+  --color-alert-dark: #E05A47;
+
+  /* tokens.color.route_a.status */
+  --status-agent-on: #D2AE62;
+  --status-agent-off: #9A978F;
+  --status-pending-review: #E0A030;
+  --status-approved: #D2AE62;
+  --status-blocked: #E05A47;
+  --status-not-filed: #E05A47;
+
+  /* tokens.type.route_a */
+  --font-display: Outfit, Arial, sans-serif;
+  --font-body: Outfit, Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, monospace;
+
+  background: var(--color-black);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+}
+
+.route-a h1,
+.route-a h2,
+.route-a h3,
+[data-route="a"] h1,
+[data-route="a"] h2,
+[data-route="a"] h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: var(--line-height-display, 1.1);
+  color: var(--color-ivory-paper);
+  letter-spacing: -0.02em;
+}
+
+.route-a .eyebrow,
+[data-route="a"] .eyebrow {
+  color: var(--color-gold-bright);
+  font-family: var(--font-data);
+  font-size: var(--type-caption);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.route-a :focus-visible,
+[data-route="a"] :focus-visible {
+  outline-color: var(--color-gold-bright);
+}
+
+.route-a a,
+[data-route="a"] a {
+  color: var(--color-gold-bright);
+}
+
+.route-a .btn-gold,
+[data-route="a"] .btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  background: var(--color-gold);
+  color: var(--color-black);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  border: 0;
+}
+
+.route-a .btn-gold-ghost,
+[data-route="a"] .btn-gold-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  background: transparent;
+  color: var(--color-ivory);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-gold);
+}
+
+.route-a .flag,
+[data-route="a"] .flag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold-bright);
+  font-family: var(--font-data);
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-sm);
+}
+
+.route-a .panel,
+[data-route="a"] .panel {
+  background: var(--color-panel);
+  border: 1px solid #1e2228;
+  border-radius: var(--radius-default-card);
+  padding: var(--space-card-padding);
+}
+
+.route-a .raised,
+[data-route="a"] .raised {
+  background: var(--color-raised);
+  border-radius: var(--radius-md);
+  padding: var(--space-16) var(--space-24);
+}
+
+.route-a .gold-rule,
+[data-route="a"] .gold-rule {
+  height: 2px;
+  background: var(--color-gold);
+  border: 0;
+}
+
+.route-a .muted,
+[data-route="a"] .muted {
+  color: var(--color-mute-dark);
+}
+
+.route-a .figure,
+[data-route="a"] .figure {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  color: var(--color-gold);
+  line-height: 1.15;
+}
+
+.route-a .disclaimer,
+[data-route="a"] .disclaimer {
+  color: var(--color-ivory);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.route-a .grid {
+  display: grid;
+  gap: var(--space-16);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.route-a .card {
+  background: var(--color-panel);
+  border: 1px solid #1e2228;
+  border-top: 2px solid var(--color-gold);
+  border-radius: var(--radius-default-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-card-padding);
+}
+
+.route-a .card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0;
+}
+
+.route-a .card p {
+  margin-bottom: 0;
+}
+
+.route-a .card .card-foot {
+  margin-top: auto;
+  padding-top: var(--space-8);
+}
+
+.route-a .section-lead {
+  margin-bottom: var(--space-24);
+  max-width: 44rem;
+}

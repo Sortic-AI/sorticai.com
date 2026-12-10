@@ -1,0 +1,76 @@
+---
+interface Props {
+  variant: 'skill' | 'platform';
+}
+
+const flows = {
+  skill: {
+    label: 'Skill flow: a build moment is checked against IP practice rules and turned into structured output, which you take to a qualified IP attorney.',
+    steps: [
+      { title: 'Build moment', lines: ['Share, demo or', 'publish'] },
+      { title: 'IP practice rules', lines: ['Grounded rules and', 'official sources'] },
+      { title: 'Structured output', lines: ['Show and hold map,', 'disclosure steps'] },
+      { title: 'Your IP attorney', lines: ['A qualified attorney', 'decides'] },
+    ],
+  },
+  platform: {
+    label: 'Platform flow, in development: a firm workspace, grounded field knowledge, specialist agents, then review and sign-off by a named expert.',
+    steps: [
+      { title: 'Firm workspace', lines: ['One matter per', 'piece of work'] },
+      { title: 'Field knowledge', lines: ['Official sources and', 'firm practice rules'] },
+      { title: 'Specialist agents', lines: ['IP agents and', 'Reg-Radar prepare'] },
+      { title: 'Review and sign-off', lines: ['Named expert signs,', 'steps are recorded'] },
+    ],
+  },
+};
+
+const flow = flows[Astro.props.variant];
+const last = flow.steps.length - 1;
+const W = 230;
+const GAP = 40;
+const H = 128;
+const VW = 320;
+const VH = 112;
+const VGAP = 36;
+---
+
+<div class="flow" role="img" aria-label={flow.label}>
+  <svg class="flow-wide" viewBox={`0 0 ${flow.steps.length * W + last * GAP} ${H + 8}`} aria-hidden="true" focusable="false">
+    {flow.steps.map((step, index) => {
+      const x = index * (W + GAP);
+      const accent = index === last;
+      return (
+        <g>
+          <rect x={x + 1} y="4" width={W - 2} height={H} rx="12" class={accent ? 'flow-box is-expert' : 'flow-box'} />
+          <rect x={x + 1} y="4" width={W - 2} height="6" rx="3" class="flow-bar" />
+          <text x={x + W / 2} y="54" class="flow-title" text-anchor="middle">{step.title}</text>
+          {step.lines.map((line, lineIndex) => (
+            <text x={x + W / 2} y={84 + lineIndex * 21} class="flow-line" text-anchor="middle">{line}</text>
+          ))}
+          {index < last && (
+            <path d={`M ${x + W + 6} ${4 + H / 2} h ${GAP - 16} m -8 -7 l 8 7 l -8 7`} class="flow-arrow" />
+          )}
+        </g>
+      );
+    })}
+  </svg>
+  <svg class="flow-tall" viewBox={`0 0 ${VW} ${flow.steps.length * VH + last * VGAP + 8}`} aria-hidden="true" focusable="false">
+    {flow.steps.map((step, index) => {
+      const y = 4 + index * (VH + VGAP);
+      const accent = index === last;
+      return (
+        <g>
+          <rect x="1" y={y} width={VW - 2} height={VH} rx="12" class={accent ? 'flow-box is-expert' : 'flow-box'} />
+          <rect x="1" y={y} width="6" height={VH} rx="3" class="flow-bar" />
+          <text x={VW / 2} y={y + 38} class="flow-title" text-anchor="middle">{step.title}</text>
+          {step.lines.map((line, lineIndex) => (
+            <text x={VW / 2} y={y + 66 + lineIndex * 21} class="flow-line" text-anchor="middle">{line}</text>
+          ))}
+          {index < last && (
+            <path d={`M ${VW / 2} ${y + VH + 6} v ${VGAP - 14} m -7 -8 l 7 8 l 7 -8`} class="flow-arrow" />
+          )}
+        </g>
+      );
+    })}
+  </svg>
+</div>

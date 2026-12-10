@@ -1,8 +1,8 @@
 # sorticai.com
 
-Marketing website for SorticAI — AI Regulatory Assurance for Law Firms and Corporate Boards.
+Public site for SorticAI. The site is a static Astro build.
 
-Built with Astro (static output), vanilla CSS, and Lucide icons. Deployed to GitHub Pages via GitHub Actions.
+The default build is a preview. Every page sends `noindex`. Indexing stays off until one `PUBLIC_PREVIEW` change. `/investors` and `/reg-radar` stay `noindex` after that change.
 
 ## Development
 
@@ -11,10 +11,13 @@ npm install
 npm run dev
 ```
 
-## Build
+## Checks
 
 ```bash
+npm run test:unit
 npm run build
+npm run check
+npm run test:e2e
 ```
 
-Static output goes to `dist/`.
+Do not merge this branch to `main`. A push to `main` publishes the site.

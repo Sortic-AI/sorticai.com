@@ -1,0 +1,18 @@
+---
+interface Props {
+  status: string;
+  slug?: string;
+}
+
+const { status, slug } = Astro.props;
+const live = /^Live\b/.test(status);
+---
+
+<p
+  class:list={['status-pill', { 'is-live': live }]}
+  data-status={status}
+  data-agent-slug={slug}
+  data-agent-status={slug ? status : undefined}
+>
+  {status}
+</p>

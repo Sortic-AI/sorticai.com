@@ -1,0 +1,15 @@
+---
+import StandardPage from '../../components/StandardPage.astro';
+import agents from '../../data/agents.json';
+
+export function getStaticPaths() {
+  return agents
+    .filter((agent) => agent.slug !== 'free-ip-sentinel')
+    .map((agent) => ({ params: { slug: agent.slug } }));
+}
+
+const { slug } = Astro.params;
+if (!slug) throw new Error('Missing agent slug');
+---
+
+<StandardPage pageId={slug} />

@@ -1,0 +1,38 @@
+name: Web v3 check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:unit
+      - run: npm run build
+      - run: npm run check
+      - run: npm run test:e2e
+      - name: Point Lighthouse at Playwright Chromium
+        run: |
+          chrome="$(find "$HOME/.cache/ms-playwright" -type f -name chrome -path '*chrome-linux*' | head -n 1)"
+          if [ -z "$chrome" ]; then
+            echo "Playwright Chromium was not found" >&2
+            exit 1
+          fi
+          echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
+      - run: PUBLIC_PREVIEW=0 DIST_DIR=dist-live npm run build
+      - run: node scripts/content-gate.mjs dist-live
+      - run: node scripts/check-live-variant.mjs
+      - run: npm run lhci

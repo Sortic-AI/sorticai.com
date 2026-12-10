@@ -1,0 +1,482 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import StatusPill from './site/StatusPill.astro';
+import FlowDiagram from './site/FlowDiagram.astro';
+import agents from '../data/agents.json';
+import site from '../data/site.json';
+import { blocksFor, contactEmail, fields, formCopy, routeFor } from '../data/pages.mjs';
+
+interface Props {
+  pageId: string;
+}
+
+const { pageId } = Astro.props;
+const blocks = blocksFor(pageId);
+const gold = routeFor(pageId) === 'a';
+
+function agentBySlug(slug: string) {
+  const agent = agents.find((entry) => entry.slug === slug);
+  if (!agent) throw new Error(`Missing agent ${slug}`);
+  return agent;
+}
+---
+
+<SiteLayout pageId={pageId}>
+  {
+    blocks.map((block) => {
+      if (block.kind === 'hero') {
+        return (
+          <section class="hero">
+            <div class="container">
+              <h1>{block.h1}</h1>
+              {block.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+              {block.note && <p>{block.note}</p>}
+              {block.ctas && block.ctas.length > 0 && (
+                <div class="actions">
+                  {block.ctas.map((cta, index) => (
+                    <a
+                      class:list={[
+                        'cta',
+                        gold
+                          ? index === 0
+                            ? 'btn-gold'
+                            : 'btn-gold-ghost'
+                          : index === 0
+                            ? 'button-link'
+                            : 'button-link secondary',
+                      ]}
+                      href={cta.href}
+                    >
+                      {cta.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+              <p class="disclaimer">{site.disclaimer}</p>
+            </div>
+          </section>
+        );
+      }
+
+      if (block.kind === 'status') {
+        const agent = agentBySlug(block.slug);
+        return (
+          <section class="section">
+            <div class="container">
+              <h2>Status</h2>
+              <p>{agent.name}</p>
+              <p>{agent.field}</p>
+              <StatusPill status={agent.status} slug={agent.slug} />
+            </div>
+          </section>
+        );
+      }
+
+      if (block.kind === 'spotlight') {
+        const agent = agentBySlug(block.slug);
+        return (
+          <section class="section">
+            <div class="container">
+              <h2>{block.h2}</h2>
+              {block.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+              <div class="grid">
+                <a class="card" href={agent.path}>
+                  <h3>{agent.name}</h3>
+                  <p>{agent.field}</p>
+                  <StatusPill status={agent.status} slug={agent.slug} />
+                  <p>{agent.decidingExpert}</p>
+                </a>
+              </div>
+              {block.links && (
+                <p>
+                  {block.links.map((link) => (
+                    <a href={link.href}>{link.t}</a>
+                  ))}
+                </p>
+              )}
+            </div>
+          </section>
+        );
+      }
+
+      if (block.kind === 'catalogue') {
+        return (
+          <section class="section">
+            <div class="container">
+              <h2>Catalogue</h2>
+              <div class="grid align-heads">
+                {agents.map((agent) => (
+                  <a class="card" href={agent.path}>
+                    <h3>{agent.name}</h3>
+                    <p>{agent.field}</p>
+                    <StatusPill status={agent.status} slug={agent.slug} />
+                    <p class="card-foot">{agent.decidingExpert}</p>
+                  </a>
+                ))}
+              </div>
+              <p>
+                <a href="/fields/">Fields</a>
+              </p>
+            </div>
+          </section>
+        );
+      }
+
+      if (block.kind === 'fields') {
+        return (
+          <section class="section">
+            <div class="container">
+              <h2>{block.h2}</h2>
+              {block.paragraphs?.map((paragraph) => <p class="section-lead">{paragraph}</p>)}
+              <div class="grid align-heads">
+                {fields.map((field) => (
+                  <article class="card" id={field.id}>
+                    <h3>{field.name}</h3>
+                    <StatusPill status={field.status} />
+                    <p class="role">{field.expert}</p>
+                    <p>{field.text}</p>
+                  </article>
+                ))}
+              </div>
+              {block.links && (
+                <p>
+                  {block.links.map((link) => (
+                    <a href={link.href}>{link.t}</a>
+                  ))}
+                </p>
+              )}
+            </div>
+          </section>
+        );
+      }
+
+      if (block.kind === 'diagram') {
+        return (
+          <section class="section">
+            <div class="container">
+              <h2>{block.h2}</h2>
+              {block.paragraphs?.map((paragraph) => <p class="section-lead">{paragraph}</p>)}
+              <div class="diagram-stack">
+                {block.diagrams?.map((diagram) => (
+                  <figure class="diagram-figure">
+                    <h3>{diagram.title}</h3>
+                    <FlowDiagram variant={diagram.variant} />
+                    <figcaption>
+                      {diagram.caption}
+                      {diagram.href && (
+                        <>
+                          {' '}
+                          <a href={diagram.href}>{diagram.link}</a>
+                        </>
+                      )}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+              {block.aspects && (
+                <div class="grid aspects">
+                  {block.aspects.map((aspect) => (
+                    <article class="card">
+                      <h3>{aspect.h}</h3>
+                      <p>{aspect.p}</p>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        );
+      }
+
+      if (block.kind === 'cards') {
+        return (
+          <section class="section">
+            <div class="container">
+              <h2>{block.h2}</h2>
+              {block.paragraphs?.map((paragraph) => <p class="section-lead">{paragraph}</p>)}
+              <div class:list={['grid', { 'align-heads': block.alignHeads }]}>
+                {block.cards?.map((card) => (
+                  <article class="card">
+                    <h3>{card.h}</h3>
+                    <p>{card.p}</p>
+                    {card.href && (
+                      <p class="card-foot">
+                        <a href={card.href}>{card.link}</a>
+                      </p>
+                    )}
+                  </article>
+                ))}
+              </div>
+              {block.links && (
+                <p>
+                  {block.links.map((link) => (
+                    <a href={link.href}>{link.t}</a>
+                  ))}
+                </p>
+              )}
+            </div>
+          </section>
+        );
+      }
+
+      if (block.kind === 'steps') {
+        return (
+          <section class="section">
+            <div class="container">
+              <h2>{block.h2}</h2>
+              {block.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+              <ol class="steps">
+                {block.steps?.map((step) => (
+                  <li>
+                    <h3>{step.h}</h3>
+                    <p>{step.p}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        );
+      }
+
+      if (block.kind === 'faq') {
+        return (
+          <section class="section">
+            <div class="container">
+              <h2>{block.h2}</h2>
+              {block.faqs?.map((faq) => (
+                <div class="faq">
+                  <h3>{faq.q}</h3>
+                  <p class="faq-answer">{faq.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+      }
+
+      if (block.kind === 'sources') {
+        return (
+          <section class="section">
+            <div class="container">
+              <h2>{block.h2}</h2>
+              <ul>
+                {block.links?.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.t}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        );
+      }
+
+      if (block.kind === 'people') {
+        return (
+          <section class="section">
+            <div class="container">
+              <h2>{block.h2}</h2>
+              {block.paragraphs?.map((paragraph) => <p class="section-lead">{paragraph}</p>)}
+              <div class="grid">
+                {block.people?.map((person) => (
+                  <article class="card">
+                    <h3>{person.name}</h3>
+                    <p class="role">{person.role}</p>
+                    <p>{person.p}</p>
+                    {person.points && (
+                      <ul class="card-foot">
+                        {person.points.map((point) => (
+                          <li>{point}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      if (block.kind === 'drafts') {
+        return (
+          <section class="section">
+            <div class="container">
+              <h2>{block.h2}</h2>
+              {block.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+              <div class="grid">
+                {block.items?.map((item) => (
+                  <article class="card">
+                    <h3>{item.title}</h3>
+                    <StatusPill status={item.status} />
+                  </article>
+                ))}
+              </div>
+              {block.links && (
+                <p>
+                  {block.links.map((link) => (
+                    <a href={link.href}>{link.t}</a>
+                  ))}
+                </p>
+              )}
+            </div>
+          </section>
+        );
+      }
+
+      if (block.kind === 'form') {
+        return (
+          <section class="section" id="investor">
+            <div class="container">
+              <h2>Request</h2>
+              <p>{formCopy.investor}</p>
+              <p>
+                <a href="#investor">{formCopy.investorLink}</a>
+              </p>
+              <form class="form-grid" novalidate data-mailto={contactEmail}>
+                <label>
+                  Name
+                  <input name="name" autocomplete="name" required />
+                </label>
+                <label>
+                  Work email
+                  <input name="email" type="email" autocomplete="email" required />
+                </label>
+                <label>
+                  Company
+                  <input name="company" autocomplete="organization" required />
+                </label>
+                <label>
+                  Role
+                  <input name="role" autocomplete="organization-title" required />
+                </label>
+                <label>
+                  Field
+                  <select name="field" required>
+                    <option value="">Choose a field</option>
+                    {formCopy.options.map((option) => (
+                      <option value={option}>{option}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  What would you like to see?
+                  <textarea name="note" required />
+                </label>
+                <button class="cta" type="submit">{formCopy.submit}</button>
+                <p class="disclaimer">{site.disclaimer}</p>
+                <p class="form-error" role="alert" hidden>
+                  {formCopy.error}
+                </p>
+                <p id="form-success" role="status" hidden>
+                  {formCopy.success}
+                </p>
+                <p>{formCopy.held}</p>
+                <p>
+                  <a href="/privacy/">{formCopy.privacy}</a>
+                </p>
+              </form>
+            </div>
+          </section>
+        );
+      }
+
+      if (block.kind === 'cta') {
+        return (
+          <section class="section">
+            <div class="container">
+              <h2>{block.h2}</h2>
+              {block.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+              {block.ctas && (
+                <div class="actions">
+                  {block.ctas.map((cta, index) => (
+                    <a
+                      class:list={[
+                        'cta',
+                        gold
+                          ? index === 0
+                            ? 'btn-gold'
+                            : 'btn-gold-ghost'
+                          : index === 0
+                            ? 'button-link'
+                            : 'button-link secondary',
+                      ]}
+                      href={cta.href}
+                    >
+                      {cta.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+              <p class="disclaimer">{site.disclaimer}</p>
+            </div>
+          </section>
+        );
+      }
+
+      return (
+        <section class="section">
+          <div class="container">
+            {block.h2 && <h2>{block.h2}</h2>}
+            {block.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+            {block.points && (
+              <ul>
+                {block.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            )}
+            {block.links && (
+              <ul>
+                {block.links.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.t}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      );
+    })
+  }
+  <script>
+    const form = document.querySelector('form');
+    if (form instanceof HTMLFormElement) {
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const fields = [...form.querySelectorAll('[required]')];
+        const missing = fields.some((field) => {
+          if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement)) return true;
+          return field.value.trim() === '';
+        });
+        const error = form.querySelector('.form-error');
+        const success = document.querySelector('#form-success');
+        if (missing) {
+          if (error instanceof HTMLElement) error.hidden = false;
+          if (success instanceof HTMLElement) success.hidden = true;
+          return;
+        }
+        if (error instanceof HTMLElement) error.hidden = true;
+        if (success instanceof HTMLElement) success.hidden = false;
+        const value = (name: string) => {
+          const field = form.elements.namedItem(name);
+          return field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement
+            ? field.value.trim()
+            : '';
+        };
+        const body = [
+          `Name: ${value('name')}`,
+          `Work email: ${value('email')}`,
+          `Company: ${value('company')}`,
+          `Role: ${value('role')}`,
+          `Field: ${value('field')}`,
+          '',
+          value('note'),
+        ].join('\n');
+        const address = form.dataset.mailto ?? '';
+        window.location.href = `mailto:${address}?subject=${encodeURIComponent('SorticAI walkthrough request')}&body=${encodeURIComponent(body)}`;
+      });
+    }
+  </script>
+</SiteLayout>
