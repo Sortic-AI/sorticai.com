@@ -4,6 +4,8 @@ import site from './site.json' with { type: 'json' };
 
 export { agents, site };
 
+export const contactEmail = 'mail@lorenc-ip.cz';
+
 const pages = seoFile.pages;
 
 export function allPages() {
@@ -39,11 +41,11 @@ export function crumbsFor(id) {
 const sharedFaqs = [
   {
     q: 'What is SorticAI?',
-    a: 'SorticAI builds AI agents for expert work. AI agents prepare expert work. The expert decides and signs. The platform records every step. The product is for firms and teams whose documents are full of rules and whose output is signed by a named professional. Intellectual property is live today. Builders can start with the free Skill. Expert firms buy the Platform.',
+    a: 'SorticAI builds AI agents for expert work. AI agents prepare expert work. The expert decides and signs. The platform records every step. The product is for firms and teams whose documents are full of rules and whose output is signed by a named professional. Live today in intellectual property, with one design-partner firm. Builders can start with the free Skill. Expert firms apply for a Platform pilot.',
   },
   {
     q: 'What does it cost?',
-    a: 'The Skill is free. Platform is by pilot application. SorticAI does not publish prices or plan targets on this page. A firm that wants Platform asks for a pilot, and the team replies with the next step. There is no public fee for the free skill. Nothing on this site is an offer or a quote. Ask through the contact page if you want a conversation about a pilot.',
+    a: 'The Skill is free. Platform is by pilot application. SorticAI does not publish prices or plan targets on this page. A firm that wants Platform asks for a pilot by email, using the address on the contact page. There is no public fee for the free skill. Nothing on this site is an offer or a quote. Ask through the contact page if you want a conversation about a pilot.',
   },
   {
     q: 'How does it work?',
@@ -55,11 +57,11 @@ const sharedFaqs = [
   },
   {
     q: 'Which fields are live?',
-    a: 'Intellectual property is the live field. Brokerage and financial markets, cyber risk and Dispute Resolution are in development. Each field keeps the same pattern: the agent prepares an expert-ready package, and a named expert decides. No other field is marked live. Open the fields page to see the status of each one and the expert role that signs the work.',
+    a: 'Live today in intellectual property, with one design-partner firm. Brokerage and financial markets, cyber risk and Dispute Resolution are in development. Each field keeps the same pattern: the agent prepares an expert-ready package, and a named expert decides. No other field is marked live. Open the fields page to see the status of each one and the expert role that signs the work.',
   },
   {
     q: 'What does SorticAI not do?',
-    a: 'SorticAI does not file, sign or give legal, investment or other professional advice. Experts do. An agent does not file with any office, send work to a client, route an order or submit anything to a court or tribunal. It does not tell you that a mark is clear. It does not replace the named expert. The Platform records the review. The decision stays with the accountable expert.',
+    a: 'SorticAI does not file, sign or give legal, investment or other professional advice. Experts do. An agent does not file with any office, send work to a client, route an order or submit anything to a court or tribunal. It does not tell you that a mark is clear. The named expert stays responsible. The Platform records the review. The decision stays with the accountable expert.',
   },
 ];
 
@@ -70,7 +72,7 @@ const skillFaqs = [
   },
   {
     q: 'Does it give legal advice?',
-    a: 'No, it prepares your thinking and then stops. A qualified IP attorney decides if the work goes further. The skill is not legal advice and it does not replace an attorney. It does not file, sign or send anything. Use it to notice what to show and what to hold, then ask a qualified IP attorney before you treat the result as a decision.',
+    a: 'No, it prepares your thinking and then stops. A qualified IP attorney decides if the work goes further. The skill is not legal advice and it does not stand in for an attorney. It does not file, sign or send anything. Use it to notice what to show and what to hold, then ask a qualified IP attorney before you treat the result as a decision.',
   },
   {
     q: 'Do I have to use the Platform?',
@@ -89,21 +91,21 @@ export const fields = [
   {
     id: 'brokerage',
     name: 'Brokerage and financial markets',
-    status: 'In development',
+    status: 'In development. No agent built yet.',
     expert: 'Licensed advisor or responsible officer',
     text: 'Decision support for staff of licensed investment firms and brokers. The licensed advisor or responsible officer at the firm decides. No investment advice, no order handling, and no output to end investors. No public demo yet.',
   },
   {
     id: 'cyber-risk',
     name: 'Cyber risk and EU regulatory evidence',
-    status: 'In development',
+    status: 'In development. No agent built yet.',
     expert: 'Cyber risk lead or responsible officer',
     text: 'Evidence work for EU cyber rules, including incident report drafts, vulnerability triage and supplier reviews. The cyber risk lead or responsible officer approves. No public demo yet.',
   },
   {
     id: 'dispute-resolution',
     name: 'Dispute Resolution',
-    status: 'In development',
+    status: 'In development. No agent built yet.',
     expert: 'Dispute counsel',
     text: 'Upstream contract review before a dispute escalates: clause maps and early warning triage. Dispute counsel decides. Nothing goes to a court or tribunal from SorticAI. No public demo yet.',
   },
@@ -111,11 +113,11 @@ export const fields = [
 
 export const formCopy = {
   labels: ['Name', 'Work email', 'Company', 'Role', 'Field', 'What would you like to see?'],
-  submit: 'Request a demo',
-  success: 'Thank you. We will reply by email.',
-  held: 'This preview keeps your words in the browser and does not transmit them.',
+  submit: 'Open my email program',
+  success: `Your email program should open with your note. Nothing is sent until you send it yourself. If nothing opens, write to ${contactEmail}.`,
+  held: `This form sends and stores nothing. It only opens your email program with your note filled in. You can also write to ${contactEmail}.`,
   privacy: 'Privacy notice',
-  investor: 'Investors: write to us through the investor contact.',
+  investor: `Investors: contact us for materials. Write to ${contactEmail}.`,
   investorLink: 'Investor contact',
   options: ['Intellectual property', 'Financial markets', 'Cyber risk', 'Disputes', 'Other'],
   error: 'Enter the missing fields.',
@@ -178,10 +180,10 @@ const builders = {
         'home',
         [
           site.lockedLine,
-          'This is expert-reviewed AI, with agent-prepared work ready for the person who signs. The platform records every step. Live today in intellectual property, with more expert fields in development.',
+          'This is expert-reviewed AI, with agent-prepared work ready for the person who signs. The platform records every step. Live today in intellectual property, with one design-partner firm. More expert fields are in development.',
         ],
         [
-          { href: '/contact/', label: 'Book a demo' },
+          { href: '/contact/', label: 'Request a walkthrough' },
           { href: '/skill/', label: 'Get the free skill' },
           { href: '/agents/', label: 'See the agents' },
         ],
@@ -229,7 +231,7 @@ const builders = {
           },
           {
             h: 'Platform',
-            p: 'IP firms buy Platform. The Platform is the paid step for expert firms.',
+            p: 'Built for IP firms. In development. Pilot by application.',
             href: '/platform/',
             link: 'See the Platform',
           },
@@ -238,22 +240,22 @@ const builders = {
       {
         kind: 'fields',
         h2: 'Fields',
-        paragraphs: ['One platform. Expert fields, one at a time. Intellectual property is live. Brokerage and financial markets, cyber risk and Dispute Resolution are in development.'],
+        paragraphs: ['One platform. Expert fields, one at a time. Live today in intellectual property, with one design-partner firm. Brokerage and financial markets, cyber risk and Dispute Resolution are in development.'],
         links: [{ t: 'See the fields', href: '/fields/' }],
       },
       {
         kind: 'section',
         h2: 'People',
-        paragraphs: ['David Velvéthy is Founder. Tony, Tom and Lukáš Lorenc are named on the About page. Their roles are still to confirm.'],
+        paragraphs: ['David Velvéthy is Founder. The team is listed on the About page.'],
         links: [{ t: 'About', href: '/about/' }],
       },
       { kind: 'faq', h2: 'Questions', faqs: sharedFaqs },
       {
         kind: 'cta',
         h2: 'See it on your own expert work',
-        paragraphs: ['Book a demo, or ask about a pilot.'],
+        paragraphs: ['Request a walkthrough, or ask about a pilot.'],
         ctas: [
-          { href: '/contact/', label: 'Book a demo' },
+          { href: '/contact/', label: 'Request a walkthrough' },
           { href: '/contact/', label: 'Ask about a pilot' },
         ],
       },
@@ -265,16 +267,16 @@ const builders = {
         'platform',
         [
           'Expert-reviewed AI workflows give a firm a matter record, with citations to official sources and a note of who approved what, and when. It is an AI platform for IP firms.',
-          'Built for expert firms. Your team starts a matter, a field agent prepares the findings with citations, and the accountable expert approves. Every step is recorded.',
+          'In development. Pilot by application. Your team starts a matter, a field agent prepares the findings with citations, and the accountable expert approves. Every step is recorded.',
         ],
         [
-          { href: '/contact/', label: 'Book a demo' },
+          { href: '/contact/', label: 'Request a walkthrough' },
           { href: '/contact/', label: 'Ask about a pilot' },
         ],
       ),
       {
         kind: 'section',
-        h2: 'What a firm gets',
+        h2: 'What the Platform is built to do',
         points: [
           'Matters. One workspace per matter: documents, intake answers, agent findings and decisions in one place.',
           'Findings with citations. Each finding points to the official source it rests on, so the expert can open it and check.',
@@ -290,8 +292,8 @@ const builders = {
       },
       {
         kind: 'section',
-        h2: 'Who buys it',
-        paragraphs: ['Expert firms in the field buy it. IP firms buy Platform. The Platform is the paid, business to business step. The free Skill is where individual professionals and builders start.'],
+        h2: 'Who it is for',
+        paragraphs: ['Built for IP firms like Lorenc IP, our first design-partner firm. In development. Pilot by application. The free Skill is where individual professionals and builders start.'],
         links: [{ t: 'See the Skill', href: '/skill/' }],
       },
       {
@@ -302,11 +304,11 @@ const builders = {
       {
         kind: 'drafts',
         h2: 'Data and hosting',
-        paragraphs: ['These three points are draft, to confirm. They are not stated as current facts.'],
+        paragraphs: ['Platform hosting and data handling: available on request.'],
         items: [
-          { title: 'Hosting region', status: 'Draft, to confirm' },
-          { title: 'Separate storage', status: 'Draft, to confirm' },
-          { title: 'Database address', status: 'Draft, to confirm' },
+          { title: 'Hosting region', status: 'Available on request' },
+          { title: 'Separate storage', status: 'Available on request' },
+          { title: 'Database address', status: 'Available on request' },
         ],
         links: [{ t: 'Privacy notice', href: '/privacy/' }],
       },
@@ -333,11 +335,11 @@ const builders = {
       hero(
         'fields',
         [
-          'Expert fields for AI agents share one platform. Intellectual property AI is the live field. Other fields are in development.',
+          'Expert fields for AI agents share one platform. Live today in intellectual property AI, with one design-partner firm. Other fields are in development.',
           'The pattern is the same in every field. The agent prepares an expert-ready package, and a named expert decides.',
         ],
         [
-          { href: '/contact/', label: 'Book a demo' },
+          { href: '/contact/', label: 'Request a walkthrough' },
           { href: '/contact/', label: 'Ask about your field' },
         ],
       ),
@@ -433,10 +435,10 @@ const builders = {
         kind: 'people',
         h2: 'People',
         people: [
-          { name: 'David Velvéthy', role: 'Founder', p: 'David Velvéthy is the Founder.' },
-          { name: 'Tony', role: 'Role TO CONFIRM', p: 'Tony is named here. Role TO CONFIRM.' },
-          { name: 'Tom', role: 'Role TO CONFIRM', p: 'Tom is named here. Role TO CONFIRM.' },
-          { name: 'Lukáš Lorenc', role: 'Role TO CONFIRM', p: 'Lukáš Lorenc is named here. Role TO CONFIRM.' },
+          { name: 'David Velvéthy', role: 'Founder', p: 'David Velvéthy, Founder.' },
+          { name: 'Tony', role: 'SorticAI team', p: 'Tony, SorticAI team.' },
+          { name: 'Tom', role: 'SorticAI team', p: 'Tom, SorticAI team.' },
+          { name: 'Lukáš Lorenc', role: 'Lorenc IP, design-partner firm', p: 'Lukáš Lorenc, Lorenc IP, design-partner firm.' },
         ],
       },
       {
@@ -457,11 +459,17 @@ const builders = {
       hero(
         'contact',
         [
-          'Book a SorticAI demo or send a pilot request. Investors can use the same form.',
-          'Tell us the field and what you want to see.',
+          'Request a SorticAI walkthrough or send a pilot request.',
+          'Tell us the field and what you want to see. The form below opens your email program.',
         ],
-        [{ href: '#investor', label: 'Investor contact' }],
+        [{ href: '#investor', label: 'Contact us for materials' }],
       ),
+      {
+        kind: 'section',
+        h2: 'Email',
+        paragraphs: ['The fastest way to reach us is email. The form below sends nothing.'],
+        links: [{ href: `mailto:${contactEmail}`, t: `${contactEmail}` }],
+      },
       { kind: 'form' },
     ];
   },
@@ -470,33 +478,51 @@ const builders = {
       hero(
         'privacy',
         [
-          'This privacy page is a draft. It is not a published legal notice.',
-          'Who reviews it is still open. Treat the words below as a draft for the public site and the contact form.',
+          'Privacy notice for sorticai.com, version 1.0 (subject to final Czech advokát review). The contact form on this site collects no personal data.',
+          'An AI-assisted internal legal review read this text on 10 December 2026. A Czech advokát review of this notice is pending.',
         ],
         [{ href: '/contact/', label: 'Contact' }],
       ),
       {
         kind: 'section',
-        h2: 'What this draft covers',
+        h2: 'Who is responsible',
         paragraphs: [
-          'If you type a name, work email, company, role, field and a note into the contact form, this preview keeps those words in your browser and does not transmit them.',
-          'We would use a transmitted request only to answer it. This draft does not yet name a postal address.',
+          `Controller: LORENC IP advokátní a patentová kancelář s.r.o., IČO 07726945, registered seat Štefánikova 256/34, 150 00 Praha 5, entered in the commercial register kept by the Municipal Court in Prague, section C, file 306430. Privacy contact: ${contactEmail}.`,
+          'LORENC IP advokátní a patentová kancelář s.r.o. temporarily acts as the website controller on behalf of SorticAI during the transition of the website to SorticAI\'s own legal entity. This text will be updated when that transition is complete.',
         ],
       },
       {
         kind: 'section',
-        h2: 'Your request',
-        paragraphs: ['You can ask us to access or delete a request once a transmission path exists. This draft does not offer a processing agreement, and it lists no sub-processors.'],
+        h2: 'The contact form',
+        paragraphs: [
+          'The contact form sends nothing and stores nothing. It opens your own email program with a message filled in, and nothing is sent until you send it yourself. What you type stays on your screen until you reload or leave the page.',
+        ],
       },
       {
         kind: 'section',
-        h2: 'Fonts and tracking',
-        paragraphs: ['Fonts are files on this site. The site does not call a third-party font host. The site does not run analytics and it does not set analytics cookies.'],
+        h2: 'Email enquiries',
+        paragraphs: [
+          `If you write to ${contactEmail}, we process your email address, your message and any details you add, in order to answer you. The legal basis is Article 6(1)(b) GDPR, steps taken at your request before a contract, and Article 6(1)(f) GDPR, our legitimate interest in answering enquiries. Providing these details is voluntary, but we cannot answer without them. We keep the exchange for up to 24 months after the last message, unless a contract or a legal duty requires a longer period. Recipients are the controller and its mail provider. We take no decision about you by automated means.`,
+        ],
       },
       {
         kind: 'section',
-        h2: 'Platform notes',
-        paragraphs: ['Hosting, storage and the database address are still draft, to confirm. The Platform page carries the same pending note. Nothing on this page states those items as current facts.'],
+        h2: 'Your rights',
+        paragraphs: [`Under Articles 15 to 22 GDPR you can ask for access, rectification, erasure, restriction or portability, and you can object. You can complain to the Úřad pro ochranu osobních údajů (uoou.gov.cz). To use these rights, write to ${contactEmail}. The contact form holds no data about you.`],
+      },
+      {
+        kind: 'section',
+        h2: 'Hosting, fonts and cookies',
+        paragraphs: [
+          'This site is hosted on GitHub Pages (GitHub, Inc., United States). The host processes technical logs, such as your IP address, to deliver the site. The legal basis is Article 6(1)(f) GDPR, our legitimate interest in operating and delivering the website reliably. The host keeps these logs for the period it applies to its standard operational logs for GitHub Pages, described in the GitHub privacy statement.',
+          'This involves a transfer of personal data to the United States. It rests on the EU-US Data Privacy Framework participation of GitHub, Inc., and on Standard Contractual Clauses where they apply.',
+          'Fonts are files on this site, and no third-party font host is called. The site runs no analytics, sets no cookies and uses no local storage.',
+        ],
+      },
+      {
+        kind: 'section',
+        h2: 'Platform',
+        paragraphs: ['Platform hosting and data handling: available on request.'],
         links: [{ t: 'Platform', href: '/platform/' }],
       },
     ];
@@ -509,14 +535,14 @@ const builders = {
           'AI prepares. The accountable expert decides and signs. The platform records. We start with intellectual property.',
           site.lockedLine,
         ],
-        [{ href: '/contact/#investor', label: 'Investor contact' }],
+        [{ href: '/contact/#investor', label: 'Contact us for materials' }],
         'This page is not an offer to invest and not investment advice.',
       ),
       {
         kind: 'section',
         h2: 'Thesis',
         paragraphs: [
-          'AI now creates valuable, risky output faster than experts can review it. In regulated work, a named professional carries the liability, so the expert is the bottleneck. SorticAI sits at that checkpoint. Agents prepare an expert-ready package with citations. The accountable expert decides and signs. The platform records the decision. We do not replace the expert. We make the expert review possible at the speed of the work.',
+          'AI now creates valuable, risky output faster than experts can review it. In regulated work, a named professional carries the liability, so the expert is the bottleneck. SorticAI sits at that checkpoint. Agents prepare an expert-ready package with citations. The accountable expert decides and signs. The platform records the decision. We do not take the place of the expert. We make the expert review possible at the speed of the work.',
         ],
       },
       {
@@ -524,7 +550,7 @@ const builders = {
         h2: 'Product path',
         steps: [
           { h: 'Skill', p: 'A free entry for individual professionals and builders. It spots expert-worthy moments and routes them onward.' },
-          { h: 'Platform', p: 'The business to business product, bought by expert firms. Matters, agent findings with citations, expert approval and a full record.' },
+          { h: 'Platform', p: 'The business to business product for expert firms. In development. Pilot by application. Matters, agent findings with citations, expert approval and a full record.' },
           { h: 'Client-owned AI', p: 'The roadmap step: models that a firm owns and trains on its own work. Not live today. It depends on legal review of model ownership and on a cost model that has been checked.' },
         ],
       },
@@ -538,7 +564,7 @@ const builders = {
         h2: 'Who is named',
         paragraphs: [
           'The people named on this site are David Velvéthy, Tony, Tom and Lukáš Lorenc.',
-          'Lorenc IP is the IP anchor firm.',
+          'Lorenc IP is our first design-partner IP firm.',
           'The parent owns the stack. Each field runs as its own practice.',
         ],
         links: [{ t: 'About', href: '/about/' }],
@@ -546,7 +572,7 @@ const builders = {
       {
         kind: 'section',
         h2: 'Go to market',
-        paragraphs: ['Expert firms buy the Platform. The free Skill feeds it with people who already felt an expert-worthy moment. Other fields are in development. Numeric plan targets are not published on this public page.'],
+        paragraphs: ['Expert firms apply for a Platform pilot. The free Skill feeds it with people who already felt an expert-worthy moment. Other fields are in development. Numeric plan targets are not published on this public page.'],
       },
       {
         kind: 'section',

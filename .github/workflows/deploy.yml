@@ -27,7 +27,19 @@ jobs:
 
       - run: npm ci
 
-      - run: npm run build
+      - run: npm run test:unit
+
+      - name: Preview build and checks
+        run: |
+          npm run build
+          npm run check
+
+      - name: Live build and gates
+        run: |
+          PUBLIC_PREVIEW=0 npm run build
+          node scripts/content-gate.mjs dist
+          node scripts/check-live-variant.mjs dist
+          if grep -rIil 'lorenc' dist/llms.txt dist/llms-full.txt dist/agents.json dist/sitemap.xml dist/md; then echo 'machine file names Lorenc' >&2; exit 1; fi
 
       - uses: actions/upload-pages-artifact@v3
         with:

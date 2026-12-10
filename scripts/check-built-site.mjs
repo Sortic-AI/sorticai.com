@@ -255,7 +255,7 @@ const sentinel = document.agents.find((agent) => agent.slug === 'free-ip-sentine
 if (sentinel?.url !== `${origin}/skill/`) fail('Free IP Sentinel URL is not /skill/');
 for (const body of [brief, full, agentsBody, sitemap]) {
   if (body.includes('/investors')) fail('a machine file mentions /investors');
-  if (body.includes('Lorenc IP')) fail('a machine file names Lorenc IP');
+  if (/lorenc/i.test(body)) fail('a machine file names Lorenc');
 }
 try {
   await access(path.join(dist, '.well-known', 'agent-card.json'));
@@ -278,8 +278,9 @@ for (const href of external) {
 }
 
 if (!byRoute.get('/investors/')?.html.includes('Lorenc IP')) fail('investors page does not name Lorenc IP');
+const lorencRoutes = new Set(['/investors/', '/platform/', '/about/', '/contact/', '/privacy/']);
 for (const page of fullPages) {
-  if (page.route !== '/investors/' && page.html.includes('Lorenc IP')) fail(`${page.route} names Lorenc IP`);
+  if (!lorencRoutes.has(page.route) && /lorenc[\s-]*ip/i.test(page.html)) fail(`${page.route} names Lorenc IP`);
 }
 
 if (failures.length) {

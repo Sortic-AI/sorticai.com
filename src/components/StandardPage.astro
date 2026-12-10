@@ -3,7 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import StatusPill from './site/StatusPill.astro';
 import agents from '../data/agents.json';
 import site from '../data/site.json';
-import { blocksFor, fields, formCopy, routeFor } from '../data/pages.mjs';
+import { blocksFor, contactEmail, fields, formCopy, routeFor } from '../data/pages.mjs';
 
 interface Props {
   pageId: string;
@@ -274,7 +274,7 @@ function agentBySlug(slug: string) {
               <p>
                 <a href="#investor">{formCopy.investorLink}</a>
               </p>
-              <form class="form-grid" novalidate>
+              <form class="form-grid" novalidate data-mailto={contactEmail}>
                 <label>
                   Name
                   <input name="name" autocomplete="name" required />
@@ -400,6 +400,23 @@ function agentBySlug(slug: string) {
         }
         if (error instanceof HTMLElement) error.hidden = true;
         if (success instanceof HTMLElement) success.hidden = false;
+        const value = (name: string) => {
+          const field = form.elements.namedItem(name);
+          return field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement
+            ? field.value.trim()
+            : '';
+        };
+        const body = [
+          `Name: ${value('name')}`,
+          `Work email: ${value('email')}`,
+          `Company: ${value('company')}`,
+          `Role: ${value('role')}`,
+          `Field: ${value('field')}`,
+          '',
+          value('note'),
+        ].join('\n');
+        const address = form.dataset.mailto ?? '';
+        window.location.href = `mailto:${address}?subject=${encodeURIComponent('SorticAI walkthrough request')}&body=${encodeURIComponent(body)}`;
       });
     }
   </script>

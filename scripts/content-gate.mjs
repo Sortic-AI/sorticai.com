@@ -16,6 +16,25 @@ const secretPatterns = [
   /(api[_-]?key|secret|password)\s*[:=]\s*['"][^'"]{8,}/i,
 ];
 
+const lorencPages = new Set([
+  'investors/index.html',
+  'platform/index.html',
+  'about/index.html',
+  'contact/index.html',
+  'privacy/index.html',
+]);
+const lorencPattern = /lorenc[\s-]*ip/i;
+const placeholderPatterns = [
+  /\[(JAN|DAVID)-/,
+  /to confirm/i,
+  /still open/i,
+  /\bdraft\b/i,
+  /\bpreview\b/i,
+  /\brepl(y|ies)\b/i,
+  /\b(book|request) a demo\b/i,
+  /\btodo\b/i,
+];
+
 const failures = [];
 
 function fail(message) {
@@ -53,14 +72,14 @@ function visibleText(html) {
 
 function residualDigits(value) {
   return value
-    .replaceAll('2026-12-08', '')
+    .replaceAll('2026-12-10', '')
     .replaceAll('2026', '')
     .replaceAll('<?xml version="1.0" encoding="UTF-8"?>', '')
     .replaceAll('http://www.sitemaps.org/schemas/sitemap/0.9', '')
     .match(/\d/g);
 }
 
-function scanCopy(label, text, { allowLorenc = false } = {}) {
+function scanCopy(label, text, { allowLorenc = false, allowDigits = false } = {}) {
   const lower = text.toLowerCase();
   for (const term of bannedTerms) {
     if (lower.includes(term)) fail(`${label} contains a banned word: ${term}`);
@@ -69,12 +88,15 @@ function scanCopy(label, text, { allowLorenc = false } = {}) {
     if (lower.includes(name.toLowerCase())) fail(`${label} contains a blocked employer name`);
   }
   if (text.includes('\u2014') || text.includes('\u2013')) fail(`${label} contains a dash that is not a hyphen`);
-  const digits = residualDigits(text);
+  const digits = allowDigits ? null : residualDigits(text);
   if (digits) fail(`${label} contains a digit other than the allowed date: ${digits.join('')}`);
   for (const pattern of figurePatterns) {
     if (pattern.test(text)) fail(`${label} contains a blocked figure phrase: ${pattern}`);
   }
-  if (!allowLorenc && text.includes('Lorenc IP')) fail(`${label} names Lorenc IP outside the investors page`);
+  if (!allowLorenc && lorencPattern.test(text)) fail(`${label} names Lorenc IP outside the pages that may name it`);
+  for (const pattern of placeholderPatterns) {
+    if (pattern.test(text)) fail(`${label} contains an unresolved placeholder or stale copy: ${pattern}`);
+  }
   if (text.includes('/workspace/')) fail(`${label} contains an internal path`);
   for (const pattern of secretPatterns) {
     if (pattern.test(text)) fail(`${label} matches a secret pattern`);
@@ -100,9 +122,10 @@ for (const file of files) {
   if (!textExtensions.has(extension)) continue;
   const raw = await readFile(file, 'utf8');
   const text = extension === '.html' ? visibleText(raw) : raw;
-  const allowLorenc = relative === 'investors/index.html';
-  scanCopy(relative, text, { allowLorenc });
-  if (extension === '.html' && raw.includes('Lorenc IP') && !allowLorenc) {
+  const allowLorenc = lorencPages.has(relative);
+  const allowDigits = relative === 'privacy/index.html';
+  scanCopy(relative, text, { allowLorenc, allowDigits });
+  if (!allowLorenc && lorencPattern.test(raw)) {
     fail(`${relative} names Lorenc IP in markup`);
   }
   const haystack = text.toLowerCase();

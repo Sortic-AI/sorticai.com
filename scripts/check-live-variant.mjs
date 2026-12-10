@@ -2,7 +2,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { headersFile, robotsTxt, sitemapXml } from '../src/lib/machine.mjs';
 
-const dist = path.resolve('dist-live');
+const dist = path.resolve(process.argv[2] ?? 'dist-live');
 const failures = [];
 const fail = (message) => failures.push(message);
 

@@ -4,7 +4,9 @@ import {
   agentsDocument,
   llmsFull,
   llmsTxt,
+  markdownFor,
   pageStrings,
+  publicMarkdownIds,
   robotsAllows,
   robotsTxt,
   schemasFor,
@@ -68,7 +70,11 @@ test('faq answers are 40 to 80 words and copy stays inside the rules', () => {
   }
   assert.equal(blob.includes('\u2014'), false);
   assert.equal(blob.includes('\u2013'), false);
-  assert.equal(residualDigits(blob), null);
+  const blobWithoutPrivacy = allPages()
+    .filter((page) => page.id !== 'privacy')
+    .map((page) => pageStrings(page.id).join('\n'))
+    .join('\n');
+  assert.equal(residualDigits(blobWithoutPrivacy), null);
   assert.match(blob, /AI agents prepare expert work\. The expert decides and signs\./);
   const faqs = allPages().flatMap((page) => blocksFor(page.id).flatMap((block) => block.faqs || []));
   assert.ok(faqs.length >= 6);
@@ -79,14 +85,23 @@ test('faq answers are 40 to 80 words and copy stays inside the rules', () => {
   }
 });
 
-test('Lorenc IP stays on the investors page only', () => {
+test('Lorenc IP stays on the pages that may name it, and out of machine files', () => {
+  const lorencPages = new Set(['investors', 'platform', 'about', 'contact', 'privacy']);
   assert.match(pageStrings('investors').join('\n'), /Lorenc IP/);
+  assert.match(pageStrings('platform').join('\n'), /Lorenc IP/);
+  assert.match(pageStrings('about').join('\n'), /Lorenc IP/);
+  assert.match(pageStrings('privacy').join('\n'), /LORENC IP/);
   for (const page of indexablePages()) {
-    assert.equal(pageStrings(page.id).join('\n').includes('Lorenc IP'), false, page.id);
+    if (lorencPages.has(page.id)) continue;
+    assert.equal(/lorenc[\s-]*ip/i.test(pageStrings(page.id).join('\n')), false, page.id);
   }
-  assert.equal(llmsFull().includes('Lorenc IP'), false);
-  assert.equal(llmsTxt().includes('Lorenc IP'), false);
-  assert.equal(JSON.stringify(agentsDocument()).includes('Lorenc IP'), false);
+  for (const body of [llmsFull(), llmsTxt(), JSON.stringify(agentsDocument())]) {
+    assert.equal(/lorenc/i.test(body), false);
+  }
+  for (const id of publicMarkdownIds()) {
+    assert.equal(/lorenc/i.test(markdownFor(id)), false, id);
+  }
+  assert.equal(publicMarkdownIds().includes('privacy'), false);
   assert.equal(JSON.stringify(agentsDocument()).includes('/investors'), false);
 });
 
@@ -148,7 +163,7 @@ test('machine files leave investors and the agent card out', () => {
   assert.equal(brief.includes('/investors'), false);
   assert.equal(full.includes('/investors'), false);
   assert.match(full, new RegExp(site.description.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-  assert.match(full, /Last updated: 2026-12-08/);
+  assert.match(full, /Last updated: 2026-12-10/);
   const doc = agentsDocument();
   const filing = doc.agents.find((agent) => agent.slug === 'us-trademark-filing');
   assert.equal(filing.status, 'Live since December 2026. Access by invitation.');

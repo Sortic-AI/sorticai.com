@@ -94,6 +94,7 @@ function markdownFromId(id) {
     if (block.h2) lines.push(`## ${block.h2}`, '');
     for (const value of stringsFromBlocks([block])) {
       if (value === block.h1 || value === block.h2) continue;
+      if (/lorenc/i.test(value)) continue;
       lines.push(value, '');
     }
   }
@@ -107,7 +108,13 @@ export function markdownFor(markdownId) {
 }
 
 export function publicMarkdownIds() {
-  return indexablePages().map((page) => page.markdown);
+  return machinePages().map((page) => page.markdown);
+}
+
+const machineExcluded = new Set(['privacy']);
+
+function machinePages() {
+  return indexablePages().filter((page) => !machineExcluded.has(page.id));
 }
 
 export function llmsTxt() {
@@ -121,8 +128,8 @@ export function llmsTxt() {
     '## Pages',
     '',
   ];
-  for (const page of indexablePages()) {
-    const blurb = pageStrings(page.id).find((value) => value !== page.h1 && value.length <= 180) || page.h1;
+  for (const page of machinePages()) {
+    const blurb = pageStrings(page.id).find((value) => value !== page.h1 && value.length <= 180 && !/lorenc/i.test(value)) || page.h1;
     lines.push(`- [${page.h1}](${absolute(`/md/${page.markdown}.md`)}): ${blurb}`);
   }
   lines.push('');
@@ -144,7 +151,7 @@ export function llmsFull() {
     site.disclaimer,
     '',
   ];
-  for (const page of indexablePages()) {
+  for (const page of machinePages()) {
     parts.push(markdownFromId(page.id).trim(), '');
   }
   return `${parts.join('\n').trim()}\n`;
