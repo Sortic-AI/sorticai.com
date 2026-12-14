@@ -196,7 +196,7 @@ const builders = {
           'Trademark attorneys, regulatory officers, cyber risk leads and dispute counsel do work full of rules and documents, and a named professional signs it. AI can save the most time here. A wrong answer, or a client file in the wrong place, also costs the most here.',
         ],
         points: [
-          'No control over where files go. A paste into a general chat tool from an AI lab, such as OpenAI, Anthropic or xAI, moves client files and firm method outside the firm.',
+          'No control over where files go. In a general chat tool from one of the frontier AI labs, the firm does not set the rules for client files and firm method. SorticAI is built so the firm chooses which documents an agent works on.',
           'No record, no named decision. Generic chat does not record which source supported which answer, and it does not stop for the professional who carries the liability.',
           'No checked field knowledge. Answers come from memory, not from an official source the expert can open and check.',
         ],
