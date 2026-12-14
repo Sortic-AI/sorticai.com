@@ -12,7 +12,7 @@
     "never": "It never files. It never says a mark is clear. It never represents anyone before the USPTO.",
     "demo": "Request-only walkthrough. No public demo.",
     "legal": [
-      "In the US, trademark filings before the USPTO are made by the applicant or a licensed US attorney, and applicants based outside the US must be represented by a US-licensed attorney. SorticAI prepares the work for that attorney. It never files or represents anyone."
+      "In the US, trademark filings before the USPTO are made by the applicant or a licensed US attorney, and applicants domiciled outside the US must be represented by a US-licensed attorney. SorticAI prepares the work for that attorney. It never files or represents anyone."
     ],
     "cta": { "href": "/contact/", "label": "Request an invitation" },
     "sources": [

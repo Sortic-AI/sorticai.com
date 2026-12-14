@@ -7,7 +7,7 @@ The default build is a preview. Every page sends `noindex`. Indexing stays off u
 ## Development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -19,5 +19,7 @@ npm run build
 npm run check
 npm run test:e2e
 ```
+
+`npm run check` fetches every external link. Run `npm run check -- --offline` (or set `CHECK_EXTERNAL_LINKS=0`) to skip that step offline. CI keeps it on.
 
 Do not merge this branch to `main`. A push to `main` publishes the site.

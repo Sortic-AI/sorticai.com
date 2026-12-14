@@ -30,7 +30,11 @@ function agentBySlug(slug: string) {
             <div class="container">
               <h1>{block.h1}</h1>
               {block.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
-              {block.note && <p>{block.note}</p>}
+              {block.note && (
+                <p>
+                  <strong>{block.note}</strong>
+                </p>
+              )}
               {block.ctas && block.ctas.length > 0 && (
                 <div class="actions">
                   {block.ctas.map((cta, index) => (
@@ -103,7 +107,7 @@ function agentBySlug(slug: string) {
         return (
           <section class="section">
             <div class="container">
-              <h2>Catalogue</h2>
+              <h2>Catalog</h2>
               <div class="grid align-heads">
                 {agents.map((agent) => (
                   <a class="card" href={agent.path}>
@@ -435,6 +439,7 @@ function agentBySlug(slug: string) {
                 ))}
               </ul>
             )}
+            {block.disclaimer && <p class="disclaimer">{site.disclaimer}</p>}
           </div>
         </section>
       );
@@ -446,10 +451,15 @@ function agentBySlug(slug: string) {
       form.addEventListener('submit', (event) => {
         event.preventDefault();
         const fields = [...form.querySelectorAll('[required]')];
-        const missing = fields.some((field) => {
-          if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement)) return true;
-          return field.value.trim() === '';
-        });
+        let missing = false;
+        for (const field of fields) {
+          const empty =
+            !(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement) ||
+            field.value.trim() === '';
+          if (empty) field.setAttribute('aria-invalid', 'true');
+          else field.removeAttribute('aria-invalid');
+          missing ||= empty;
+        }
         const error = form.querySelector('.form-error');
         const success = document.querySelector('#form-success');
         if (missing) {

@@ -22,7 +22,7 @@
       "crumb": "Platform",
       "h1": "Expert-reviewed AI workflows",
       "title": "Expert-reviewed AI workflows for expert firms | SorticAI",
-      "description": "The SorticAI Platform lets expert firms run agent-prepared matters with citations, expert approval and a full record of who approved what, and when.",
+      "description": "The SorticAI Platform, in development, is built to let expert firms run agent-prepared matters with citations, expert review and a record of who approved what.",
       "primary": "expert-reviewed AI workflows",
       "secondary": ["AI platform for IP firms", "matter record", "citations to official sources"]
     },
@@ -34,10 +34,10 @@
       "noindex": false,
       "crumb": "Agents",
       "h1": "Expert-ready AI agents",
-      "title": "Expert-ready AI agents | Open the SorticAI catalogue",
-      "description": "Browse the SorticAI agent catalogue. Each agent shows what it prepares, who signs off, what it never does and its current status.",
+      "title": "Expert-ready AI agents | Open the SorticAI catalog",
+      "description": "Browse the SorticAI agent catalog. Each agent shows what it prepares, who signs off, what it never does and its current status.",
       "primary": "expert-ready AI agents",
-      "secondary": ["AI agent catalogue", "US trademark filing agent"]
+      "secondary": ["AI agent catalog", "US trademark filing agent"]
     },
     {
       "id": "us-trademark-filing",
@@ -152,7 +152,7 @@
       "crumb": "Privacy",
       "h1": "Privacy notice",
       "title": "SorticAI privacy notice for this public website, version 1.0",
-      "description": "Privacy notice for the SorticAI public site. It names the controller and the privacy contact, covers email enquiries and hosting, and lists your rights.",
+      "description": "Privacy notice for the SorticAI public site. It names the controller and the privacy contact, covers email inquiries and hosting, and lists your rights.",
       "primary": "",
       "secondary": []
     },

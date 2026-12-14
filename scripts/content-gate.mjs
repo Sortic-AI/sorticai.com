@@ -3,6 +3,7 @@ import path from 'node:path';
 import process from 'node:process';
 
 const root = path.resolve(process.argv[2] ?? 'dist');
+const site = JSON.parse(await readFile(new URL('../src/data/site.json', import.meta.url), 'utf8'));
 const denylistPath = new URL('./name-denylist.txt', import.meta.url);
 const textExtensions = new Set(['.html', '.txt', '.json', '.xml', '.md']);
 const hostExtensions = new Set(['.html', '.css', '.js']);
@@ -19,7 +20,6 @@ const secretPatterns = [
 const lorencPages = new Set([
   'investors/index.html',
   'platform/index.html',
-  'about/index.html',
   'contact/index.html',
   'privacy/index.html',
 ]);
@@ -71,7 +71,8 @@ function visibleText(html) {
 
 function residualDigits(value) {
   return value
-    .replaceAll('2026-12-10', '')
+    .replaceAll(site.updatedLabel, '')
+    .replaceAll(site.updated, '')
     .replaceAll('2026', '')
     .replaceAll('<?xml version="1.0" encoding="UTF-8"?>', '')
     .replaceAll('http://www.sitemaps.org/schemas/sitemap/0.9', '')

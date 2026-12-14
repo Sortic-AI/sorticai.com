@@ -4,7 +4,9 @@ import process from 'node:process';
 import { agentsDocument, llmsFull, llmsTxt, robotsTxt, sitemapXml } from '../src/lib/machine.mjs';
 import site from '../src/data/site.json' with { type: 'json' };
 
-const dist = path.resolve(process.argv[2] ?? 'dist');
+const args = process.argv.slice(2);
+const dist = path.resolve(args.find((arg) => !arg.startsWith('--')) ?? 'dist');
+const offline = args.includes('--offline') || process.env.CHECK_EXTERNAL_LINKS === '0';
 const origin = site.origin;
 const failures = [];
 
@@ -268,7 +270,8 @@ const og = await readFile(path.join(dist, 'og.png'));
 if (og.readUInt32BE(16) !== 1200 || og.readUInt32BE(20) !== 630) fail('og.png is not 1200 by 630');
 
 const browserUa = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
-for (const href of external) {
+if (offline) console.warn(`external link check skipped (offline), ${external.size} links not fetched`);
+for (const href of offline ? [] : external) {
   try {
     const response = await fetch(href, { headers: { 'user-agent': browserUa }, redirect: 'follow' });
     if (response.status !== 200) fail(`${href} returned ${response.status}`);
@@ -278,7 +281,7 @@ for (const href of external) {
 }
 
 if (!byRoute.get('/investors/')?.html.includes('Lorenc IP')) fail('investors page does not name Lorenc IP');
-const lorencRoutes = new Set(['/investors/', '/platform/', '/about/', '/contact/', '/privacy/']);
+const lorencRoutes = new Set(['/investors/', '/platform/', '/contact/', '/privacy/']);
 for (const page of fullPages) {
   if (!lorencRoutes.has(page.route) && /lorenc/i.test(page.html)) fail(`${page.route} names Lorenc IP`);
 }

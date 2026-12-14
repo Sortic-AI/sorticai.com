@@ -92,7 +92,7 @@ test('no named individuals on any page', () => {
 });
 
 test('Lorenc IP stays on the pages that may name it, and out of machine files', () => {
-  const lorencPages = new Set(['investors', 'platform', 'about', 'contact', 'privacy']);
+  const lorencPages = new Set(['investors', 'platform', 'contact', 'privacy']);
   assert.match(pageStrings('investors').join('\n'), /Lorenc IP/);
   assert.match(pageStrings('platform').join('\n'), /Lorenc IP/);
   assert.doesNotMatch(pageStrings('about').join('\n'), /Lorenc/i);
@@ -169,7 +169,7 @@ test('machine files leave investors and the agent card out', () => {
   assert.equal(brief.includes('/investors'), false);
   assert.equal(full.includes('/investors'), false);
   assert.match(full, new RegExp(site.description.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-  assert.match(full, /Last updated: 2026-12-10/);
+  assert.ok(full.includes(site.updatedLabel));
   const doc = agentsDocument();
   const filing = doc.agents.find((agent) => agent.slug === 'us-trademark-filing');
   assert.equal(filing.status, 'Live since December 2026. Access by invitation.');

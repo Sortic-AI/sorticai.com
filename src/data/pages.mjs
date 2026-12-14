@@ -49,11 +49,11 @@ const sharedFaqs = [
   },
   {
     q: 'How does it work?',
-    a: 'You start a matter, the agent prepares findings with citations, and the accountable expert decides. Your team uploads documents or answers an intake in the Platform. A field agent drafts findings and points each one to an official source the expert can open. The expert reviews, edits and approves. The Platform then records who approved what, and when. The agent proposes. The accountable expert decides and signs. The platform records.',
+    a: 'You start a matter, the agent prepares findings with citations, and the accountable expert decides. The Platform is in development. Your team uploads documents or answers an intake in the Platform. A field agent drafts findings and points each one to an official source the expert can open. The expert reviews, edits and approves. The Platform is built to record who approved what, and when. The agent proposes. The accountable expert decides and signs. The platform records.',
   },
   {
     q: 'Who decides?',
-    a: 'The accountable expert in the field decides and signs. In intellectual property that expert is a licensed attorney. The agent prepares the package and stops. It does not file, sign or send the work out. The named professional reviews, edits and approves before anything leaves the review. SorticAI records who approved what, and when. Your own experts remain responsible for the decision they sign.',
+    a: 'The accountable expert in the field decides and signs. In intellectual property that expert is a licensed attorney. The agent prepares the package and stops. It does not file, sign or send the work out. The named professional reviews, edits and approves before anything leaves the review. The Platform is built to record who approved what, and when. Your own experts remain responsible for the decision they sign.',
   },
   {
     q: 'Which fields are live?',
@@ -166,7 +166,7 @@ function agentBlocks(agent) {
     blocks.push({ kind: 'section', h2: 'Legal frame', paragraphs: agent.legal });
   }
   blocks.push(
-    { kind: 'section', h2: 'Demo', paragraphs: [agent.demo] },
+    { kind: 'section', h2: 'Demo', paragraphs: [agent.demo], disclaimer: true },
     { kind: 'sources', h2: 'Official sources', links: agent.sources },
     { kind: 'section', h2: 'Related pages', links },
   );
@@ -192,11 +192,11 @@ const builders = {
         kind: 'section',
         h2: 'Problem',
         paragraphs: [
-          'Expert firms sell judgment and method. Generic AI puts both at risk.',
-          'Trademark attorneys, regulatory officers, cyber risk leads and dispute counsel do work full of rules and documents, and a named professional signs it. AI can save the most time here. A wrong answer, or a leaked client file, also costs the most here.',
+          'Expert firms sell judgment and method. General chat tools are not built around either.',
+          'Trademark attorneys, regulatory officers, cyber risk leads and dispute counsel do work full of rules and documents, and a named professional signs it. AI can save the most time here. A wrong answer, or a client file in the wrong place, also costs the most here.',
         ],
         points: [
-          'Know-how can leak. One careless paste puts client files and the firm method into a tool the firm does not control.',
+          'No control over where files go. A paste into a general chat tool from an AI lab, such as OpenAI, Anthropic or xAI, moves client files and firm method outside the firm.',
           'No record, no named decision. Generic chat does not record which source supported which answer, and it does not stop for the professional who carries the liability.',
           'No checked field knowledge. Answers come from memory, not from an official source the expert can open and check.',
         ],
@@ -204,7 +204,10 @@ const builders = {
       {
         kind: 'steps',
         h2: 'How it works',
-        paragraphs: ['The agent proposes. The accountable expert decides and signs. The platform records.'],
+        paragraphs: [
+          'The agent proposes. The accountable expert decides and signs. The platform records.',
+          'The Platform is in development, with pilots by application. These steps show how it is built to work.',
+        ],
         steps: [
           { h: 'Start a matter', p: 'Your team uploads documents or answers an intake in the SorticAI platform.' },
           { h: 'Agent prepares', p: 'A field agent analyzes the material against official sources and drafts findings, each with its citation.' },
@@ -263,7 +266,7 @@ const builders = {
         'platform',
         [
           'Expert-reviewed AI workflows give a firm a matter record, with citations to official sources and a note of who approved what, and when. It is an AI platform for IP firms.',
-          'In development. Pilot by application. Your team starts a matter, a field agent prepares the findings with citations, and the accountable expert approves. Every step is recorded.',
+          'In development. Pilot by application. Your team starts a matter, a field agent prepares the findings with citations, and the accountable expert approves. The Platform is built to record every step.',
         ],
         [
           { href: '/contact/', label: 'Request a walkthrough' },
@@ -310,7 +313,7 @@ const builders = {
       hero(
         'agents',
         [
-          'This AI agent catalogue lists every expert-ready AI agent on the site, including the US trademark filing agent.',
+          'This AI agent catalog lists every expert-ready AI agent on the site, including the US trademark filing agent.',
           'Open any entry to see what it prepares, who signs, what it never does and its status. Status is never shown as further along than the work really is.',
         ],
         [
@@ -393,6 +396,7 @@ const builders = {
         kind: 'section',
         h2: 'Demo',
         paragraphs: [skill.demo],
+        disclaimer: true,
       },
       {
         kind: 'steps',
@@ -479,7 +483,7 @@ const builders = {
           'Request a SorticAI walkthrough or send a pilot request.',
           'Tell us the field and what you want to see. The form below opens your email program.',
         ],
-        [{ href: '#investor', label: 'Contact us for materials' }],
+        [{ href: '#investor', label: 'Request a walkthrough' }],
       ),
       {
         kind: 'cards',
@@ -504,6 +508,7 @@ const builders = {
           'An AI-assisted internal legal review read this text on 10 December 2026. A Czech advokát review of this notice is pending.',
         ],
         [{ href: '/contact/', label: 'Contact' }],
+        'Status: not final. This notice is pending review by a Czech advokát and may change before it is published as final.',
       ),
       {
         kind: 'section',
@@ -518,13 +523,14 @@ const builders = {
         h2: 'Contact form',
         paragraphs: [
           'The contact form sends nothing and stores nothing. It opens your own email program with a message filled in, and nothing is sent until you send it yourself. What you type stays on your screen until you reload or leave the page.',
+          'Before the form sends anything itself, this notice will first state the controller, purposes, legal basis, retention period, recipients and your rights for that form.',
         ],
       },
       {
         kind: 'section',
-        h2: 'Email enquiries',
+        h2: 'Email inquiries',
         paragraphs: [
-          `If you write to ${contactEmail}, we process your email address, your message and any details you add, in order to answer you. The legal basis is Article 6(1)(b) GDPR, steps taken at your request before a contract, and Article 6(1)(f) GDPR, our legitimate interest in answering enquiries. Providing these details is voluntary, but we cannot answer without them. We keep the exchange for up to 24 months after the last message, unless a contract or a legal duty requires a longer period. Recipients are the controller and its mail provider. We take no decision about you by automated means.`,
+          `If you write to ${contactEmail}, we process your email address, your message and any details you add, in order to answer you. The legal basis is Article 6(1)(b) GDPR, steps taken at your request before a contract, and Article 6(1)(f) GDPR, our legitimate interest in answering inquiries. Providing these details is voluntary, but we cannot answer without them. We keep the exchange for up to 24 months after the last message, unless a contract or a legal duty requires a longer period. Recipients are the controller and its mail provider. We take no decision about you by automated means.`,
         ],
       },
       {
@@ -618,7 +624,7 @@ const builders = {
       hero(
         'reg-radar-legacy',
         [
-          'This earlier address now opens the Reg-Radar agent page. The weekly brief is reviewed by a lawyer before any edition is sent.',
+          'This earlier address now points to the Reg-Radar agent page. The weekly brief is reviewed by a lawyer before any edition is sent.',
         ],
         [{ href: '/agents/reg-radar/', label: 'Open the Reg-Radar agent' }],
       ),
