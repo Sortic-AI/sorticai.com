@@ -217,6 +217,7 @@ while (queue.length) {
   }
 }
 for (const page of fullPages) {
+  if (page.route === '/404.html') continue;
   if (!seen.has(page.route)) fail(`${page.route} is not reachable from Home`);
   else if (seen.get(page.route) > 3) fail(`${page.route} is more than 3 clicks from Home`);
 }

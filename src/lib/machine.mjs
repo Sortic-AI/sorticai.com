@@ -327,7 +327,7 @@ export function schemasFor(id) {
         '@type': 'Organization',
         name: site.name,
         url: absolute('/'),
-        logo: absolute('/logo-large.png'),
+        logo: absolute('/logo.png'),
         description: site.description,
         slogan: site.lockedLine,
       },

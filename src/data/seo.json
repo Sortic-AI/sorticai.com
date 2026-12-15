@@ -181,6 +181,19 @@
       "description": "This earlier Reg-Radar address now points at the agent page. The weekly brief is reviewed by a lawyer before any edition is sent to a reader.",
       "primary": "",
       "secondary": []
+    },
+    {
+      "id": "not-found",
+      "path": "/404.html",
+      "markdown": null,
+      "locale": "en",
+      "noindex": true,
+      "crumb": "Page not found",
+      "h1": "Page not found",
+      "title": "Page not found | SorticAI, AI agents for expert work",
+      "description": "There is no page at this address on the SorticAI site. Open the home page, the agent catalog or the contact page to find what you were looking for.",
+      "primary": "",
+      "secondary": []
     }
   ]
 }

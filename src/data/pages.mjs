@@ -28,7 +28,7 @@ export function routeFor(id) {
 
 export function crumbsFor(id) {
   const page = byId(id);
-  if (id === 'home') return [];
+  if (id === 'home' || id === 'not-found') return [];
   const home = { name: 'Home', path: '/' };
   const current = { name: page.crumb, path: page.path };
   if (id === 'agents') return [home, current];
@@ -617,6 +617,19 @@ const builders = {
         ],
         links: [{ t: 'US trademark filing agent', href: '/agents/us-trademark-filing/' }],
       },
+    ];
+  },
+  'not-found'() {
+    return [
+      hero(
+        'not-found',
+        ['There is no page at this address. It may have moved.'],
+        [
+          { href: '/', label: 'Home' },
+          { href: '/agents/', label: 'See the agents' },
+          { href: '/contact/', label: 'Contact' },
+        ],
+      ),
     ];
   },
   'reg-radar-legacy'() {
