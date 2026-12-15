@@ -16,17 +16,17 @@ const links = [
     </a>
     <details class="nav-details">
       <summary class="nav-toggle">Menu</summary>
-      <nav id="site-nav" aria-label="Primary">
-        <ul class="nav-list">
-          {
-            links.map((link) => (
-              <li>
-                <a href={link.href}>{link.label}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
     </details>
+    <nav id="site-nav" aria-label="Primary">
+      <ul class="nav-list">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </div>
 </header>

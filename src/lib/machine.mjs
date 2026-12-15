@@ -91,7 +91,7 @@ export function sharedStrings() {
 
 function markdownFromId(id) {
   const page = byId(id);
-  const lines = [`# ${page.h1}`, ''];
+  const lines = [`# ${page.h1}`, '', `Source: ${absolute(page.path)}`, ''];
   for (const block of blocksFor(id)) {
     if (block.h2) lines.push(`## ${block.h2}`, '');
     for (const value of stringsFromBlocks([block])) {
@@ -134,7 +134,14 @@ export function llmsTxt() {
     const blurb = pageStrings(page.id).find((value) => value !== page.h1 && value.length <= 180 && !/lorenc/i.test(value)) || page.h1;
     lines.push(`- [${page.h1}](${absolute(`/md/${page.markdown}.md`)}): ${blurb}`);
   }
-  lines.push('');
+  lines.push(
+    '',
+    '## Data',
+    '',
+    `- [Agent catalog](${absolute('/agents.json')}): Every agent with its field, status and deciding expert, as JSON.`,
+    `- [Full text](${absolute('/llms-full.txt')}): All public pages in one Markdown file.`,
+    '',
+  );
   return `${lines.join('\n')}`;
 }
 
@@ -320,7 +327,7 @@ export function schemasFor(id) {
         '@type': 'Organization',
         name: site.name,
         url: absolute('/'),
-        logo: absolute('/logo.png'),
+        logo: absolute('/logo-large.png'),
         description: site.description,
         slogan: site.lockedLine,
       },

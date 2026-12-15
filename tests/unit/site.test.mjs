@@ -166,6 +166,8 @@ test('machine files leave investors and the agent card out', () => {
   assert.ok(Buffer.byteLength(brief) < 10_000);
   assert.match(brief, /^# SorticAI\n\n> /);
   assert.match(brief, /Base URL: https:\/\/sorticai.com/);
+  assert.match(brief, /https:\/\/sorticai.com\/agents.json/);
+  assert.match(markdownFor('contact'), /Source: https:\/\/sorticai.com\/contact\//);
   assert.equal(brief.includes('/investors'), false);
   assert.equal(full.includes('/investors'), false);
   assert.match(full, new RegExp(site.description.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));

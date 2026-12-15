@@ -123,7 +123,7 @@ button {
   width: auto;
 }
 
-.nav-details {
+.site-header .header-inner {
   position: relative;
 }
 
@@ -191,28 +191,34 @@ button {
 }
 
 @media (max-width: 47.99rem) {
-  .nav-details[open] .nav-list {
+  /* The list is a sibling of <details>, not a child: a closed <details> hides its content at every width. */
+  .nav-details:not([open]) + #site-nav {
+    display: none;
+  }
+
+  .nav-details[open] + #site-nav {
     background: var(--color-navy);
-    flex-direction: column;
-    flex-wrap: nowrap;
     min-width: 12rem;
     padding: 0.5rem;
     position: absolute;
-    right: 0;
+    right: var(--space-16);
     top: calc(100% + 0.5rem);
     z-index: 30;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    flex-wrap: nowrap;
   }
 }
 
 @media (min-width: 48rem) {
-  .nav-toggle {
+  .nav-details {
     display: none;
   }
 
-  .nav-details .nav-list {
-    display: flex !important;
+  .nav-list {
     flex-wrap: nowrap;
-    position: static;
   }
 }
 

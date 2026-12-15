@@ -1,6 +1,8 @@
 ---
 import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/site.css';
+import displayFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import bodyFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import site from '../data/site.json';
@@ -46,6 +48,8 @@ const alternates = hreflangLinks(page, allPages());
     <meta name="twitter:description" content={page.description} />
     <meta name="twitter:image" content={image} />
     <meta name="twitter:image:alt" content={site.name} />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap.xml" />
     {

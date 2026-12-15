@@ -337,7 +337,14 @@ function agentBySlug(slug: string) {
               <p>
                 <a href="#investor">{formCopy.investorLink}</a>
               </p>
-              <form class="form-grid" novalidate data-mailto={contactEmail}>
+              <form
+                class="form-grid"
+                novalidate
+                data-mailto={contactEmail}
+                action={`mailto:${contactEmail}`}
+                method="post"
+                enctype="text/plain"
+              >
                 <label>
                   Name
                   <input name="name" autocomplete="name" required />

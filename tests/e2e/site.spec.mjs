@@ -47,11 +47,17 @@ test('nav opens at 390 and stays on one line at 1440', async ({ page }) => {
   const toggle = page.locator('.nav-toggle');
   await expect(toggle).toBeVisible();
   await expect(page.locator('#site-nav')).toBeHidden();
+  const closedLeft = (await toggle.boundingBox()).x;
   await toggle.click();
+  expect((await toggle.boundingBox()).x).toBe(closedLeft);
   await expect(page.locator('#site-nav a')).toHaveCount(6);
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(toggle).toBeHidden();
+  for (const link of await page.locator('#site-nav a').all()) {
+    await expect(link).toBeVisible();
+    expect(await link.evaluate((node) => node.checkVisibility({ contentVisibilityAuto: true }))).toBe(true);
+  }
   const tops = await page.locator('#site-nav a').evaluateAll((links) => links.map((link) => link.getBoundingClientRect().top));
   expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(4);
 });
@@ -85,4 +91,22 @@ test('only a Live status uses the green pill', async ({ page }) => {
 test('the old Free IP Sentinel path points at the skill page', async ({ page }) => {
   await page.goto('/agents/free-ip-sentinel/');
   await expect(page).toHaveURL(/\/skill\/?$/);
+});
+
+test('the header fits without sideways scroll', async ({ page }) => {
+  for (const width of [360, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  }
+});
+
+test('without JavaScript the contact form keeps the typed details out of the URL', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/contact/');
+  const form = page.locator('form');
+  await expect(form).toHaveAttribute('action', /^mailto:/);
+  await expect(form).toHaveAttribute('method', 'post');
+  await context.close();
 });
