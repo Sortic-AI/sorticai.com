@@ -337,14 +337,7 @@ function agentBySlug(slug: string) {
               <p>
                 <a href="#investor">{formCopy.investorLink}</a>
               </p>
-              <form
-                class="form-grid"
-                novalidate
-                data-mailto={contactEmail}
-                action={`mailto:${contactEmail}`}
-                method="post"
-                enctype="text/plain"
-              >
+              <form class="form-grid" novalidate data-mailto={contactEmail}>
                 <label>
                   Name
                   <input name="name" autocomplete="name" required />
@@ -374,7 +367,8 @@ function agentBySlug(slug: string) {
                   What would you like to see?
                   <textarea name="note" required />
                 </label>
-                <button class="cta" type="submit">{formCopy.submit}</button>
+                {/* Enabled by the script below. Without it, a submit would put the typed details in the URL. */}
+                <button class="cta" type="submit" disabled>{formCopy.submit}</button>
                 <p class="disclaimer">{site.disclaimer}</p>
                 <p class="form-error" role="alert" hidden>
                   {formCopy.error}
@@ -455,6 +449,7 @@ function agentBySlug(slug: string) {
   <script>
     const form = document.querySelector('form');
     if (form instanceof HTMLFormElement) {
+      form.querySelector('button')?.removeAttribute('disabled');
       form.addEventListener('submit', (event) => {
         event.preventDefault();
         const fields = [...form.querySelectorAll('[required]')];

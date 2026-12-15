@@ -101,12 +101,13 @@ test('the header fits without sideways scroll', async ({ page }) => {
   }
 });
 
-test('without JavaScript the contact form keeps the typed details out of the URL', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
+test('the contact form submits only with JavaScript and has no insecure action', async ({ browser, page }) => {
   await page.goto('/contact/');
-  const form = page.locator('form');
-  await expect(form).toHaveAttribute('action', /^mailto:/);
-  await expect(form).toHaveAttribute('method', 'post');
+  await expect(page.locator('form button')).toBeEnabled();
+  await expect(page.locator('form')).not.toHaveAttribute('action');
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const plain = await context.newPage();
+  await plain.goto('/contact/');
+  await expect(plain.locator('form button')).toBeDisabled();
   await context.close();
 });
