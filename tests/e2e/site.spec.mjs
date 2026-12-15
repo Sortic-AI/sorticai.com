@@ -16,6 +16,7 @@ const paths = [
   '/privacy/',
   '/investors/',
   '/reg-radar/',
+  '/404.html',
 ];
 
 const axeTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -101,12 +102,30 @@ test('the header fits without sideways scroll', async ({ page }) => {
   }
 });
 
-test('without JavaScript the contact form keeps the typed details out of the URL', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
+test('the contact form submits only with JavaScript and has no insecure action', async ({ browser, page }) => {
   await page.goto('/contact/');
-  const form = page.locator('form');
-  await expect(form).toHaveAttribute('action', /^mailto:/);
-  await expect(form).toHaveAttribute('method', 'post');
+  await expect(page.locator('form button')).toBeEnabled();
+  await expect(page.locator('form')).not.toHaveAttribute('action');
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const plain = await context.newPage();
+  await plain.goto('/contact/');
+  await expect(plain.locator('form button')).toBeDisabled();
   await context.close();
+});
+
+test('the header logo is readable', async ({ page }) => {
+  await page.goto('/');
+  const logo = page.locator('.brand img');
+  expect((await logo.boundingBox()).width).toBeGreaterThanOrEqual(140);
+  expect(await logo.evaluate((image) => image.naturalWidth / image.width)).toBeGreaterThanOrEqual(3);
+});
+
+test('the breadcrumb lines up with the page heading', async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/agents/');
+    const crumb = await page.locator('.breadcrumb a').first().evaluate((node) => node.getBoundingClientRect().left + parseFloat(getComputedStyle(node).paddingLeft));
+    const heading = (await page.locator('h1').boundingBox()).x;
+    expect(Math.abs(crumb - heading)).toBeLessThanOrEqual(1);
+  }
 });

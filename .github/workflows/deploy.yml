@@ -32,7 +32,8 @@ jobs:
       - name: Preview build and checks
         run: |
           npm run build
-          npm run check
+          # External links are checked on pull requests. A third-party outage must not block a deploy.
+          npm run check -- --offline
 
       - name: Live build and gates
         run: |
