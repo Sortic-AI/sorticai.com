@@ -270,13 +270,6 @@ export function sitemapXml(preview) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}${body ? '\n' : ''}</urlset>\n`;
 }
 
-export function headersFile(preview) {
-  if (preview) return '/*\n  X-Robots-Tag: noindex, nofollow\n';
-  return ['/investors/*', '  X-Robots-Tag: noindex, nofollow', '', '/reg-radar/*', '  X-Robots-Tag: noindex, nofollow', ''].join(
-    '\n',
-  );
-}
-
 function faqEntities(id) {
   const faqs = blocksFor(id).flatMap((block) => block.faqs || []);
   if (!faqs.length) return null;

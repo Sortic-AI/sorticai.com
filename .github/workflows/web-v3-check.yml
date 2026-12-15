@@ -35,4 +35,5 @@ jobs:
       - run: PUBLIC_PREVIEW=0 DIST_DIR=dist-live npm run build
       - run: node scripts/content-gate.mjs dist-live
       - run: node scripts/check-live-variant.mjs dist-live
+      - run: node scripts/check-deploy-files.mjs dist-live
       - run: npm run lhci
