@@ -2,7 +2,6 @@ import { mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
   agentsDocument,
-  headersFile,
   llmsFull,
   llmsTxt,
   markdownFor,
@@ -19,7 +18,6 @@ await writeFile(path.join(dist, 'sitemap.xml'), sitemapXml(preview));
 await writeFile(path.join(dist, 'llms.txt'), llmsTxt());
 await writeFile(path.join(dist, 'llms-full.txt'), llmsFull());
 await writeFile(path.join(dist, 'agents.json'), `${JSON.stringify(agentsDocument(), null, 2)}\n`);
-await writeFile(path.join(dist, '_headers'), headersFile(preview));
 await rm(path.join(dist, 'sitemap-index.xml'), { force: true });
 await rm(path.join(dist, '.well-known', 'agent-card.json'), { force: true });
 

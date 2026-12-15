@@ -13,6 +13,7 @@ import {
   sitemapXml,
 } from '../../src/lib/machine.mjs';
 import { allPages, blocksFor, hreflangLinks, indexablePages } from '../../src/data/pages.mjs';
+import { isAllowed } from '../../scripts/check-deploy-files.mjs';
 import site from '../../src/data/site.json' with { type: 'json' };
 
 const banned = ['assur' + 'ance', 'guar' + 'antee', 'sa' + 'fe', 'certi' + 'fied', 'se' + 'cure', 'compli' + 'ant'];
@@ -192,4 +193,16 @@ test('machine files leave investors and the agent card out', () => {
   assert.match(agentSchema, /SoftwareApplication/);
   assert.match(agentSchema, /"operatingSystem":"Web"/);
   assert.equal(agentSchema.includes('offers'), false);
+});
+
+test('only known files may be published', () => {
+  for (const file of ['index.html', 'agents/reg-radar/index.html', 'md/home.md', '_astro/about.x1.css', 'logo.png', 'llms.txt']) {
+    assert.equal(isAllowed(file), true, file);
+  }
+  for (const file of [
+    '.env', '.DS_Store', '.impeccable/config.json', '.git/config', 'agents/.hidden/index.html', '.well-known/index.html',
+    'Content.docx', 'notes.pdf', 'demo.mp4', 'README.md', 'package.json', '_headers', 'dump.sql', '_astro/about.js.map', 'logo.png.bak',
+  ]) {
+    assert.equal(isAllowed(file), false, file);
+  }
 });

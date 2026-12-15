@@ -40,6 +40,7 @@ jobs:
           PUBLIC_PREVIEW=0 npm run build
           node scripts/content-gate.mjs dist
           node scripts/check-live-variant.mjs dist
+          node scripts/check-deploy-files.mjs dist
           test -d dist/md || exit 1
           test -f dist/llms.txt || exit 1
           test -f dist/llms-full.txt || exit 1

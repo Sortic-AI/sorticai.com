@@ -1,6 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
-import { headersFile, robotsTxt, sitemapXml } from '../src/lib/machine.mjs';
+import { robotsTxt, sitemapXml } from '../src/lib/machine.mjs';
 
 const dist = path.resolve(process.argv[2] ?? 'dist-live');
 const failures = [];
@@ -14,8 +14,6 @@ if (sitemap.includes('https://sorticai.com/investors/')) fail('live sitemap list
 if (sitemap.includes('https://sorticai.com/reg-radar/')) fail('live sitemap lists the legacy reg-radar path');
 if (!sitemap.includes('https://sorticai.com/platform/')) fail('live sitemap is missing Platform');
 if (!sitemap.includes('https://sorticai.com/agents/reg-radar/')) fail('live sitemap is missing the Reg-Radar agent');
-const headers = await readFile(path.join(dist, '_headers'), 'utf8');
-if (headers !== headersFile(false)) fail('live headers drifted');
 
 async function walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true });

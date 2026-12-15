@@ -10,3 +10,22 @@ blob-report/
 .lighthouseci/
 
 .claude/settings.local.json
+
+# Local tooling and secrets
+.impeccable/
+.idea/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.sql
+*.log
+
+# Working files. This repository is public.
+*.docx
+*.xlsx
+*.pptx
+*.pdf
+*.csv
+*.zip
