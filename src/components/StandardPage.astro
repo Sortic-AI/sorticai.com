@@ -8,9 +8,11 @@ import { blocksFor, contactEmail, fields, formCopy, routeFor } from '../data/pag
 
 interface Props {
   pageId: string;
+  /** Comparison only: replaces the hero claim and serves the page at this unlinked, noindex path. */
+  concept?: { path: string; h1: string };
 }
 
-const { pageId } = Astro.props;
+const { pageId, concept } = Astro.props;
 const blocks = blocksFor(pageId);
 const gold = routeFor(pageId) === 'a';
 
@@ -21,14 +23,14 @@ function agentBySlug(slug: string) {
 }
 ---
 
-<SiteLayout pageId={pageId}>
+<SiteLayout pageId={pageId} conceptPath={concept?.path}>
   {
     blocks.map((block) => {
       if (block.kind === 'hero') {
         return (
           <section class="hero">
             <div class="container">
-              <h1>{block.h1}</h1>
+              <h1>{concept?.h1 ?? block.h1}</h1>
               {block.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
               {block.note && (
                 <p>

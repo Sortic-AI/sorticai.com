@@ -1,5 +1,4 @@
 ---
-import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/site.css';
 import displayFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import bodyFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
@@ -11,17 +10,20 @@ import { absolute, jsonLd, schemasFor } from '../lib/machine.mjs';
 
 interface Props {
   pageId: string;
+  /** Unlinked comparison route: always noindex, own canonical, no structured data. */
+  conceptPath?: string;
 }
 
 const page = byId(Astro.props.pageId);
+const conceptPath = Astro.props.conceptPath;
 const preview = (import.meta.env.PUBLIC_PREVIEW ?? '1') !== '0';
-const robots = preview || page.noindex ? 'noindex, nofollow' : 'index, follow';
-const canonical = absolute(page.path);
+const robots = preview || page.noindex || conceptPath ? 'noindex, nofollow' : 'index, follow';
+const canonical = absolute(conceptPath ?? page.path);
 const image = absolute('/og.png');
 const route = routeFor(page.id);
 const crumbs = crumbsFor(page.id);
-const schemas = schemasFor(page.id);
-const alternates = hreflangLinks(page, allPages());
+const schemas = conceptPath ? [] : schemasFor(page.id);
+const alternates = conceptPath ? [] : hreflangLinks(page, allPages());
 ---
 
 <!doctype html>
@@ -59,7 +61,7 @@ const alternates = hreflangLinks(page, allPages());
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap.xml" />
     {
-      page.markdown && (
+      !conceptPath && page.markdown && (
         <link rel="alternate" type="text/markdown" href={absolute(`/md/${page.markdown}.md`)} />
       )
     }

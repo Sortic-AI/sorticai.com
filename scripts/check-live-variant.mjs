@@ -31,7 +31,7 @@ for (const file of await walk(dist)) {
   const route = relative === 'index.html' ? '/' : `/${relative.replace(/index\.html$/, '')}`;
   const html = await readFile(file, 'utf8');
   const robotsTag = html.match(/<meta\b[^>]*name=["']robots["'][^>]*>/i)?.[0] ?? '';
-  const closed = route === '/investors/' || route === '/reg-radar/' || route === '/404.html' || /http-equiv\s*=\s*["']refresh["']/i.test(html);
+  const closed = route === '/investors/' || route === '/reg-radar/' || route === '/preview-home/' || route === '/404.html' || /http-equiv\s*=\s*["']refresh["']/i.test(html);
   if (closed && !/noindex/i.test(robotsTag)) fail(`${route} should stay noindex`);
   if (!closed && !/content=["']index, follow["']/i.test(robotsTag)) fail(`${route} should be indexable in the live variant`);
 }
