@@ -1,11 +1,12 @@
 ---
+import logoHeaderLight from '../../assets/logo-header-light.png';
+
 const links = [
   { label: 'Platform', href: '/platform/' },
   { label: 'Agents', href: '/agents/' },
   { label: 'Fields', href: '/fields/' },
   { label: 'Skill', href: '/skill/' },
   { label: 'About', href: '/about/' },
-  { label: 'Contact', href: '/contact/' },
 ];
 const current = Astro.url.pathname;
 ---
@@ -13,7 +14,7 @@ const current = Astro.url.pathname;
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="SorticAI home">
-      <img src="/logo-header.png" alt="" width="158" height="44" />
+      <img src={logoHeaderLight.src} alt="" width="152" height="44" />
     </a>
     <details class="nav-details">
       <summary class="nav-toggle">Menu</summary>
@@ -29,6 +30,9 @@ const current = Astro.url.pathname;
             </li>
           ))
         }
+        <li class="nav-cta-item">
+          <a class="header-cta" href="/contact/#walkthrough">Request a walkthrough</a>
+        </li>
       </ul>
     </nav>
   </div>

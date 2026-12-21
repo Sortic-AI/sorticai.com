@@ -86,10 +86,43 @@ test('faq answers are 40 to 80 words and copy stays inside the rules', () => {
   }
 });
 
-test('no named individuals on any page', () => {
+test('no unauthorized named individuals on any page', () => {
   for (const page of indexablePages()) {
-    assert.doesNotMatch(pageStrings(page.id).join('\n'), /Velv[eé]thy|\bTony\b|\bTom\b|Luk[aá][sš]/, page.id);
+    const text = pageStrings(page.id).join('\n');
+    assert.doesNotMatch(text, /\bTony\b|\bTom\b|Luk[aá][sš]/, page.id);
+    if (page.id === 'about') {
+      assert.match(text, /David Velvéthy/);
+    } else {
+      assert.doesNotMatch(text, /Velv[eé]thy/, page.id);
+    }
   }
+});
+
+test('every /contact/ anchor CTA resolves to an id on /contact/', () => {
+  const contactIds = new Set(
+    blocksFor('contact')
+      .flatMap((block) => block.cards || [])
+      .map((card) => card.id)
+      .filter(Boolean),
+  );
+  assert.ok(contactIds.has('walkthrough'), 'contact missing #walkthrough');
+  assert.ok(contactIds.has('design-partner'), 'contact missing #design-partner');
+  const seenAnchors = new Set();
+  for (const page of allPages()) {
+    for (const block of blocksFor(page.id)) {
+      const ctas = [...(block.ctas || []), ...(block.cta ? [block.cta] : [])];
+      for (const cta of ctas) {
+        if (typeof cta.href !== 'string') continue;
+        const match = cta.href.match(/^(?:\/contact\/)?#([a-z0-9-]+)$/);
+        if (match && (cta.href.startsWith('/contact/#') || page.id === 'contact')) {
+          seenAnchors.add(match[1]);
+          assert.ok(contactIds.has(match[1]), `${page.id} links to missing contact anchor #${match[1]}`);
+        }
+      }
+    }
+  }
+  assert.ok(seenAnchors.has('walkthrough'));
+  assert.ok(seenAnchors.has('design-partner'));
 });
 
 test('Lorenc IP stays on the pages that may name it, and out of machine files', () => {
