@@ -1027,10 +1027,71 @@ a.card:hover {
   margin-top: 14px;
 }
 
-.flow-diagram {
+/* Flow diagrams (Skill and Platform) */
+.flow {
+  margin-block: var(--space-16);
+}
+
+.flow svg {
   display: block;
   height: auto;
   width: 100%;
+}
+
+.flow .flow-tall {
+  display: none;
+  margin-inline: auto;
+  max-width: 22rem;
+}
+
+.flow-box {
+  fill: var(--color-white);
+  stroke: var(--hairline);
+  stroke-width: 1;
+}
+
+.flow-box.is-expert {
+  fill: var(--color-paper);
+  stroke: var(--color-green-signal);
+}
+
+.flow-bar {
+  fill: var(--color-navy);
+}
+
+.flow-box.is-expert + .flow-bar {
+  fill: var(--color-green-signal);
+}
+
+.flow-title {
+  fill: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.flow-line {
+  fill: #475569;
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.flow-arrow {
+  fill: none;
+  stroke: var(--color-navy);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+@media (max-width: 63.99rem) {
+  .flow .flow-wide {
+    display: none;
+  }
+
+  .flow .flow-tall {
+    display: block;
+  }
 }
 
 /* FAQ */
