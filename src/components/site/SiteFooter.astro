@@ -4,13 +4,11 @@ import site from '../../data/site.json';
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p data-entity="description">{site.description}</p>
-    <p>{site.lockedLine}</p>
-    <p class="disclaimer">{site.disclaimer}</p>
-    <p>
-      <time datetime={site.updated}>{site.updatedLabel}</time>
-    </p>
-    <p>{site.ownerLabel}</p>
+    <div class="footer-brand">
+      <img src="/logo-header.png" alt="" width="143" height="40" loading="lazy" decoding="async" />
+      <p data-entity="description">{site.description}</p>
+      <p>{site.lockedLine}</p>
+    </div>
     <nav aria-label="Footer">
       <ul class="footer-links">
         <li><a href="/about/">About</a></li>
@@ -21,5 +19,12 @@ import site from '../../data/site.json';
         <li><a href="/skill/">Skill</a></li>
       </ul>
     </nav>
+    <div class="footer-meta">
+      <p class="disclaimer">{site.disclaimer}</p>
+      <p>
+        <time datetime={site.updated}>{site.updatedLabel}</time>
+      </p>
+      <p>{site.ownerLabel}</p>
+    </div>
   </div>
 </footer>
