@@ -139,3 +139,33 @@ test('the breadcrumb lines up with the page heading', async ({ page }) => {
     expect(Math.abs(crumb - heading)).toBeLessThanOrEqual(1);
   }
 });
+
+test('all routes load with meta CSP, zero console errors and zero CSP violations', async ({ page }) => {
+  for (const route of paths) {
+    const consoleErrors = [];
+    const pageErrors = [];
+    const cspViolations = [];
+    const onConsole = (msg) => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    };
+    const onPageError = (err) => pageErrors.push(String(err));
+    page.on('console', onConsole);
+    page.on('pageerror', onPageError);
+    await page.addInitScript(() => {
+      window.__cspViolations = [];
+      document.addEventListener('securitypolicyviolation', (event) => {
+        window.__cspViolations.push(`${event.effectiveDirective}: ${event.blockedURI || 'inline'}`);
+      });
+    });
+    await page.goto(route, { waitUntil: 'networkidle' });
+    const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
+    expect(csp, `${route} missing meta CSP`).toBeTruthy();
+    const violations = await page.evaluate(() => window.__cspViolations || []);
+    cspViolations.push(...violations);
+    page.off('console', onConsole);
+    page.off('pageerror', onPageError);
+    expect(consoleErrors, `${route} console errors`).toEqual([]);
+    expect(pageErrors, `${route} page errors`).toEqual([]);
+    expect(cspViolations, `${route} CSP violations`).toEqual([]);
+  }
+});

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { access, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
@@ -94,6 +95,21 @@ for (const file of htmlFiles) {
   }
   if (!html.includes(site.disclaimer)) fail(`${route} is missing the disclaimer`);
   if (!html.includes('class="cta') && !html.includes("class='cta")) fail(`${route} is missing a CTA`);
+  const cspTag = [...html.matchAll(/<meta\b[^>]*>/gi)].find((match) => attribute(match[0], 'http-equiv')?.toLowerCase() === 'content-security-policy');
+  const cspContent = cspTag ? attribute(cspTag[0], 'content') ?? '' : '';
+  if (!cspContent) {
+    fail(`${route} is missing meta Content-Security-Policy`);
+  } else {
+    for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+      if (/type\s*=\s*["']application\/ld\+json["']/i.test(m[1]) || /\bsrc\s*=/i.test(m[1])) continue;
+      const hash = `'sha256-${createHash('sha256').update(m[2], 'utf8').digest('base64')}'`;
+      if (!cspContent.includes(hash)) fail(`${route} inline script hash ${hash} missing from meta CSP`);
+    }
+    for (const m of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+      const hash = `'sha256-${createHash('sha256').update(m[1], 'utf8').digest('base64')}'`;
+      if (!cspContent.includes(hash)) fail(`${route} inline style hash ${hash} missing from meta CSP`);
+    }
+  }
   const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i)?.[0] ?? '';
   const canonicalHref = attribute(canonical, 'href');
   if (canonicalHref !== `${origin}${route}`) fail(`${route} canonical is ${canonicalHref}`);
