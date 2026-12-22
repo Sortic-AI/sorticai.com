@@ -4,7 +4,7 @@ import StatusPill from './site/StatusPill.astro';
 import FlowDiagram from './site/FlowDiagram.astro';
 import agents from '../data/agents.json';
 import site from '../data/site.json';
-import { blocksFor, contactEmail, fields, formCopy, routeFor } from '../data/pages.mjs';
+import { blocksFor, contactEmail, fields, formCopy, investorFormCopy, routeFor } from '../data/pages.mjs';
 
 interface Props {
   pageId: string;
@@ -599,6 +599,106 @@ function agentBySlug(slug: string) {
         );
       }
 
+      if (block.kind === 'investorVideo') {
+        return (
+          <section class="section section-investor-video" id="investor-overview">
+            <div class="container">
+              <p class="kicker">Overview</p>
+              <h2>SorticAI in one minute</h2>
+              <figure class="investor-video-figure">
+                <div class="investor-video-frame">
+                  <video
+                    controls
+                    preload="metadata"
+                    playsinline
+                    width="1920"
+                    height="1080"
+                    poster="/media/sorticai-intro-v5.2-16x9-poster.jpg"
+                    aria-label="SorticAI 65-second investor and design-partner overview video"
+                  >
+                    <source src="/media/sorticai-intro-v5.2-16x9.mp4" type="video/mp4" />
+                    <p>
+                      Your browser does not support embedded video.{' '}
+                      <a href="/media/sorticai-intro-v5.2-16x9.mp4">Download the overview video</a>.
+                    </p>
+                  </video>
+                </div>
+                <figcaption class="investor-video-caption">
+                  How SorticAI prepares expert work, why IP is first, and our upcoming raise window. The annual client hours and value figures shown in the video are SorticAI estimates based on our internal model, and the two-week deployment window is our target.
+                </figcaption>
+              </figure>
+              <p class="disclaimer">
+                {site.disclaimer} This page is not an offer to invest and not investment advice.
+              </p>
+            </div>
+          </section>
+        );
+      }
+
+      if (block.kind === 'investorForm') {
+        return (
+          <section class="section section-investor-register" id="investor-register">
+            <div class="container">
+              <h2>{investorFormCopy.heading}</h2>
+              <p class="section-lead">{investorFormCopy.lead}</p>
+              <noscript>
+                <p class="noscript-note">
+                  JavaScript is off. Submitting the form opens your email program directly, or email{' '}
+                  <a href={`mailto:${contactEmail}?subject=%5BSorticAI%20Investor%20Registration%5D`}>{contactEmail}</a>.
+                </p>
+              </noscript>
+              <form
+                class="form-grid investor-form"
+                novalidate
+                data-mailto={contactEmail}
+                data-subject-prefix="[SorticAI Investor Registration]"
+                action={`mailto:${contactEmail}?subject=%5BSorticAI%20Investor%20Registration%5D`}
+                method="post"
+                enctype="text/plain"
+              >
+                <label>
+                  Name
+                  <input name="name" autocomplete="name" required />
+                </label>
+                <label>
+                  Fund or firm
+                  <input name="firm" autocomplete="organization" required />
+                </label>
+                <label>
+                  Investor type
+                  <select name="investorType" required>
+                    <option value="">Choose investor type</option>
+                    {investorFormCopy.options.map((option) => (
+                      <option value={option}>{option}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Work email
+                  <input name="email" type="email" autocomplete="email" required />
+                </label>
+                <label>
+                  Optional note
+                  <textarea name="note" placeholder="Materials requested, ticket range, or questions (optional)" />
+                </label>
+                <button class="cta btn-gold" type="submit">{investorFormCopy.submit}</button>
+                <p class="form-error" role="alert" hidden>
+                  {investorFormCopy.error}
+                </p>
+                <p id="form-success" role="status" hidden>
+                  {investorFormCopy.success}
+                </p>
+                <p class="investor-form-meta">{investorFormCopy.routing}</p>
+                <p class="disclaimer">{investorFormCopy.legal}</p>
+                <p class="investor-form-meta">
+                  <a href="/privacy/">{investorFormCopy.privacy}</a>
+                </p>
+              </form>
+            </div>
+          </section>
+        );
+      }
+
       if (block.kind === 'form') {
         return (
           <section class="section" id="request-form">
@@ -769,17 +869,35 @@ function agentBySlug(slug: string) {
             ? field.value.trim()
             : '';
         };
-        const body = [
-          `Name: ${value('name')}`,
-          `Work email: ${value('email')}`,
-          `Company: ${value('company')}`,
-          `Role: ${value('role')}`,
-          `Field: ${value('field')}`,
-          '',
-          value('note'),
-        ].join('\n');
         const address = form.dataset.mailto ?? '';
-        window.location.href = `mailto:${address}?subject=${encodeURIComponent('SorticAI walkthrough request')}&body=${encodeURIComponent(body)}`;
+        const subjectPrefix = form.dataset.subjectPrefix;
+        let subject = 'SorticAI walkthrough request';
+        let body = '';
+        if (subjectPrefix) {
+          const firm = value('firm');
+          const investorType = value('investorType');
+          subject = `${subjectPrefix} ${firm} (${investorType})`;
+          const lines = [
+            `Name: ${value('name')}`,
+            `Fund / Firm: ${firm}`,
+            `Investor type: ${investorType}`,
+            `Email: ${value('email')}`,
+          ];
+          const note = value('note');
+          if (note) lines.push('', `Note: ${note}`);
+          body = lines.join('\n');
+        } else {
+          body = [
+            `Name: ${value('name')}`,
+            `Work email: ${value('email')}`,
+            `Company: ${value('company')}`,
+            `Role: ${value('role')}`,
+            `Field: ${value('field')}`,
+            '',
+            value('note'),
+          ].join('\n');
+        }
+        window.location.href = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       });
     }
   </script>

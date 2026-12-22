@@ -9,6 +9,7 @@ const ALLOWED = [
   /^(?:[a-z0-9-]+\/)+index\.html$/,
   /^_astro\/[\w.-]+\.(?:css|js|woff2?|png|jpe?g|webp|avif|svg)$/,
   /^fonts\/[\w-]+\.(?:ttf|woff2?)$/,
+  /^media\/[\w.-]+\.(?:mp4|jpe?g)$/,
   /^md\/[a-z0-9-]+\.md$/,
   /^(?:agents\.json|favicon\.svg|llms\.txt|llms-full\.txt|logo\.png|logo-header\.png|og\.png|robots\.txt|sitemap\.xml)$/,
 ];

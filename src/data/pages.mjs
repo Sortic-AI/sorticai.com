@@ -156,6 +156,24 @@ export const formCopy = {
   error: 'Enter the missing fields.',
 };
 
+export const investorFormCopy = {
+  heading: 'Register investor interest',
+  lead: `Request private materials or access to the investor data room. Submitting opens your own email program addressed to ${contactEmail} with your registration details filled in; nothing is sent or stored by this site.`,
+  options: [
+    'Angel / individual investor',
+    'Pre-seed / seed fund',
+    'Family office',
+    'Strategic / corporate investor',
+    'Other',
+  ],
+  submit: 'Open investor registration email',
+  error: 'Enter the missing fields.',
+  success: `Your email program should open with your registration details. Nothing is sent until you send it yourself. If nothing opens, write to ${contactEmail}.`,
+  routing: `Nothing is sent or stored until you send the email yourself. While SorticAI's own mailbox is being set up, investor inquiries route through our design-partner IP firm, Lorenc IP (${contactEmail}).`,
+  legal: 'This page is not an offer to invest and not investment advice. Materials are shared privately on request.',
+  privacy: 'Privacy notice',
+};
+
 const leads = {
   'us-trademark-filing': [
     'It prepares a US filing for a licensed attorney and does not file the application.',
@@ -667,9 +685,15 @@ const builders = {
           'AI prepares. The accountable expert decides and signs. The platform records. We start with intellectual property.',
           site.lockedLine,
         ],
-        [{ href: '/contact/#investor', label: 'Contact us for materials' }],
+        [
+          { href: '#investor-register', label: 'Register investor interest' },
+          { href: '#investor-overview', label: 'Watch one-minute overview' },
+        ],
         'This page is not an offer to invest and not investment advice.',
       ),
+      {
+        kind: 'investorVideo',
+      },
       {
         kind: 'section',
         h2: 'Thesis',
@@ -696,7 +720,7 @@ const builders = {
         h2: 'Design partner and go to market',
         cards: [
           { h: 'Design partner', p: 'Lorenc IP is our first design-partner IP firm. The parent owns the stack. Each field runs as its own practice.', href: '/about/', link: 'About' },
-          { h: 'Go to market', p: 'Expert firms apply for a Platform pilot. The free Skill feeds it with people who already felt an expert-worthy moment. Other fields are in development. Numeric plan targets are not published on this public page.' },
+          { h: 'Go to market', p: 'Expert firms apply for a Platform pilot. The free Skill feeds it with people who already felt an expert-worthy moment. Other fields are in development. Figures in the overview video above are SorticAI estimates and targets; detailed financial models and terms are shared privately after registration.' },
         ],
       },
       {
@@ -717,9 +741,12 @@ const builders = {
         h2: 'What this page does not claim',
         paragraphs: [
           'This page is not an offer to invest and not investment advice.',
-          'No speed claim is published here. The US trademark filing agent page states that agent status. Read it there.',
+          "The annual client hours and value figures shown in the overview video are SorticAI estimates based on our internal client value model, and the two-week deployment window is our target, not a commitment. The US trademark filing agent page states that agent's current status. Read it there.",
         ],
         links: [{ t: 'US trademark filing agent', href: '/agents/us-trademark-filing/' }],
+      },
+      {
+        kind: 'investorForm',
       },
     ];
   },
