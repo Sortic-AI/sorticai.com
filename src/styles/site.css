@@ -1293,3 +1293,400 @@ main.route-a .btn-gold-ghost {
   font-weight: 600;
   text-decoration: none;
 }
+
+/* ==========================================================================
+   Wave 2 editorial subpage polish (Route B tokens, 1px hairlines, 2-4px radii)
+   ========================================================================== */
+
+.status-pill {
+  white-space: nowrap;
+}
+
+.hero-meta-strip {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+}
+
+.hero-meta-field {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* Numbered 01-05 Agents Catalog Editorial Ledger */
+.agent-ledger-list {
+  border-top: 1px solid var(--hairline);
+  counter-reset: agent-ledger;
+  list-style: none;
+  margin-top: 28px;
+  padding: 0;
+}
+
+.agent-ledger-row {
+  border-bottom: 1px solid var(--hairline);
+  counter-increment: agent-ledger;
+  display: grid;
+  gap: 18px 28px;
+  grid-template-columns: 36px minmax(0, 1fr);
+  padding-block: 24px;
+}
+
+.agent-ledger-row::before {
+  color: var(--color-muted);
+  content: counter(agent-ledger, decimal-leading-zero);
+  font-family: var(--font-data);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding-top: 4px;
+}
+
+.agent-ledger-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.agent-ledger-title-row {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.agent-ledger-title-row h3 {
+  font-size: 1.125rem;
+  margin: 0;
+}
+
+.agent-ledger-title-row h3 a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.agent-ledger-title-row h3 a:hover,
+.agent-ledger-title-row h3 a:focus-visible {
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.agent-ledger-summary {
+  color: var(--color-muted);
+  margin: 0;
+  max-width: 56ch;
+}
+
+.agent-ledger-specs {
+  display: grid;
+  gap: 12px;
+  grid-column: 2;
+  margin: 0;
+}
+
+.agent-ledger-spec {
+  border-top: 1px solid var(--hairline-soft);
+  padding-top: 10px;
+}
+
+.agent-ledger-spec dt {
+  color: var(--color-muted);
+  font-family: var(--font-data);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.agent-ledger-spec dd {
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  margin: 4px 0 0;
+}
+
+.agent-ledger-action {
+  grid-column: 2;
+}
+
+.agent-ledger-link {
+  color: var(--color-navy);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.catalog-fields-note {
+  color: var(--color-muted);
+  margin-top: 24px;
+}
+
+@media (min-width: 960px) {
+  .agent-ledger-row {
+    align-items: start;
+    grid-template-columns: 44px minmax(0, 4.5fr) minmax(0, 6.5fr) auto;
+  }
+
+  .agent-ledger-specs,
+  .agent-ledger-action {
+    grid-column: auto;
+  }
+
+  .agent-ledger-specs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .agent-ledger-spec {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .agent-ledger-action {
+    padding-top: 2px;
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+/* 2-Column Editorial Agent Dossier (/agents/[slug]/) */
+.section-dossier {
+  padding-block: 40px 56px;
+}
+
+.dossier-layout {
+  display: grid;
+  gap: 36px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dossier-main {
+  border-top: 1px solid var(--hairline);
+}
+
+.dossier-entry {
+  border-bottom: 1px solid var(--hairline);
+  padding-block: 22px;
+}
+
+.dossier-entry h2 {
+  font-size: 1.125rem;
+  margin: 0 0 8px;
+}
+
+.dossier-entry p {
+  color: var(--color-muted);
+  margin: 0;
+  max-width: 66ch;
+}
+
+.dossier-entry p + p {
+  margin-top: 10px;
+}
+
+.dossier-actions {
+  margin-top: 16px;
+}
+
+.dossier-card {
+  background: var(--color-white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+}
+
+.dossier-card h2 {
+  font-size: 1.125rem;
+  margin: 4px 0 16px;
+}
+
+.dossier-meta {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.dossier-meta-row {
+  border-top: 1px solid var(--hairline-soft);
+  padding-top: 12px;
+}
+
+.dossier-meta-row dt {
+  color: var(--color-muted);
+  font-family: var(--font-data);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dossier-meta-row dd {
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  margin: 6px 0 0;
+}
+
+.dossier-status-detail {
+  color: var(--color-muted);
+  display: block;
+  font-size: 0.875rem;
+  margin-top: 6px;
+}
+
+.section .dossier-sources {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dossier-sources li + li {
+  margin-top: 6px;
+}
+
+.dossier-card-cta {
+  border-top: 1px solid var(--hairline-soft);
+  margin-top: 18px;
+  padding-top: 18px;
+}
+
+.dossier-card-cta .button-link {
+  width: 100%;
+  justify-content: center;
+}
+
+.dossier-related {
+  border-top: 1px solid var(--hairline);
+  margin-top: 40px;
+  padding-top: 24px;
+}
+
+.dossier-related h2 {
+  font-size: 1rem;
+  margin: 0 0 12px;
+}
+
+.section .related-inline {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.section .related-inline li {
+  margin: 0;
+}
+
+@media (min-width: 960px) {
+  .dossier-layout {
+    align-items: start;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 48px;
+  }
+
+  .dossier-rail {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+/* Balanced 2-Column Leadership Row (/about/) */
+.leadership-row {
+  background: var(--color-white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  display: grid;
+  gap: 18px 36px;
+  margin-top: 20px;
+  padding: 24px 28px;
+}
+
+.leadership-identity h3 {
+  font-size: 1.125rem;
+  margin: 0;
+}
+
+.leadership-identity .role {
+  color: var(--color-muted);
+  margin: 4px 0 0;
+}
+
+.leadership-bio p {
+  color: var(--color-muted);
+  margin: 0;
+  max-width: 62ch;
+}
+
+.leadership-bio p + p {
+  margin-top: 10px;
+}
+
+@media (min-width: 820px) {
+  .leadership-row {
+    align-items: start;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+
+/* Compact Hairline FAQ Accordion (<details>) */
+.faq-list {
+  border-top: 1px solid var(--hairline);
+  margin-top: 24px;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.faq-summary h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.faq-summary {
+  align-items: center;
+  color: var(--color-ink);
+  cursor: pointer;
+  display: flex;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  justify-content: space-between;
+  gap: 16px;
+  list-style: none;
+  padding-block: 16px;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-summary::after {
+  color: var(--color-navy);
+  content: '+';
+  flex-shrink: 0;
+  font-family: var(--font-data);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.faq-item[open] .faq-summary::after {
+  content: '-';
+}
+
+.faq-item .faq-answer {
+  color: var(--color-muted);
+  margin: 0 0 18px;
+  max-width: 72ch;
+}
+
+.section-inline-ctas {
+  margin-top: 16px;
+}

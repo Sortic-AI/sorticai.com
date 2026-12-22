@@ -98,7 +98,7 @@ const expertProof = {
     },
     {
       h: 'Flags, not decisions',
-      p: 'Where judgment is needed, the agent stops and flags the point. For a US trademark filing, that includes TMEP refusal flags for the attorney.',
+      p: 'Where judgment is needed, the agent stops and flags the point. For a US trademark filing, that includes TMEP (Trademark Manual of Examining Procedure) refusal flags for the attorney.',
     },
     {
       h: 'The expert edits and signs',
@@ -148,7 +148,7 @@ export const formCopy = {
   labels: ['Name', 'Work email', 'Company', 'Role', 'Field', 'What would you like to see?'],
   submit: 'Open my email program',
   success: `Your email program should open with your note. Nothing is sent until you send it yourself. If nothing opens, write to ${contactEmail}.`,
-  held: `This form sends and stores nothing. It only opens your email program with your note filled in. You can also write to ${contactEmail}.`,
+  held: `Fill in the fields below to pre-fill a message in your email program. Nothing is submitted to or stored on our servers until you send the email yourself.`,
   privacy: 'Privacy notice',
   investor: `Investors: contact us for materials. Write to ${contactEmail}.`,
   investorLink: 'Investor contact',
@@ -177,33 +177,29 @@ function hero(id, paragraphs, ctas, note, extra = {}) {
 
 function agentBlocks(agent) {
   const links = [
-    { t: 'Agents', href: '/agents/' },
-    { t: 'Fields', href: '/fields/#intellectual-property' },
+    { t: 'All agents', href: '/agents/' },
+    { t: 'Intellectual property field', href: '/fields/#intellectual-property' },
     { t: 'Contact', href: '/contact/' },
   ];
   if (agent.slug === 'reg-radar') {
     links.push({ t: 'Earlier Reg-Radar address', href: '/reg-radar/' });
   }
-  const blocks = [
-    hero(agent.slug, leads[agent.slug] || [agent.oneLine], [agent.cta]),
-    { kind: 'status', slug: agent.slug },
+  return [
+    hero(
+      agent.slug,
+      leads[agent.slug] || [agent.oneLine],
+      [
+        agent.cta,
+        { href: '/contact/#walkthrough', label: 'Request a walkthrough' },
+      ],
+    ),
     {
-      kind: 'section',
-      h2: 'What the agent prepares',
-      paragraphs: [agent.oneLine, agent.inputs, agent.prepares],
+      kind: 'dossier',
+      slug: agent.slug,
+      cta: { href: '/contact/#walkthrough', label: 'Request a walkthrough' },
+      links,
     },
-    { kind: 'section', h2: 'What it never does', paragraphs: [agent.never] },
-    { kind: 'section', h2: 'Who decides', paragraphs: [agent.decidingExpert] },
   ];
-  if (agent.legal.length) {
-    blocks.push({ kind: 'section', h2: 'Legal frame', paragraphs: agent.legal });
-  }
-  blocks.push(
-    { kind: 'section', h2: 'Demo', paragraphs: [agent.demo], disclaimer: true },
-    { kind: 'sources', h2: 'Official sources', links: agent.sources },
-    { kind: 'section', h2: 'Related pages', links },
-  );
-  return blocks;
 }
 
 const builders = {
@@ -320,8 +316,8 @@ const builders = {
       hero(
         'platform',
         [
-          'Expert-reviewed AI workflows give a firm a matter record, with citations to official sources and a note of who approved what, and when. It is an AI platform for IP firms.',
-          'The Platform is in development, with pilots by application. Live today in intellectual property, with one design-partner firm.',
+          'Expert-reviewed AI workflows give a firm a matter record, with citations to official sources and a clear log of expert approval. Built as an AI platform for IP firms.',
+          'In development, with pilot access by application. Live today in intellectual property with a design-partner IP firm (a pilot firm shaping the workflow with us).',
         ],
         [
           { href: '/contact/#walkthrough', label: 'Request a walkthrough' },
@@ -330,24 +326,13 @@ const builders = {
       ),
       {
         kind: 'diagram',
-        h2: 'How the Platform is built to work',
-        paragraphs: ['In development. Pilot by application. The Platform is built to give each firm its own workspace, with one matter per piece of work. Agents prepare, and the named expert signs.'],
-        diagrams: [{ variant: 'platform', title: 'From matter to signed output', caption: 'Every step is built to leave a record of who did what, and when.' }],
+        h2: 'How the platform is built to work',
+        paragraphs: ['Each firm works in its own workspace, with one matter per piece of work. Agents prepare findings against official rules, and the named expert decides and signs.'],
+        diagrams: [{ variant: 'platform', title: 'From matter to signed output', caption: 'Every step is structured around the accountable expert checkpoint.' }],
         aspects: [
-          { h: 'Why it matters', p: 'Expert firms sell judgment and method. The Platform is built around the firm\'s own matters, and its review trail is built to show which source supports which finding.' },
-          { h: 'Key aspects', p: 'Grounded field knowledge from official sources and firm rules, specialist IP agents and Reg-Radar, stop points where judgment is needed, and sign-off by the named expert.' },
-          { h: 'For IP firms', p: 'Trademark intake, filing preparation and regulatory updates are built to arrive as expert-ready packages with citations, so attorneys can spend their time on the decision.' },
-        ],
-      },
-      {
-        kind: 'section',
-        h2: 'What the Platform is built to do',
-        points: [
-          'Matters. One matter per piece of work: documents, intake answers, agent findings and decisions in one place.',
-          'Findings with citations. Each finding points to the official source it rests on, so the expert can open it and check.',
-          'Expert review. Nothing leaves the review until the named expert has reviewed, edited and approved it.',
-          'Decision record. The delivered output carries a record of who approved what, and when.',
-          'Stop points. Agents are built with rules, official sources and stop points. Where judgment is needed, they stop and hand the work over.',
+          { h: 'Why it matters', p: 'Expert firms sell judgment and method. The platform keeps documents, citations and firm rules together so every finding can be opened and verified.' },
+          { h: 'Key aspects', p: 'Grounded field knowledge from official sources, specialist IP agents, Reg-Radar (our weekly AI regulation monitor), clear stop points and sign-off by the named expert.' },
+          { h: 'For IP firms', p: 'Trademark intake, filing preparation and regulatory briefs arrive as expert-ready packages with citations, so attorneys spend their time on the decision.' },
         ],
       },
       expertProof,
@@ -355,13 +340,25 @@ const builders = {
         kind: 'cards',
         h2: 'At a glance',
         cards: [
-          { h: 'Who it is for', p: 'Built for IP firms like Lorenc IP, our first design-partner firm. In development. Pilot by application. The free Skill is where individual professionals and builders start.', href: '/skill/', link: 'See the Skill' },
+          { h: 'Who it is for', p: 'Built for practicing IP firms, shaped alongside our first design-partner IP firm. Individual professionals and builders can start with the free Skill (our open-source IP check for AI coding assistants).', href: '/skill/', link: 'See the free Skill' },
           { h: 'What it never does', p: 'It does not file with any office. It does not sign. It does not send output to clients or end investors. It does not give professional advice.' },
           { h: 'Where it is going', p: 'Client-owned AI is on the roadmap: models that a firm owns and trains on its own work. It is not a live feature today.' },
-          { h: 'Data and hosting', p: 'Platform hosting and data handling: available on request. Ask us about the hosting region, storage and database location.', href: '/privacy/', link: 'Privacy notice' },
+          { h: 'Data and hosting', p: 'Platform hosting and data handling details are available on request. Ask us about hosting region, storage and database location.', href: '/privacy/', link: 'Privacy notice' },
         ],
       },
       { kind: 'faq', h2: 'Questions', faqs: sharedFaqs },
+      {
+        kind: 'cta',
+        kicker: 'Get started',
+        h2: 'See the platform on your own matters',
+        paragraphs: [
+          'Request a private walkthrough on an IP matter type you choose, or apply as a design partner to shape the workflow with our team.',
+        ],
+        ctas: [
+          { href: '/contact/#walkthrough', label: 'Request a walkthrough' },
+          { href: '/contact/#design-partner', label: 'Apply as a design partner' },
+        ],
+      },
     ];
   },
   agents() {
@@ -421,20 +418,27 @@ const builders = {
       hero(
         'skill',
         [
-          'The free IP Sentinel Skill is an open source AI coding assistant skill. It runs IP checks before you publish.',
-          'Free IP Sentinel is a free, portable skill for AI coding assistants. Use it while you build. It tells you when a moment needs a second look.',
+          'The free IP Sentinel skill is an open source AI coding assistant skill that runs IP checks before you publish.',
+          'Install it in your coding assistant while you build. It flags moments that need an IP attorney before anything goes into a public repo, demo or pitch deck.',
         ],
         [skill.cta, skill.secondCta],
+        undefined,
+        {
+          heroMeta: {
+            slug: 'free-ip-sentinel',
+            field: skill.field,
+            status: skill.status,
+          },
+        },
       ),
-      { kind: 'status', slug: 'free-ip-sentinel' },
       {
         kind: 'diagram',
-        h2: 'How the Skill works',
-        paragraphs: ['An open source Agent Skill that runs inside your AI coding assistant. It reads the moment, checks it against IP practice rules and stops at the expert.'],
-        diagrams: [{ variant: 'skill', title: 'From build moment to expert review', caption: 'The Skill prepares your thinking. A qualified IP attorney decides.' }],
+        h2: 'How the skill works',
+        paragraphs: ['An open-source skill (a portable instruction pack) that runs inside your AI coding assistant. It reads what you are about to share, checks it against IP practice rules and stops at the expert.'],
+        diagrams: [{ variant: 'skill', title: 'From build moment to expert review', caption: 'The skill prepares your thinking. A qualified IP attorney decides.' }],
         aspects: [
-          { h: 'Why it matters', p: 'IP can be put at risk in ordinary moments: a demo, a public repo, a pitch deck. The Skill flags those moments while you build, before anything goes public.' },
-          { h: 'Key aspects', p: 'Grounded IP practice rules, show and hold maps, demo hygiene checks, AI contribution logs and staged disclosure steps, with clear stop points.' },
+          { h: 'Why it matters', p: 'IP can be put at risk in ordinary moments: a demo, a public repo or a pitch deck. The skill flags those moments while you build, before anything goes public.' },
+          { h: 'Show and hold maps', p: 'A plain-English split of what you can openly show in a demo or pitch deck versus what to hold back until an attorney reviews a filing, alongside demo hygiene checks, AI contribution logs and staged disclosure steps.' },
           { h: 'For IP teams and firms', p: 'Clients can arrive with a structured record of what was shown, what was held and why, so the attorney can start from facts instead of memory.' },
         ],
       },
@@ -442,7 +446,7 @@ const builders = {
         kind: 'cards',
         h2: 'At a glance',
         cards: [
-          { h: 'What it does', p: 'Flags moments where sharing, demoing or publishing may put your IP at risk, and produces show and hold maps, demo hygiene checks, AI contribution logs and staged disclosure steps.' },
+          { h: 'What it does', p: 'Flags moments where sharing, demoing or publishing may put your IP at risk, producing a show and hold map (what to present now versus hold until filed), demo hygiene checks and AI contribution logs.' },
           { h: 'Who it is for', p: 'Individual professionals and builders who work with AI coding assistants and want to know what to show and what to hold before they go public.' },
           { h: 'Why a free skill', p: 'A skill is an expert workflow with rules, official sources and stop points. A free one shows how expert-first AI behaves: it prepares your thinking and then stops.' },
           { h: 'What it is not', p: `${skill.never} ${skill.decidingExpert}` },
@@ -450,16 +454,17 @@ const builders = {
       },
       {
         kind: 'section',
-        h2: 'Demo',
+        h2: 'Source and installation',
         paragraphs: [skill.demo],
+        ctas: [skill.cta],
         disclaimer: true,
       },
       {
         kind: 'steps',
-        h2: 'From Skill to Platform',
+        h2: 'From skill to platform',
         steps: [
-          { h: 'Start free', p: 'Install the Skill and use it while you build.' },
-          { h: 'Spot the moment', p: 'The Skill tells you when a case needs an expert, such as a filing, a disclosure or a contract.' },
+          { h: 'Start free', p: 'Install the skill from GitHub and run it while you build.' },
+          { h: 'Spot the moment', p: 'The skill tells you when a case needs an expert, such as a filing, a disclosure or a contract.' },
           { h: 'Route to an expert', p: 'For expert-ready preparation, the case can move to the Platform, built for an expert firm to work the matter with agents and sign the result.' },
           { h: 'Keep the record', p: 'The Platform is built to record who approved what, and when.' },
         ],
@@ -482,30 +487,34 @@ const builders = {
       hero(
         'about',
         [
-          site.description,
           site.lockedLine,
-          'SorticAI keeps the expert checkpoint in view. We build agents. Experts decide.',
+          'About SorticAI: we build specialist AI workflows around the expert checkpoint, so firms keep control of their method, sources and final sign-off.',
         ],
         [{ href: '/contact/#walkthrough', label: 'Request a walkthrough' }],
       ),
       {
         kind: 'cards',
-        h2: 'What SorticAI builds',
+        h2: 'What we build',
         alignHeads: true,
-        paragraphs: ['SorticAI builds AI agents for expert work. Agents prepare. A named expert decides and signs.'],
+        paragraphs: ['Four parts of one system, each labeled with its true status today.'],
         cards: [
-          { h: 'Free Skill', p: 'Helps one professional notice an expert-worthy moment in ordinary work.', href: '/skill/', link: 'See the Skill' },
+          { h: 'Free skill', p: 'Helps individual professionals notice an expert-worthy moment in ordinary work.', href: '/skill/', link: 'See the skill' },
           { h: 'Platform', p: 'In development. Built for expert firms to work the matter with agents and sign the result.', href: '/platform/', link: 'See the Platform' },
           { h: 'Specialist agents', p: 'Agents for defined pieces of expert work, each with a plain status and a named expert at the end.', href: '/agents/', link: 'See the agents' },
           { h: 'Expert fields', p: 'Live today in intellectual property. More expert fields are in development, one at a time.', href: '/fields/', link: 'See the fields' },
         ],
       },
       {
-        kind: 'cards',
+        kind: 'leadership',
         h2: 'Leadership',
-        cards: [
-          { h: 'David Velvéthy', p: 'CEO & Co-Founder of SorticAI.' },
-        ],
+        leader: {
+          name: 'David Velvéthy',
+          role: 'CEO & Co-Founder of SorticAI.',
+          paragraphs: [
+            'SorticAI focuses on regulated professional work where a named expert carries accountability for every filing and opinion.',
+            'Each workflow is designed alongside practicing expert firms so preparation matches real matter standards before wider release.',
+          ],
+        },
       },
       {
         kind: 'section',
@@ -517,23 +526,23 @@ const builders = {
       },
       {
         kind: 'cards',
-        h2: 'How we work with expert firms',
+        h2: 'How a partnership is structured',
         alignHeads: true,
         cards: [
-          { h: 'Product team', p: 'Builds the agents, the Platform and the review trail, led by the CEO & Co-Founder. Keeps every status honest.', href: '/platform/', link: 'See the Platform' },
-          { h: 'Design-partner IP firm', p: 'Brings IP practice know-how to the IP workflows.', href: '/fields/#intellectual-property', link: 'See the IP field' },
+          { h: 'Product team', p: 'Builds the agents, the Platform and the review trail, led by the CEO and Co-Founder. Keeps every status honest.', href: '/platform/', link: 'See the Platform' },
+          { h: 'Design-partner IP firm', p: 'Brings practicing IP know-how to shape and validate the first IP workflows.', href: '/fields/#intellectual-property', link: 'See the IP field' },
           { h: 'Named experts', p: 'Review, edit and sign. Nothing leaves the review without the accountable professional.', href: '/agents/', link: 'See the agents' },
         ],
       },
       {
         kind: 'section',
-        h2: 'How we work',
+        h2: 'Operating principles',
         points: [
           'Experts first. Every agent starts from the work of a named expert and ends with that expert decision.',
           'Sources over memory. Findings cite official sources the expert can open and check.',
           'Plain status. We label every product with the status that is true, and we do not round up.',
           'Nothing filed, nothing signed by us. We prepare. Experts file and sign.',
-          'Everything recorded. Decisions are recorded, and so are our own.',
+          'Everything recorded. Every approval and status change is logged with who decided and when.',
         ],
       },
     ];
@@ -543,8 +552,7 @@ const builders = {
       hero(
         'contact',
         [
-          'Request a walkthrough, or apply as a design partner.',
-          'Tell us your field and what you want to see. We read every request and respond by email.',
+          'Tell us your field and the matter type you want to see, whether you want to request a walkthrough or apply as a design partner. A member of the product team responds by email.',
         ],
         [
           { href: '#walkthrough', label: 'Request a walkthrough' },
@@ -554,7 +562,10 @@ const builders = {
       {
         kind: 'cards',
         h2: 'Write to us',
-        paragraphs: [`The fastest way to reach us is email at ${contactEmail}. The form below sends nothing. Useful details for your email:`],
+        paragraphs: [
+          `Email ${contactEmail} directly, or use the form below to pre-fill a message in your email app.`,
+          'Until our sorticai.com mailbox is live, inquiries route via our design-partner IP firm, Lorenc IP.',
+        ],
         links: [{ href: `mailto:${contactEmail}`, t: `Email ${contactEmail}` }],
         cards: [
           {

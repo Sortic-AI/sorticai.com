@@ -126,9 +126,9 @@ test('every /contact/ anchor CTA resolves to an id on /contact/', () => {
 });
 
 test('Lorenc IP stays on the pages that may name it, and out of machine files', () => {
-  const lorencPages = new Set(['investors', 'platform', 'contact', 'privacy']);
+  const lorencPages = new Set(['investors', 'contact', 'privacy']);
   assert.match(pageStrings('investors').join('\n'), /Lorenc IP/);
-  assert.match(pageStrings('platform').join('\n'), /Lorenc IP/);
+  assert.doesNotMatch(pageStrings('platform').join('\n'), /Lorenc/i);
   assert.doesNotMatch(pageStrings('about').join('\n'), /Lorenc/i);
   assert.match(pageStrings('privacy').join('\n'), /LORENC IP/);
   for (const page of indexablePages()) {
