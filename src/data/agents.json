@@ -8,16 +8,25 @@
     "path": "/agents/us-trademark-filing/",
     "oneLine": "Prepares a US trademark filing for attorney review.",
     "inputs": "The mark, the goods and services, and the applicant intake answers.",
-    "prepares": "USPTO application preparation, TMEP refusal flags and an attorney review pack.",
-    "never": "It never files. It never says a mark is clear. It never represents anyone before the USPTO.",
+    "prepares": "USPTO application preparation (for the US Patent and Trademark Office), TMEP refusal flags (from the Trademark Manual of Examining Procedure) and an attorney review pack.",
+    "never": "It never files. It never says a mark is clear. It never represents anyone before the US Patent and Trademark Office (USPTO).",
     "demo": "Request-only walkthrough. No public demo.",
     "legal": [
-      "In the US, trademark filings before the USPTO are made by the applicant or a licensed US attorney, and applicants domiciled outside the US must be represented by a US-licensed attorney. SorticAI prepares the work for that attorney. It never files or represents anyone."
+      "In the US, trademark filings before the US Patent and Trademark Office (USPTO) are made by the applicant or a licensed US attorney, and applicants domiciled outside the US must be represented by a US-licensed attorney. SorticAI prepares the work for that attorney. It never files or represents anyone."
     ],
-    "cta": { "href": "/contact/", "label": "Request an invitation" },
+    "cta": {
+      "href": "/contact/",
+      "label": "Request an invitation"
+    },
     "sources": [
-      { "t": "USPTO trademark application pages", "href": "https://www.uspto.gov/trademarks/apply" },
-      { "t": "TMEP", "href": "https://tmep.uspto.gov/RDMS/TMEP/current" }
+      {
+        "t": "USPTO trademark application pages",
+        "href": "https://www.uspto.gov/trademarks/apply"
+      },
+      {
+        "t": "TMEP",
+        "href": "https://tmep.uspto.gov/RDMS/TMEP/current"
+      }
     ]
   },
   {
@@ -33,10 +42,19 @@
     "never": "It never files and it never says a mark is clear.",
     "demo": "No public demo.",
     "legal": [],
-    "cta": { "href": "/contact/", "label": "Apply for a pilot" },
+    "cta": {
+      "href": "/contact/",
+      "label": "Apply for a pilot"
+    },
     "sources": [
-      { "t": "Nice Classification", "href": "https://www.wipo.int/en/web/classification-nice" },
-      { "t": "USPTO trademark application pages", "href": "https://www.uspto.gov/trademarks/apply" }
+      {
+        "t": "Nice Classification",
+        "href": "https://www.wipo.int/en/web/classification-nice"
+      },
+      {
+        "t": "USPTO trademark application pages",
+        "href": "https://www.uspto.gov/trademarks/apply"
+      }
     ]
   },
   {
@@ -54,7 +72,10 @@
     "legal": [
       "See the European Commission page on artificial intelligence. The report is not an official assessment."
     ],
-    "cta": { "href": "/contact/", "label": "Apply for a pilot" },
+    "cta": {
+      "href": "/contact/",
+      "label": "Apply for a pilot"
+    },
     "sources": [
       {
         "t": "European Commission page on artificial intelligence",
@@ -75,13 +96,19 @@
     "never": "It never sends an edition before a lawyer has reviewed it. It never gives legal advice.",
     "demo": "No public demo.",
     "legal": [],
-    "cta": { "href": "/contact/", "label": "Ask to subscribe" },
+    "cta": {
+      "href": "/contact/",
+      "label": "Ask to subscribe"
+    },
     "sources": [
       {
         "t": "European Commission page on artificial intelligence",
         "href": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/europe-fit-digital-age/excellence-and-trust-artificial-intelligence_en"
       },
-      { "t": "Czech collection of laws", "href": "https://e-sbirka.gov.cz/" }
+      {
+        "t": "Czech collection of laws",
+        "href": "https://e-sbirka.gov.cz/"
+      }
     ]
   },
   {
@@ -101,7 +128,10 @@
       "href": "https://github.com/Reghnam/sortic-ip-sentinel-free",
       "label": "View the project on GitHub"
     },
-    "secondCta": { "href": "/platform/", "label": "See the Platform" },
+    "secondCta": {
+      "href": "/platform/",
+      "label": "See the Platform"
+    },
     "sources": []
   }
 ]

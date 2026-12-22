@@ -6,6 +6,18 @@ interface Props {
 
 const { status, slug } = Astro.props;
 const live = /^Live\b/.test(status);
+
+function compactLabel(value: string): string {
+  if (/^Live\b.*invitation/i.test(value)) return 'Live · By invitation';
+  if (/^Live\b.*open source/i.test(value)) return 'Live · Free and open source';
+  if (/^Live\b/i.test(value)) return 'Live';
+  if (/^Rolling out\b.*open today/i.test(value)) return 'Rolling out · Open today';
+  if (/^Rolling out\b/i.test(value)) return 'Rolling out';
+  if (/^In development\b/i.test(value)) return 'In development';
+  return value;
+}
+
+const label = compactLabel(status);
 ---
 
 <p
@@ -14,5 +26,5 @@ const live = /^Live\b/.test(status);
   data-agent-slug={slug}
   data-agent-status={slug ? status : undefined}
 >
-  {status}
+  {label}
 </p>

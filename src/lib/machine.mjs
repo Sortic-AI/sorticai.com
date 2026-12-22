@@ -56,6 +56,21 @@ export function stringsFromBlocks(blocks) {
     for (const aspect of block.aspects || []) out.push(aspect.h, aspect.p);
     for (const link of block.links || []) out.push(link.t);
     for (const cta of block.ctas || []) out.push(cta.label);
+    if (block.heroMeta?.slug) {
+      pushAgent(out, block.heroMeta.slug);
+    }
+    if (block.kind === 'leadership' && block.leader) {
+      out.push(block.leader.name, block.leader.role, ...(block.leader.paragraphs || []));
+    }
+    if (block.kind === 'dossier') {
+      const agent = agents.find((entry) => entry.slug === block.slug);
+      if (agent) {
+        pushAgent(out, agent.slug);
+        out.push(agent.oneLine, agent.inputs, agent.prepares, agent.never, agent.demo, ...(agent.legal || []));
+        for (const source of agent.sources || []) out.push(source.t);
+      }
+      if (block.cta?.label) out.push(block.cta.label);
+    }
     if (block.kind === 'status' || block.kind === 'spotlight') {
       pushAgent(out, block.slug);
       if (block.prepares) out.push(block.prepares);
@@ -64,8 +79,11 @@ export function stringsFromBlocks(blocks) {
       if (block.ctaLabel) out.push(block.ctaLabel);
     }
     if (block.kind === 'catalogue') {
-      for (const agent of agents) pushAgent(out, agent.slug);
-      out.push('Fields');
+      for (const agent of agents) {
+        pushAgent(out, agent.slug);
+        out.push(agent.oneLine, agent.prepares);
+      }
+      out.push('Explore all fields');
     }
     if (block.kind === 'fields') {
       for (const field of fields) out.push(field.name, field.status, field.expert, field.text);
