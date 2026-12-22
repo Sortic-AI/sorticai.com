@@ -1427,7 +1427,7 @@ main.route-a .btn-gold-ghost {
 @media (min-width: 960px) {
   .agent-ledger-row {
     align-items: start;
-    grid-template-columns: 44px minmax(0, 4.5fr) minmax(0, 6.5fr) auto;
+    grid-template-columns: 44px minmax(0, 4.5fr) minmax(0, 6.5fr) 168px;
   }
 
   .agent-ledger-specs,

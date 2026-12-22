@@ -566,7 +566,6 @@ const builders = {
           `Email ${contactEmail} directly, or use the form below to pre-fill a message in your email app.`,
           'Until our sorticai.com mailbox is live, inquiries route via our design-partner IP firm, Lorenc IP.',
         ],
-        links: [{ href: `mailto:${contactEmail}`, t: `Email ${contactEmail}` }],
         cards: [
           {
             id: 'walkthrough',
