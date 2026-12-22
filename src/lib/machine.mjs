@@ -56,7 +56,13 @@ export function stringsFromBlocks(blocks) {
     for (const aspect of block.aspects || []) out.push(aspect.h, aspect.p);
     for (const link of block.links || []) out.push(link.t);
     for (const cta of block.ctas || []) out.push(cta.label);
-    if (block.kind === 'status' || block.kind === 'spotlight') pushAgent(out, block.slug);
+    if (block.kind === 'status' || block.kind === 'spotlight') {
+      pushAgent(out, block.slug);
+      if (block.prepares) out.push(block.prepares);
+      if (block.decides) out.push(block.decides);
+      if (block.never) out.push(block.never);
+      if (block.ctaLabel) out.push(block.ctaLabel);
+    }
     if (block.kind === 'catalogue') {
       for (const agent of agents) pushAgent(out, agent.slug);
       out.push('Fields');
@@ -313,6 +319,21 @@ export function schemasFor(id) {
     isPartOf: { '@type': 'WebSite', name: site.name, url: absolute('/') },
   };
   const schemas = [webPage];
+  if (id === 'about') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: site.name,
+      url: absolute('/'),
+      logo: absolute('/logo.png'),
+      description: site.description,
+      founder: {
+        '@type': 'Person',
+        name: 'David Velvéthy',
+        jobTitle: 'CEO & Co-Founder',
+      },
+    });
+  }
   if (id === 'home') {
     schemas.unshift(
       {

@@ -11,7 +11,11 @@
       "title": "AI agents for expert work | SorticAI expert checkpoint",
       "description": "AI agents prepare expert work. The expert decides and signs. The Platform is built to record every step. Live in IP, with more fields in development.",
       "primary": "AI agents for expert work",
-      "secondary": ["expert-reviewed AI", "agent-prepared work", "expert decides and signs"]
+      "secondary": [
+        "expert-reviewed AI",
+        "agent-prepared work",
+        "expert decides and signs"
+      ]
     },
     {
       "id": "platform",
@@ -24,7 +28,11 @@
       "title": "Expert-reviewed AI workflows for expert firms | SorticAI",
       "description": "The SorticAI Platform, in development, is built to let expert firms run agent-prepared matters with citations, expert review and a record of who approved what.",
       "primary": "expert-reviewed AI workflows",
-      "secondary": ["AI platform for IP firms", "matter record", "citations to official sources"]
+      "secondary": [
+        "AI platform for IP firms",
+        "matter record",
+        "citations to official sources"
+      ]
     },
     {
       "id": "agents",
@@ -37,7 +45,10 @@
       "title": "Expert-ready AI agents | Open the SorticAI catalog",
       "description": "Browse the SorticAI agent catalog. Each agent shows what it prepares, who signs off, what it never does and its current status.",
       "primary": "expert-ready AI agents",
-      "secondary": ["AI agent catalog", "US trademark filing agent"]
+      "secondary": [
+        "AI agent catalog",
+        "US trademark filing agent"
+      ]
     },
     {
       "id": "us-trademark-filing",
@@ -50,7 +61,11 @@
       "title": "US trademark filing agent for attorney review | SorticAI",
       "description": "The US trademark filing agent prepares a filing for attorney review, with TMEP refusal flags and an attorney review pack. It never files.",
       "primary": "US trademark filing agent",
-      "secondary": ["USPTO application preparation", "TMEP refusal flags", "attorney review pack"]
+      "secondary": [
+        "USPTO application preparation",
+        "TMEP refusal flags",
+        "attorney review pack"
+      ]
     },
     {
       "id": "trademark-intake",
@@ -63,7 +78,10 @@
       "title": "Trademark intake and first assessment | SorticAI agent",
       "description": "Trademark intake and first assessment finds the mark and the goods, proposes classes tied to evidence, and hands an attorney a pack to review.",
       "primary": "trademark intake and first assessment",
-      "secondary": ["trademark classes", "goods and services"]
+      "secondary": [
+        "trademark classes",
+        "goods and services"
+      ]
     },
     {
       "id": "reg-radar",
@@ -76,7 +94,10 @@
       "title": "Weekly AI regulation brief, reviewed by a lawyer | SorticAI",
       "description": "Reg-Radar is a weekly AI regulation brief drawn from official texts for the EU and the Czech Republic. A lawyer reviews every edition before it is sent.",
       "primary": "weekly AI regulation brief",
-      "secondary": ["EU AI regulation updates", "reviewed by a lawyer"]
+      "secondary": [
+        "EU AI regulation updates",
+        "reviewed by a lawyer"
+      ]
     },
     {
       "id": "ai-use-case-health-check",
@@ -89,7 +110,10 @@
       "title": "AI use-case health check for a lawyer-approved report",
       "description": "The AI use-case health check reviews a planned use case and returns a report a qualified lawyer approves. It is not an official assessment.",
       "primary": "AI use-case health check",
-      "secondary": ["AI use case review", "lawyer-approved report"]
+      "secondary": [
+        "AI use case review",
+        "lawyer-approved report"
+      ]
     },
     {
       "id": "fields",
@@ -100,9 +124,12 @@
       "crumb": "Fields",
       "h1": "Expert fields for AI agents",
       "title": "Expert fields for AI agents | One SorticAI platform",
-      "description": "One platform for expert fields. Live today in intellectual property. Brokerage, cyber risk and Dispute Resolution are in development, each with a named expert.",
+      "description": "One platform for expert fields. Live today in intellectual property. Brokerage, cyber risk and dispute resolution are in development, each with a named expert.",
       "primary": "expert fields for AI agents",
-      "secondary": ["intellectual property AI", "one platform"]
+      "secondary": [
+        "intellectual property AI",
+        "one platform"
+      ]
     },
     {
       "id": "skill",
@@ -115,7 +142,10 @@
       "title": "Free IP Sentinel skill for AI coding assistants | SorticAI",
       "description": "Free IP Sentinel is a free, open source skill that spots IP-sensitive moments before you share, demo or publish. It is not legal advice.",
       "primary": "free IP Sentinel skill",
-      "secondary": ["open source AI coding assistant skill", "IP checks before you publish"]
+      "secondary": [
+        "open source AI coding assistant skill",
+        "IP checks before you publish"
+      ]
     },
     {
       "id": "about",
@@ -126,9 +156,12 @@
       "crumb": "About",
       "h1": "About SorticAI",
       "title": "About SorticAI, AI agents for expert work with a checkpoint",
-      "description": "What SorticAI builds, why specialist IP workflows matter and how we work with expert firms. Agents prepare, accountable experts decide and sign.",
+      "description": "SorticAI builds AI agents that prepare expert work so a named expert can decide and sign. Led by David Velvéthy, CEO & Co-Founder.",
       "primary": "About SorticAI",
-      "secondary": ["expert checkpoint"]
+      "secondary": [
+        "expert checkpoint",
+        "leadership"
+      ]
     },
     {
       "id": "contact",
@@ -137,11 +170,13 @@
       "locale": "en",
       "noindex": false,
       "crumb": "Contact",
-      "h1": "Request a SorticAI walkthrough",
-      "title": "Request a SorticAI walkthrough or ask about a pilot",
-      "description": "Request a SorticAI walkthrough or ask about a pilot in your field. SorticAI does not file, sign or give professional advice.",
-      "primary": "request a SorticAI walkthrough",
-      "secondary": ["pilot request"]
+      "h1": "Request a walkthrough or apply as a design partner",
+      "title": "Request a SorticAI walkthrough or apply as a design partner",
+      "description": "Request a SorticAI walkthrough or apply as a design partner for your field. We respond by email. SorticAI does not file, sign or give professional advice.",
+      "primary": "apply as a design partner",
+      "secondary": [
+        "request a walkthrough"
+      ]
     },
     {
       "id": "privacy",

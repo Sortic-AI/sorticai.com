@@ -282,6 +282,16 @@ for (const href of offline ? [] : external) {
   }
 }
 
+const aboutHtml = byRoute.get('/about/')?.html ?? '';
+const aboutMain = aboutHtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '';
+const davidMatches = aboutMain.match(/David Velv(?:é|&#xE9;|&eacute;)thy/g) ?? [];
+if (davidMatches.length !== 1) fail(`/about/ main should contain David Velvéthy once (found ${davidMatches.length})`);
+const ceoMatches = aboutMain.match(/CEO &amp; Co-Founder of SorticAI/g) ?? [];
+if (ceoMatches.length !== 1) fail(`/about/ main should contain CEO &amp; Co-Founder once (found ${ceoMatches.length})`);
+const contactHtml = byRoute.get('/contact/')?.html ?? '';
+if (!/id=["']walkthrough["']/.test(contactHtml)) fail('/contact/ is missing id="walkthrough"');
+if (!/id=["']design-partner["']/.test(contactHtml)) fail('/contact/ is missing id="design-partner"');
+
 if (!byRoute.get('/investors/')?.html.includes('Lorenc IP')) fail('investors page does not name Lorenc IP');
 const lorencRoutes = new Set(['/investors/', '/platform/', '/contact/', '/privacy/']);
 for (const page of fullPages) {

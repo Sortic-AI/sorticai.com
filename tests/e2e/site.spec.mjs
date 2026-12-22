@@ -102,14 +102,24 @@ test('the header fits without sideways scroll', async ({ page }) => {
   }
 });
 
-test('the contact form submits only with JavaScript and has no insecure action', async ({ browser, page }) => {
+test('the contact form works with and without JavaScript and keeps details out of the URL', async ({ browser, page }) => {
   await page.goto('/contact/');
+  await expect(page.locator('#walkthrough')).toBeVisible();
+  await expect(page.locator('#design-partner')).toBeVisible();
   await expect(page.locator('form button')).toBeEnabled();
-  await expect(page.locator('form')).not.toHaveAttribute('action');
+  await expect(page.locator('form')).toHaveAttribute('action', /^mailto:/);
+  await expect(page.locator('form')).toHaveAttribute('method', 'post');
+  await expect(page.locator('form')).toHaveAttribute('enctype', 'text/plain');
+  await page.locator('form button').click();
+  await expect(page.locator('.form-error')).toBeVisible();
+
   const context = await browser.newContext({ javaScriptEnabled: false });
   const plain = await context.newPage();
   await plain.goto('/contact/');
-  await expect(plain.locator('form button')).toBeDisabled();
+  await expect(plain.locator('form button')).toBeEnabled();
+  await expect(plain.locator('form')).toHaveAttribute('action', /^mailto:/);
+  await expect(plain.locator('form')).toHaveAttribute('method', 'post');
+  await expect(plain.locator('.noscript-note')).toBeVisible();
   await context.close();
 });
 
