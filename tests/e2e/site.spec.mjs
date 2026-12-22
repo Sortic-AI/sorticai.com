@@ -169,3 +169,37 @@ test('all routes load with meta CSP, zero console errors and zero CSP violations
     expect(cspViolations, `${route} CSP violations`).toEqual([]);
   }
 });
+
+test('the investors page renders the overview video and registration form with and without JavaScript', async ({ browser, page, request }) => {
+  await page.goto('/investors/');
+  const video = page.locator('#investor-overview video');
+  await expect(video).toBeVisible();
+  await expect(video).toHaveAttribute('preload', 'metadata');
+  await expect(video).toHaveAttribute('poster', '/media/sorticai-intro-v5.2-16x9-poster.jpg');
+  const source = video.locator('source');
+  await expect(source).toHaveAttribute('src', '/media/sorticai-intro-v5.2-16x9.mp4');
+  await expect(source).toHaveAttribute('type', 'video/mp4');
+
+  const posterRes = await request.get('/media/sorticai-intro-v5.2-16x9-poster.jpg');
+  expect(posterRes.status()).toBe(200);
+  const videoRes = await request.head('/media/sorticai-intro-v5.2-16x9.mp4');
+  expect(videoRes.status()).toBe(200);
+
+  const form = page.locator('#investor-register form');
+  await expect(form).toBeVisible();
+  await expect(form).toHaveAttribute('action', /^mailto:mail@lorenc-ip\.cz/);
+  await expect(form).toHaveAttribute('method', 'post');
+  await expect(form).toHaveAttribute('enctype', 'text/plain');
+  await expect(form).toHaveAttribute('data-subject-prefix', '[SorticAI Investor Registration]');
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator('.form-error')).toBeVisible();
+
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const plain = await context.newPage();
+  await plain.goto('/investors/');
+  await expect(plain.locator('#investor-register form button[type="submit"]')).toBeEnabled();
+  await expect(plain.locator('#investor-register form')).toHaveAttribute('action', /^mailto:mail@lorenc-ip\.cz/);
+  await expect(plain.locator('#investor-register form')).toHaveAttribute('method', 'post');
+  await expect(plain.locator('#investor-register .noscript-note')).toBeVisible();
+  await context.close();
+});
