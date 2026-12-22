@@ -34,6 +34,12 @@ function agentBySlug(slug: string) {
               <div class="hero-copy">
                 {block.kicker && <p class="kicker">{block.kicker}</p>}
                 <h1>{concept?.h1 ?? block.h1}</h1>
+                {block.heroMeta && (
+                  <div class="hero-meta-strip">
+                    <StatusPill status={block.heroMeta.status} slug={block.heroMeta.slug} />
+                    <span class="hero-meta-field">{block.heroMeta.field}</span>
+                  </div>
+                )}
                 {block.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
                 {block.note && (
                   <p>
@@ -204,22 +210,169 @@ function agentBySlug(slug: string) {
 
       if (block.kind === 'catalogue') {
         return (
+          <section class="section section-ledger">
+            <div class="container">
+              <div class="section-head-split">
+                <div>
+                  <p class="kicker">Catalog</p>
+                  <h2>Agents by status and scope</h2>
+                </div>
+                <div class="section-head-copy">
+                  <p>Each entry states its field, what it prepares and which named expert decides and signs.</p>
+                </div>
+              </div>
+              <ol class="agent-ledger-list">
+                {agents.map((agent) => (
+                  <li class="agent-ledger-row">
+                    <div class="agent-ledger-main">
+                      <div class="agent-ledger-title-row">
+                        <h3>
+                          <a href={agent.path}>{agent.name}</a>
+                        </h3>
+                        <StatusPill status={agent.status} slug={agent.slug} />
+                      </div>
+                      <p class="agent-ledger-summary">{agent.oneLine}</p>
+                    </div>
+                    <dl class="agent-ledger-specs">
+                      <div class="agent-ledger-spec">
+                        <dt>Field</dt>
+                        <dd>{agent.field}</dd>
+                      </div>
+                      <div class="agent-ledger-spec">
+                        <dt>What it prepares</dt>
+                        <dd>{agent.prepares}</dd>
+                      </div>
+                      <div class="agent-ledger-spec">
+                        <dt>Who decides and signs</dt>
+                        <dd>{agent.decidingExpert}</dd>
+                      </div>
+                    </dl>
+                    <div class="agent-ledger-action">
+                      <a class="agent-ledger-link" href={agent.path}>
+                        {agent.slug === 'free-ip-sentinel' ? 'Open free skill' : 'Open agent dossier'}
+                      </a>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p class="section-more catalog-fields-note">
+                Looking for other regulated practice areas? <a href="/fields/">Explore all fields</a>
+              </p>
+            </div>
+          </section>
+        );
+      }
+
+      if (block.kind === 'dossier') {
+        const agent = agentBySlug(block.slug);
+        return (
+          <section class="section section-dossier">
+            <div class="container">
+              <div class="dossier-layout">
+                <div class="dossier-main">
+                  <div class="dossier-entry">
+                    <h2>Inputs</h2>
+                    <p>{agent.inputs}</p>
+                  </div>
+                  <div class="dossier-entry">
+                    <h2>What the agent prepares</h2>
+                    <p>{agent.prepares}</p>
+                  </div>
+                  <div class="dossier-entry">
+                    <h2>What it never does</h2>
+                    <p>{agent.never}</p>
+                  </div>
+                  {agent.legal.length > 0 && (
+                    <div class="dossier-entry">
+                      <h2>Legal frame</h2>
+                      {agent.legal.map((paragraph) => <p>{paragraph}</p>)}
+                    </div>
+                  )}
+                  <div class="dossier-entry">
+                    <h2>Walkthrough and access</h2>
+                    <p>{agent.demo}</p>
+                    <div class="actions dossier-actions">
+                      <a class="cta button-link" href={block.cta?.href ?? '/contact/#walkthrough'}>
+                        {block.cta?.label ?? 'Request a walkthrough'}
+                      </a>
+                    </div>
+                    <p class="disclaimer">{site.disclaimer}</p>
+                  </div>
+                </div>
+                <aside class="dossier-rail" aria-label="Agent summary">
+                  <div class="dossier-card">
+                    <p class="kicker">At a glance</p>
+                    <h2>Agent record</h2>
+                    <dl class="dossier-meta">
+                      <div class="dossier-meta-row">
+                        <dt>Status</dt>
+                        <dd>
+                          <StatusPill status={agent.status} slug={agent.slug} />
+                          <span class="dossier-status-detail">{agent.status}</span>
+                        </dd>
+                      </div>
+                      <div class="dossier-meta-row">
+                        <dt>Field</dt>
+                        <dd>{agent.field}</dd>
+                      </div>
+                      <div class="dossier-meta-row">
+                        <dt>Accountable expert</dt>
+                        <dd>{agent.decidingExpert}</dd>
+                      </div>
+                      {agent.sources.length > 0 && (
+                        <div class="dossier-meta-row">
+                          <dt>Official sources</dt>
+                          <dd>
+                            <ul class="dossier-sources">
+                              {agent.sources.map((source) => (
+                                <li>
+                                  <a href={source.href}>{source.t}</a>
+                                </li>
+                              ))}
+                            </ul>
+                          </dd>
+                        </div>
+                      )}
+                    </dl>
+                    <div class="dossier-card-cta">
+                      <a class="cta button-link" href={agent.cta.href}>
+                        {agent.cta.label}
+                      </a>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+              {block.links && block.links.length > 0 && (
+                <div class="dossier-related">
+                  <h2>Related pages</h2>
+                  <ul class="related-inline">
+                    {block.links.map((link) => (
+                      <li>
+                        <a href={link.href}>{link.t}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </section>
+        );
+      }
+
+      if (block.kind === 'leadership' && block.leader) {
+        return (
           <section class="section">
             <div class="container">
-              <h2>Catalog</h2>
-              <div class="grid align-heads">
-                {agents.map((agent) => (
-                  <a class="card" href={agent.path}>
-                    <h3>{agent.name}</h3>
-                    <p>{agent.field}</p>
-                    <StatusPill status={agent.status} slug={agent.slug} />
-                    <p class="card-foot">{agent.decidingExpert}</p>
-                  </a>
-                ))}
+              <h2>{block.h2}</h2>
+              <div class="leadership-row">
+                <div class="leadership-identity">
+                  <h3>{block.leader.name}</h3>
+                  <p class="role">{block.leader.role}</p>
+                </div>
+                <div class="leadership-bio">
+                  {block.leader.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
               </div>
-              <p class="section-more">
-                <a href="/fields/">Fields</a>
-              </p>
             </div>
           </section>
         );
@@ -361,12 +514,16 @@ function agentBySlug(slug: string) {
             <div class="container">
               {block.kicker && <p class="kicker">{block.kicker}</p>}
               <h2>{block.h2}</h2>
-              {block.faqs?.map((faq) => (
-                <div class="faq">
-                  <h3>{faq.q}</h3>
-                  <p class="faq-answer">{faq.a}</p>
-                </div>
-              ))}
+              <div class="faq-list">
+                {block.faqs?.map((faq, index) => (
+                  <details class="faq-item" open={index === 0}>
+                    <summary class="faq-summary">
+                      <h3>{faq.q}</h3>
+                    </summary>
+                    <p class="faq-answer">{faq.a}</p>
+                  </details>
+                ))}
+              </div>
             </div>
           </section>
         );
@@ -447,10 +604,6 @@ function agentBySlug(slug: string) {
           <section class="section" id="request-form">
             <div class="container">
               <h2>Request</h2>
-              <p>{formCopy.investor}</p>
-              <p>
-                <a href="#investor">{formCopy.investorLink}</a>
-              </p>
               <noscript>
                 <p class="noscript-note">
                   JavaScript is off. Submitting the form opens your email program directly, or email{' '}
@@ -558,6 +711,18 @@ function agentBySlug(slug: string) {
                   <li>{point}</li>
                 ))}
               </ul>
+            )}
+            {block.ctas && block.ctas.length > 0 && (
+              <div class="actions section-inline-ctas">
+                {block.ctas.map((cta, index) => (
+                  <a
+                    class:list={['cta', index === 0 ? 'button-link' : 'button-link secondary']}
+                    href={cta.href}
+                  >
+                    {cta.label}
+                  </a>
+                ))}
+              </div>
             )}
             {block.links && (
               <ul>
