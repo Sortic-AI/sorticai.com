@@ -4,7 +4,7 @@ import StatusPill from './site/StatusPill.astro';
 import FlowDiagram from './site/FlowDiagram.astro';
 import agents from '../data/agents.json';
 import site from '../data/site.json';
-import { blocksFor, contactEmail, fields, formCopy, investorFormCopy, routeFor } from '../data/pages.mjs';
+import { blocksFor, contactEmail, investorEmail, fields, formCopy, investorFormCopy, routeFor } from '../data/pages.mjs';
 
 interface Props {
   pageId: string;
@@ -641,15 +641,15 @@ function agentBySlug(slug: string) {
               <noscript>
                 <p class="noscript-note">
                   JavaScript is off. Submitting the form opens your email program directly, or email{' '}
-                  <a href={`mailto:${contactEmail}?subject=%5BSorticAI%20Investor%20Registration%5D`}>{contactEmail}</a>.
+                  <a href={`mailto:${investorEmail}?subject=%5BSorticAI%20Investor%20Registration%5D`}>{investorEmail}</a>.
                 </p>
               </noscript>
               <form
                 class="form-grid investor-form"
                 novalidate
-                data-mailto={contactEmail}
+                data-mailto={investorEmail}
                 data-subject-prefix="[SorticAI Investor Registration]"
-                action={`mailto:${contactEmail}?subject=%5BSorticAI%20Investor%20Registration%5D`}
+                action={`mailto:${investorEmail}?subject=%5BSorticAI%20Investor%20Registration%5D`}
                 method="post"
                 enctype="text/plain"
               >

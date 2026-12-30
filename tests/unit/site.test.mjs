@@ -96,7 +96,8 @@ test('no unauthorized named individuals on any page', () => {
     if (page.id === 'about') {
       assert.match(text, /David Velvéthy/);
     } else {
-      assert.doesNotMatch(text, /Velv[eé]thy/, page.id);
+      const checked = page.id === 'privacy' ? text.replaceAll('Velvethy & Mikes Corporation s.r.o.', '') : text;
+      assert.doesNotMatch(checked, /Velv[eé]thy/, page.id);
     }
   }
 });
