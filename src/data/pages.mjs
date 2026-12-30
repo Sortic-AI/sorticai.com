@@ -5,6 +5,7 @@ import site from './site.json' with { type: 'json' };
 export { agents, site };
 
 export const contactEmail = 'mail@lorenc-ip.cz';
+export const investorEmail = 'david@vmcorp.cz';
 
 const pages = seoFile.pages;
 
@@ -158,7 +159,7 @@ export const formCopy = {
 
 export const investorFormCopy = {
   heading: 'Register investor interest',
-  lead: `Request private materials or access to the investor data room. Submitting opens your own email program addressed to ${contactEmail} with your registration details filled in; nothing is sent or stored by this site.`,
+  lead: `Request private materials. The investor data room is available on request. Submitting opens your own email program addressed to ${investorEmail} with your registration details filled in; nothing is sent or stored by this site.`,
   options: [
     'Angel / individual investor',
     'Pre-seed / seed fund',
@@ -168,8 +169,8 @@ export const investorFormCopy = {
   ],
   submit: 'Open investor registration email',
   error: 'Enter the missing fields.',
-  success: `Your email program should open with your registration details. Nothing is sent until you send it yourself. If nothing opens, write to ${contactEmail}.`,
-  routing: `Nothing is sent or stored until you send the email yourself. While SorticAI's own mailbox is being set up, investor inquiries route through our design-partner IP firm, Lorenc IP (${contactEmail}).`,
+  success: `Your email program should open with your registration details. Nothing is sent until you send it yourself. If nothing opens, write to ${investorEmail}.`,
+  routing: `Nothing is sent or stored until you send the email yourself. Send investor inquiries to ${investorEmail}.`,
   legal: 'This page is not an offer to invest and not investment advice. Materials are shared privately on request.',
   privacy: 'Privacy notice',
 };
@@ -653,6 +654,7 @@ const builders = {
         h2: 'Email inquiries',
         paragraphs: [
           `If you write to ${contactEmail}, we process your email address, your message and any details you add, in order to answer you. The legal basis is Article 6(1)(b) GDPR, steps taken at your request before a contract, and Article 6(1)(f) GDPR, our legitimate interest in answering inquiries. Providing these details is voluntary, but we cannot answer without them. We keep the exchange for up to 24 months after the last message, unless a contract or a legal duty requires a longer period. Recipients are the controller and its mail provider. We take no decision about you by automated means.`,
+          'Investor and design-partner inquiries sent to david@vmcorp.cz are handled by Velvethy & Mikes Corporation s.r.o. (Francouzská 299/98, 101 00 Praha 10, IČO 28994124) on behalf of SorticAI.',
         ],
       },
       {
@@ -682,12 +684,12 @@ const builders = {
       hero(
         'investors',
         [
-          'AI prepares. The accountable expert decides and signs. The platform records. We start with intellectual property.',
           site.lockedLine,
+          'The platform records the decision. We start with intellectual property.',
         ],
         [
           { href: '#investor-register', label: 'Register investor interest' },
-          { href: '#investor-overview', label: 'Watch one-minute overview' },
+          { href: '#investor-overview', label: 'Watch 65-second overview' },
         ],
         'This page is not an offer to invest and not investment advice.',
       ),
@@ -698,7 +700,7 @@ const builders = {
         kind: 'section',
         h2: 'Thesis',
         paragraphs: [
-          'AI now creates valuable, risky output faster than experts can review it. In regulated work, a named professional carries the liability, so the expert is the bottleneck. SorticAI sits at that checkpoint. Agents prepare an expert-ready package with citations. The accountable expert decides and signs. The platform records the decision. We do not take the place of the expert. We make the expert review possible at the speed of the work.',
+          'In our view, AI can produce valuable content faster than experts can review it, and that content still needs expert judgment. In regulated work, a named professional carries the liability, so the expert is the bottleneck. SorticAI sits at that checkpoint. Agents prepare an expert-ready package with citations. The accountable expert decides and signs. The platform records the decision. We do not take the place of the expert. We aim to help expert review keep pace with AI-prepared work.',
         ],
       },
       {
@@ -719,7 +721,7 @@ const builders = {
         kind: 'cards',
         h2: 'Design partner and go to market',
         cards: [
-          { h: 'Design partner', p: 'Lorenc IP is our first design-partner IP firm. The parent owns the stack. Each field runs as its own practice.', href: '/about/', link: 'About' },
+          { h: 'Design partner', p: 'Lorenc IP is our first design-partner IP firm.', href: '/about/', link: 'About' },
           { h: 'Go to market', p: 'Expert firms apply for a Platform pilot. The free Skill feeds it with people who already felt an expert-worthy moment. Other fields are in development. Figures in the overview video above are SorticAI estimates and targets; detailed financial models and terms are shared privately after registration.' },
         ],
       },
@@ -740,7 +742,6 @@ const builders = {
         kind: 'section',
         h2: 'What this page does not claim',
         paragraphs: [
-          'This page is not an offer to invest and not investment advice.',
           "The annual client hours and value figures shown in the overview video are SorticAI estimates based on our internal client value model, and the two-week deployment window is our target, not a commitment. The US trademark filing agent page states that agent's current status. Read it there.",
         ],
         links: [{ t: 'US trademark filing agent', href: '/agents/us-trademark-filing/' }],

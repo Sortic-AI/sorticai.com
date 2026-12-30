@@ -4,7 +4,7 @@ import StatusPill from './site/StatusPill.astro';
 import FlowDiagram from './site/FlowDiagram.astro';
 import agents from '../data/agents.json';
 import site from '../data/site.json';
-import { blocksFor, contactEmail, fields, formCopy, investorFormCopy, routeFor } from '../data/pages.mjs';
+import { blocksFor, contactEmail, investorEmail, fields, formCopy, investorFormCopy, routeFor } from '../data/pages.mjs';
 
 interface Props {
   pageId: string;
@@ -604,7 +604,7 @@ function agentBySlug(slug: string) {
           <section class="section section-investor-video" id="investor-overview">
             <div class="container">
               <p class="kicker">Overview</p>
-              <h2>SorticAI in one minute</h2>
+              <h2>SorticAI 65-second overview</h2>
               <figure class="investor-video-figure">
                 <div class="investor-video-frame">
                   <video
@@ -619,7 +619,7 @@ function agentBySlug(slug: string) {
                     <source src="/media/sorticai-intro-v5.2-16x9.mp4" type="video/mp4" />
                     <p>
                       Your browser does not support embedded video.{' '}
-                      <a href="/media/sorticai-intro-v5.2-16x9.mp4">Download the overview video</a>.
+                      <a href="/media/sorticai-intro-v5.2-16x9.mp4">Download the 65-second overview (MP4, 3.2 MB)</a>.
                     </p>
                   </video>
                 </div>
@@ -627,9 +627,6 @@ function agentBySlug(slug: string) {
                   How SorticAI prepares expert work, why IP is first, and our upcoming raise window. The annual client hours and value figures shown in the video are SorticAI estimates based on our internal model, and the two-week deployment window is our target.
                 </figcaption>
               </figure>
-              <p class="disclaimer">
-                {site.disclaimer} This page is not an offer to invest and not investment advice.
-              </p>
             </div>
           </section>
         );
@@ -644,15 +641,15 @@ function agentBySlug(slug: string) {
               <noscript>
                 <p class="noscript-note">
                   JavaScript is off. Submitting the form opens your email program directly, or email{' '}
-                  <a href={`mailto:${contactEmail}?subject=%5BSorticAI%20Investor%20Registration%5D`}>{contactEmail}</a>.
+                  <a href={`mailto:${investorEmail}?subject=%5BSorticAI%20Investor%20Registration%5D`}>{investorEmail}</a>.
                 </p>
               </noscript>
               <form
                 class="form-grid investor-form"
                 novalidate
-                data-mailto={contactEmail}
+                data-mailto={investorEmail}
                 data-subject-prefix="[SorticAI Investor Registration]"
-                action={`mailto:${contactEmail}?subject=%5BSorticAI%20Investor%20Registration%5D`}
+                action={`mailto:${investorEmail}?subject=%5BSorticAI%20Investor%20Registration%5D`}
                 method="post"
                 enctype="text/plain"
               >
@@ -689,7 +686,7 @@ function agentBySlug(slug: string) {
                   {investorFormCopy.success}
                 </p>
                 <p class="investor-form-meta">{investorFormCopy.routing}</p>
-                <p class="disclaimer">{investorFormCopy.legal}</p>
+                <p class="disclaimer">{site.disclaimer} {investorFormCopy.legal}</p>
                 <p class="investor-form-meta">
                   <a href="/privacy/">{investorFormCopy.privacy}</a>
                 </p>

@@ -94,6 +94,6 @@ const alternates = conceptPath ? [] : hreflangLinks(page, allPages());
       }
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter pageId={page.id} />
   </body>
 </html>

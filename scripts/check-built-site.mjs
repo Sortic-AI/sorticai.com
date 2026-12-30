@@ -116,7 +116,9 @@ for (const file of htmlFiles) {
   if (!/og:image/.test(html) || !html.includes('summary_large_image')) fail(`${route} is missing social tags`);
   if (!html.includes(`${origin}/og.png`)) fail(`${route} is missing the social image`);
   if (!html.includes('content="1200"') || !html.includes('content="630"')) fail(`${route} social image size is missing`);
-  if (!html.includes(`datetime="${site.updated}"`) || !html.includes(site.updatedLabel)) fail(`${route} date is missing`);
+  const dateUpdated = route === '/investors/' ? site.investorsUpdated : site.updated;
+  const dateLabel = route === '/investors/' ? site.investorsUpdatedLabel : site.updatedLabel;
+  if (!html.includes(`datetime="${dateUpdated}"`) || !html.includes(dateLabel)) fail(`${route} date is missing`);
   if (!html.includes(site.description) || !html.includes(site.lockedLine)) fail(`${route} entity text is missing`);
   if (!html.includes('href="/about/"') || !html.includes('href="/contact/"')) fail(`${route} footer links are missing`);
 
@@ -137,7 +139,7 @@ for (const file of htmlFiles) {
   const blob = JSON.stringify(schemas);
   if (blob.includes('aggregateRating') || blob.includes('"offers"')) fail(`${route} schema offers a rating or a price`);
   for (const schema of schemas) {
-    if (schema.dateModified && schema.dateModified !== site.updated) fail(`${route} dateModified drifted`);
+    if (schema.dateModified && schema.dateModified !== dateUpdated) fail(`${route} dateModified drifted`);
     if (schema['@type'] === 'FAQPage') {
       for (const entity of schema.mainEntity) {
         if (!html.includes(`<h3>${entity.name}</h3>`)) fail(`${route} FAQ question is not visible: ${entity.name}`);

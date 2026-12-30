@@ -1,6 +1,11 @@
 ---
 import logoHeaderLight from '../../assets/logo-header-light.png';
 import site from '../../data/site.json';
+
+interface Props {
+  pageId?: string;
+}
+const investors = Astro.props.pageId === 'investors';
 ---
 
 <footer class="site-footer">
@@ -23,9 +28,9 @@ import site from '../../data/site.json';
       </ul>
     </nav>
     <div class="footer-meta">
-      <p class="disclaimer">{site.disclaimer}</p>
+      <p class="disclaimer">{site.disclaimer}{investors && ' This page is not an offer to invest and not investment advice.'}</p>
       <p class="footer-date">
-        <time datetime={site.updated}>{site.updatedLabel}</time>
+        <time datetime={investors ? site.investorsUpdated : site.updated}>{investors ? site.investorsUpdatedLabel : site.updatedLabel}</time>
       </p>
       <p class="footer-owner">{site.ownerLabel}</p>
     </div>
