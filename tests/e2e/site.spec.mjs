@@ -187,7 +187,7 @@ test('the investors page renders the overview video and registration form with a
 
   const form = page.locator('#investor-register form');
   await expect(form).toBeVisible();
-  await expect(form).toHaveAttribute('action', /^mailto:david@vmcorp\.cz/);
+  await expect(form).toHaveAttribute('action', /^mailto:business@vmcorp\.cz/);
   await expect(form).toHaveAttribute('method', 'post');
   await expect(form).toHaveAttribute('enctype', 'text/plain');
   await expect(form).toHaveAttribute('data-subject-prefix', '[SorticAI Investor Registration]');
@@ -198,7 +198,7 @@ test('the investors page renders the overview video and registration form with a
   const plain = await context.newPage();
   await plain.goto('/investors/');
   await expect(plain.locator('#investor-register form button[type="submit"]')).toBeEnabled();
-  await expect(plain.locator('#investor-register form')).toHaveAttribute('action', /^mailto:david@vmcorp\.cz/);
+  await expect(plain.locator('#investor-register form')).toHaveAttribute('action', /^mailto:business@vmcorp\.cz/);
   await expect(plain.locator('#investor-register form')).toHaveAttribute('method', 'post');
   await expect(plain.locator('#investor-register .noscript-note')).toBeVisible();
   await context.close();

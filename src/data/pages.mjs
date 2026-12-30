@@ -5,7 +5,7 @@ import site from './site.json' with { type: 'json' };
 export { agents, site };
 
 export const contactEmail = 'mail@lorenc-ip.cz';
-export const investorEmail = 'david@vmcorp.cz';
+export const investorEmail = 'business@vmcorp.cz';
 
 const pages = seoFile.pages;
 
@@ -654,7 +654,7 @@ const builders = {
         h2: 'Email inquiries',
         paragraphs: [
           `If you write to ${contactEmail}, we process your email address, your message and any details you add, in order to answer you. The legal basis is Article 6(1)(b) GDPR, steps taken at your request before a contract, and Article 6(1)(f) GDPR, our legitimate interest in answering inquiries. Providing these details is voluntary, but we cannot answer without them. We keep the exchange for up to 24 months after the last message, unless a contract or a legal duty requires a longer period. Recipients are the controller and its mail provider. We take no decision about you by automated means.`,
-          'Investor and design-partner inquiries sent to david@vmcorp.cz are handled by Velvethy & Mikes Corporation s.r.o. (Francouzská 299/98, 101 00 Praha 10, IČO 28994124) on behalf of SorticAI.',
+          'Investor and design-partner inquiries sent to business@vmcorp.cz are handled by Velvethy & Mikes Corporation s.r.o. (Francouzská 299/98, 101 00 Praha 10, IČO 28994124) on behalf of SorticAI.',
         ],
       },
       {
