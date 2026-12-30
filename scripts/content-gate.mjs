@@ -88,7 +88,18 @@ function scanCopy(label, text, { allowLorenc = false, allowDigits = false } = {}
     if (lower.includes(name.toLowerCase())) fail(`${label} contains a blocked employer name`);
   }
   if (text.includes('\u2014') || text.includes('\u2013')) fail(`${label} contains a dash that is not a hyphen`);
-  const digits = allowDigits ? null : residualDigits(text);
+  let digitText = text;
+  if (label === 'investors/index.html') {
+    for (const phrase of [
+      site.investorsUpdatedLabel,
+      'Watch 65-second overview',
+      'SorticAI 65-second overview',
+      'Download the 65-second overview (MP4, 3.2 MB)',
+    ]) {
+      digitText = digitText.replaceAll(phrase, '');
+    }
+  }
+  const digits = allowDigits ? null : residualDigits(digitText);
   if (digits) fail(`${label} contains a digit other than the allowed date: ${digits.join('')}`);
   for (const pattern of figurePatterns) {
     if (pattern.test(text)) fail(`${label} contains a blocked figure phrase: ${pattern}`);

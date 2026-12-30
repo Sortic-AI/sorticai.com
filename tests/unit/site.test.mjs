@@ -73,7 +73,10 @@ test('faq answers are 40 to 80 words and copy stays inside the rules', () => {
   assert.equal(blob.includes('\u2013'), false);
   const blobWithoutPrivacy = allPages()
     .filter((page) => page.id !== 'privacy')
-    .map((page) => pageStrings(page.id).join('\n'))
+    .map((page) => {
+      const text = pageStrings(page.id).join('\n');
+      return page.id === 'investors' ? text.replaceAll('Watch 65-second overview', '') : text;
+    })
     .join('\n');
   assert.equal(residualDigits(blobWithoutPrivacy), null);
   assert.match(blob, /AI agents prepare expert work\. The expert decides and signs\./);

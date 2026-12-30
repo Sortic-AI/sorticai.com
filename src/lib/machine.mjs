@@ -333,7 +333,7 @@ export function schemasFor(id) {
     description: page.description,
     url,
     inLanguage: 'en',
-    dateModified: site.updated,
+    dateModified: id === 'investors' ? site.investorsUpdated : site.updated,
     isPartOf: { '@type': 'WebSite', name: site.name, url: absolute('/') },
   };
   const schemas = [webPage];
